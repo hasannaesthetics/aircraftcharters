@@ -2,9 +2,9 @@
 <html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Aircraft Charters International Pte Ltd | Global Private Aviation &amp; Bespoke Charters</title>
-  <meta name="description" content="Aircraft Charters International Pte Ltd — Singapore Changi Airport HQ since 2005. Private jet charter, group airliners, ACMI &amp; dry leasing, aircraft sales, AOG cargo, medevac, and airline GSA. We Pride Our Sales on Our Service." />
+  <meta name="description" content="Aircraft Charters International Pte Ltd â€” Singapore Changi Airport HQ since 2005. Private jet charter, group airliners, ACMI &amp; dry leasing, aircraft sales, AOG cargo, medevac, and airline GSA. We Pride Our Sales on Our Service." />
 
   <!-- Editorial Luxury Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -43,25 +43,25 @@
 <body class="bg-obsidian text-[#F3F4F6] font-sans antialiased selection:bg-gold-500 selection:text-black min-h-screen flex flex-col">
 
   <!-- ========================================================= -->
-  <!-- 1. STICKY FROSTED-GLASS NAVIGATION                        -->
+  <!-- 1. STICKY FROSTED-GLASS NAVIGATION (MOBILE-FIRST)         -->
   <!-- ========================================================= -->
   <header id="siteHeader" class="fixed top-0 left-0 right-0 z-50 glass-nav transition-all duration-300">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between gap-2">
       <!-- Brand Wordmark -->
-      <a href="index.htm" class="flex items-center gap-3 group">
-        <div class="w-10 h-10 rounded-full border border-gold-500/45 flex items-center justify-center bg-surface group-hover:border-gold-400 transition-colors">
-          <svg class="w-5 h-5 text-gold-400 transform -rotate-45 group-hover:rotate-0 transition-transform duration-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <a href="index.htm" class="flex items-center gap-2.5 sm:gap-3 group min-w-0">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-gold-500/45 flex items-center justify-center bg-surface group-hover:border-gold-400 transition-colors shrink-0">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5 text-gold-400 transform -rotate-45 group-hover:rotate-0 transition-transform duration-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
           </svg>
         </div>
-        <div>
-          <span class="block text-sm sm:text-[15px] font-bold tracking-[0.24em] text-white uppercase leading-tight">Aircraft Charters</span>
-          <span class="block text-[9.5px] tracking-[0.44em] text-gold-400 uppercase mt-0.5">International</span>
+        <div class="truncate">
+          <span class="block text-xs sm:text-[15px] font-bold tracking-[0.18em] sm:tracking-[0.24em] text-white uppercase leading-tight truncate">Aircraft Charters</span>
+          <span class="block text-[8.5px] sm:text-[9.5px] tracking-[0.34em] sm:tracking-[0.44em] text-gold-400 uppercase mt-0.5">International</span>
         </div>
       </a>
 
       <!-- Desktop Links -->
-      <nav class="hidden md:flex items-center space-x-8 text-[11px] uppercase tracking-[0.22em] font-medium text-gray-300">
+      <nav class="hidden md:flex items-center space-x-7 lg:space-x-8 text-[11px] uppercase tracking-[0.22em] font-medium text-gray-300">
         <a href="index.htm" class="text-gold-400 border-b border-gold-500 pb-1">Home</a>
         <a href="fleet.htm" class="hover:text-gold-400 transition-colors">Fleet</a>
         <a href="ourservices.htm" class="hover:text-gold-400 transition-colors">Services</a>
@@ -85,120 +85,148 @@
         </button>
       </div>
 
-      <!-- Mobile Menu Button -->
-      <div class="flex items-center md:hidden">
-        <button id="mobileMenuBtn" aria-expanded="false" aria-label="Toggle Menu" class="text-gray-300 hover:text-gold-400 p-2">
-          <svg id="hamburgerIcon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <!-- Mobile Top Quick Action + 44px Touch Hamburger -->
+      <div class="flex items-center gap-2 md:hidden shrink-0">
+        <button onclick="openModal()" class="px-3 py-1.5 rounded-full text-[10px] font-semibold uppercase tracking-wider gold-btn">
+          Charter
+        </button>
+        <button id="mobileMenuBtn" aria-expanded="false" aria-label="Toggle Menu" class="w-11 h-11 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center text-gray-200 hover:text-gold-400 active:bg-white/10">
+          <svg id="hamburgerIcon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
-          <svg id="closeIcon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg id="closeIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
       </div>
     </div>
 
-    <!-- Mobile Navigation Drawer -->
-    <div id="mobileMenu" class="hidden md:hidden glass-card border-b border-white/10 px-6 pt-4 pb-8 space-y-5">
-      <nav class="flex flex-col space-y-3.5 text-xs uppercase tracking-[0.22em] text-gray-200 font-medium">
-        <a href="index.htm" onclick="toggleMenu(true)" class="text-gold-400 py-1.5 border-b border-white/5">Home</a>
-        <a href="fleet.htm" onclick="toggleMenu(true)" class="hover:text-gold-400 py-1.5 border-b border-white/5">Executive Fleet</a>
-        <a href="ourservices.htm" onclick="toggleMenu(true)" class="hover:text-gold-400 py-1.5 border-b border-white/5">Services &amp; Leasing</a>
-        <a href="#estimator" onclick="toggleMenu(true)" class="hover:text-gold-400 py-1.5 border-b border-white/5">Charter Estimator</a>
-        <a href="#emptylegs" onclick="toggleMenu(true)" class="hover:text-gold-400 py-1.5 border-b border-white/5">Empty Legs</a>
-        <a href="aboutus.htm" onclick="toggleMenu(true)" class="hover:text-gold-400 py-1.5 border-b border-white/5">About Us</a>
-        <a href="contactus.htm" onclick="toggleMenu(true)" class="hover:text-gold-400 py-1.5">Contact &amp; Dispatch</a>
-      </nav>
-      <div class="pt-2 space-y-3">
-        <a href="tel:+6565420800" class="flex items-center gap-2 text-xs text-gray-300">
-          <span class="inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-          <span>24/7 Changi Dispatch: +65 6542 0800</span>
+    <!-- Mobile Navigation Drawer (48px Touch Targets + Scroll Safe) -->
+    <div id="mobileMenu" class="hidden md:hidden glass-card border-b border-gold-500/20 px-5 pt-3 pb-6 max-h-[calc(100dvh-4rem)] overflow-y-auto">
+      <nav class="flex flex-col divide-y divide-white/5 text-xs uppercase tracking-[0.2em] text-gray-200 font-medium">
+        <a href="index.htm" onclick="toggleMenu(true)" class="min-h-[48px] flex items-center justify-between text-gold-400">
+          <span>Home</span><span>&rarr;</span>
         </a>
-        <button onclick="toggleMenu(true); openModal();" class="w-full py-3 rounded-full text-xs font-semibold uppercase tracking-widest gold-btn">
-          Request a Charter
+        <a href="fleet.htm" onclick="toggleMenu(true)" class="min-h-[48px] flex items-center justify-between hover:text-gold-400">
+          <span>Executive Fleet &amp; Compare</span><span class="text-gray-500">&rarr;</span>
+        </a>
+        <a href="ourservices.htm" onclick="toggleMenu(true)" class="min-h-[48px] flex items-center justify-between hover:text-gold-400">
+          <span>Services &amp; ACMI Leasing</span><span class="text-gray-500">&rarr;</span>
+        </a>
+        <a href="#estimator" onclick="toggleMenu(true)" class="min-h-[48px] flex items-center justify-between hover:text-gold-400">
+          <span>Interactive Charter Estimator</span><span class="text-gray-500">&rarr;</span>
+        </a>
+        <a href="#emptylegs" onclick="toggleMenu(true)" class="min-h-[48px] flex items-center justify-between hover:text-gold-400">
+          <span>Empty Leg Sectors</span><span class="text-gray-500">&rarr;</span>
+        </a>
+        <a href="aboutus.htm" onclick="toggleMenu(true)" class="min-h-[48px] flex items-center justify-between hover:text-gold-400">
+          <span>About Our Heritage</span><span class="text-gray-500">&rarr;</span>
+        </a>
+        <a href="contactus.htm" onclick="toggleMenu(true)" class="min-h-[48px] flex items-center justify-between hover:text-gold-400">
+          <span>Contact &amp; Changi HQ</span><span class="text-gray-500">&rarr;</span>
+        </a>
+      </nav>
+
+      <div class="mt-4 pt-4 border-t border-white/10 space-y-3">
+        <div class="grid grid-cols-2 gap-2.5">
+          <a href="tel:+6565420800" class="min-h-[44px] rounded-xl bg-obsidian/90 border border-white/10 flex items-center justify-center gap-2 text-xs text-gray-200 font-medium">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span>+65 6542 0800</span>
+          </a>
+          <a href="https://wa.me/6565420800?text=Hello%20Aircraft%20Charters%20International%2C%20I%20would%20like%20to%20inquire%20about%20a%20charter." target="_blank" rel="noopener" class="min-h-[44px] rounded-xl bg-obsidian/90 border border-emerald-500/30 flex items-center justify-center gap-2 text-xs text-emerald-300 font-medium">
+            <span>WhatsApp Ops</span>
+          </a>
+        </div>
+        <button onclick="toggleMenu(true); openModal();" class="w-full min-h-[48px] rounded-xl text-xs font-semibold uppercase tracking-widest gold-btn">
+          Request a Private Charter
         </button>
       </div>
     </div>
   </header>
 
   <!-- ========================================================= -->
-  <!-- 2. CINEMATIC HERO & FLOATING CHARTER DISPATCH BAR         -->
+  <!-- 2. CINEMATIC HERO & MOBILE-OPTIMIZED BOOKING CARD         -->
   <!-- ========================================================= -->
-  <section class="relative pt-32 pb-20 md:pt-44 md:pb-28 overflow-hidden flex flex-col justify-center items-center">
+  <section class="relative pt-24 pb-12 sm:pt-32 sm:pb-20 md:pt-40 md:pb-28 overflow-hidden flex flex-col justify-center items-center">
     <!-- Hero Visual -->
     <div class="absolute inset-0 z-0">
       <img
         src="assets/images/hero-jet.jpg"
         alt="Private Ultra-Long-Range Jet on Dusk Tarmac"
-        class="w-full h-full object-cover object-center filter brightness-[0.42] contrast-[1.06]"
+        class="w-full h-full object-cover object-center filter brightness-[0.44] contrast-[1.06]"
       />
       <div class="absolute inset-0 bg-gradient-to-b from-obsidian/80 via-obsidian/45 to-obsidian"></div>
-      <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(212,175,55,0.12),_transparent_65%)]"></div>
+      <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(212,175,55,0.14),_transparent_65%)]"></div>
     </div>
 
     <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center w-full">
-      <!-- Official Company Tagline Badge -->
-      <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-gold-500/40 bg-obsidian/70 backdrop-blur-md mb-7 shadow-lg">
-        <span class="w-1.5 h-1.5 rounded-full bg-gold-400"></span>
-        <span class="text-[10px] sm:text-[11px] uppercase tracking-[0.28em] text-gold-300 font-semibold">
+      <!-- Official Company Tagline Badge (Single-line safe on 360px phones) -->
+      <div class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full border border-gold-500/40 bg-obsidian/75 backdrop-blur-md mb-5 sm:mb-7 shadow-lg max-w-full">
+        <span class="w-1.5 h-1.5 rounded-full bg-gold-400 shrink-0"></span>
+        <span class="text-[9.5px] sm:text-[11px] uppercase tracking-[0.13em] sm:tracking-[0.28em] text-gold-300 font-semibold whitespace-nowrap">
           We Pride Our Sales on Our Service
         </span>
-        <span class="w-1.5 h-1.5 rounded-full bg-gold-400"></span>
+        <span class="w-1.5 h-1.5 rounded-full bg-gold-400 shrink-0 hidden sm:inline-block"></span>
       </div>
 
       <!-- Display Serif Headline -->
-      <h1 class="font-serif text-4xl sm:text-6xl lg:text-[4.6rem] font-light text-white leading-[1.06] tracking-tight mb-6">
+      <h1 class="font-serif text-[2.2rem] sm:text-6xl lg:text-[4.5rem] font-light text-white leading-[1.1] sm:leading-[1.06] tracking-tight mb-4 sm:mb-6">
         Elevating Global Mobility with <br class="hidden sm:inline" />
         <span class="italic font-normal gold-gradient-text">Uncompromising Discretion.</span>
       </h1>
 
-      <p class="max-w-2xl mx-auto text-sm sm:text-base text-gray-300 font-light leading-relaxed mb-10">
+      <p class="max-w-2xl mx-auto text-xs sm:text-base text-gray-300 font-light leading-relaxed mb-7 sm:mb-10 px-1">
         Headquartered at Singapore Changi International Airport since 2005. On-demand private jets, group airliners, heavy cargo, ACMI leasing, and bespoke flight operations across 180+ countries.
       </p>
 
-      <!-- Floating Charter Request Bar -->
-      <div class="glass-card rounded-2xl p-4 sm:p-6 shadow-2xl text-left border border-white/10 max-w-4xl mx-auto">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4 mb-5">
-          <div class="flex items-center space-x-2">
-            <button type="button" id="tab-oneway" onclick="setTripType('oneway')" class="px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider transition-all gold-btn">One Way</button>
-            <button type="button" id="tab-roundtrip" onclick="setTripType('roundtrip')" class="px-4 py-1.5 rounded-full text-xs font-medium tracking-wider text-gray-400 hover:text-white transition-all">Round Trip</button>
-            <button type="button" id="tab-multicity" onclick="setTripType('multicity')" class="px-4 py-1.5 rounded-full text-xs font-medium tracking-wider text-gray-400 hover:text-white transition-all">Multi-City</button>
+      <!-- Floating Charter Request Bar (Thumb-Ergonomic Mobile Layout) -->
+      <div class="glass-card rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-2xl text-left border border-white/15 max-w-4xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-3.5 sm:pb-4 mb-4 sm:mb-5">
+          <!-- Full-width 3-tab segmented pill on mobile -->
+          <div class="grid grid-cols-3 sm:inline-flex items-center bg-obsidian/80 p-1 rounded-full border border-white/10 w-full sm:w-auto">
+            <button type="button" id="tab-oneway" onclick="setTripType('oneway')" class="py-2.5 px-3 sm:px-4 rounded-full text-[11px] sm:text-xs font-semibold tracking-wider text-center transition-all gold-btn">One Way</button>
+            <button type="button" id="tab-roundtrip" onclick="setTripType('roundtrip')" class="py-2.5 px-3 sm:px-4 rounded-full text-[11px] sm:text-xs font-medium tracking-wider text-center text-gray-400 hover:text-white transition-all">Round Trip</button>
+            <button type="button" id="tab-multicity" onclick="setTripType('multicity')" class="py-2.5 px-3 sm:px-4 rounded-full text-[11px] sm:text-xs font-medium tracking-wider text-center text-gray-400 hover:text-white transition-all">Multi-City</button>
           </div>
           <span class="text-[10px] uppercase tracking-[0.2em] text-gray-400 hidden sm:inline">
-            Live Aircraft Matching · 30-Min Response
+            Live Aircraft Matching Â· 30-Min Response
           </span>
         </div>
 
-        <form onsubmit="handleHeroSearch(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div class="space-y-1.5">
-            <label for="heroDeparture" class="block text-[10px] uppercase tracking-[0.2em] text-gray-400">Departure (ICAO / City)</label>
-            <input id="heroDeparture" list="airportsList" type="text" required placeholder="e.g. Singapore (XSP / SIN)" class="w-full bg-obsidian/80 border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-gold-500 transition-colors" />
+        <form onsubmit="handleHeroSearch(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3.5 sm:gap-4 items-end">
+          <div class="space-y-1.5 lg:col-span-3">
+            <label for="heroDeparture" class="block text-[10px] uppercase tracking-[0.18em] text-gray-400">Departure (ICAO / City)</label>
+            <input id="heroDeparture" list="airportsList" type="text" required placeholder="Singapore (XSP / SIN)" class="w-full min-h-[48px] bg-obsidian/85 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-gold-500 transition-colors" />
           </div>
 
-          <div class="space-y-1.5">
-            <label for="heroDestination" class="block text-[10px] uppercase tracking-[0.2em] text-gray-400">Destination (ICAO / City)</label>
-            <input id="heroDestination" list="airportsList" type="text" required placeholder="e.g. Tokyo (HND) / Dubai (DWC)" class="w-full bg-obsidian/80 border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-gold-500 transition-colors" />
+          <div class="space-y-1.5 lg:col-span-3">
+            <label for="heroDestination" class="block text-[10px] uppercase tracking-[0.18em] text-gray-400">Destination (ICAO / City)</label>
+            <input id="heroDestination" list="airportsList" type="text" required placeholder="Tokyo / Bali / Dubai" class="w-full min-h-[48px] bg-obsidian/85 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-gold-500 transition-colors" />
           </div>
 
-          <div class="space-y-1.5">
-            <label for="heroDate" class="block text-[10px] uppercase tracking-[0.2em] text-gray-400">Departure Date</label>
-            <input id="heroDate" type="date" required class="w-full bg-obsidian/80 border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-gold-500 transition-colors" />
-          </div>
-
-          <div class="space-y-1.5 flex flex-col justify-end">
-            <label for="heroPax" class="block text-[10px] uppercase tracking-[0.2em] text-gray-400">Passengers / Mission</label>
-            <div class="flex gap-2">
-              <select id="heroPax" class="w-24 bg-obsidian/80 border border-white/10 rounded-xl px-2.5 py-2.5 text-xs text-white focus:outline-none focus:border-gold-500 transition-colors">
-                <option value="1-4 Pax">1–4</option>
-                <option value="5-9 Pax" selected>5–9</option>
-                <option value="10-16 Pax">10–16</option>
-                <option value="17+ Group">17+</option>
-                <option value="Cargo / AOG">Cargo</option>
-              </select>
-              <button type="submit" class="flex-1 py-2.5 px-3 rounded-xl text-[11px] font-semibold uppercase tracking-wider gold-btn text-center">
-                Get Quote
-              </button>
+          <!-- 2-Col Side-by-Side Date & Pax on Mobile so form stays compact! -->
+          <div class="grid grid-cols-2 gap-3 sm:col-span-2 lg:col-span-4">
+            <div class="space-y-1.5 min-w-0">
+              <label for="heroDate" class="block text-[10px] uppercase tracking-[0.18em] text-gray-400">Date</label>
+              <input id="heroDate" type="date" required class="w-full min-h-[48px] bg-obsidian/85 border border-white/15 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-gold-500 transition-colors" />
             </div>
+
+            <div class="space-y-1.5 min-w-0">
+              <label for="heroPax" class="block text-[10px] uppercase tracking-[0.18em] text-gray-400">Pax / Load</label>
+              <select id="heroPax" class="w-full min-h-[48px] bg-obsidian/85 border border-white/15 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-gold-500 transition-colors">
+                <option value="1-4 Pax">1â€“4 Pax</option>
+                <option value="5-9 Pax" selected>5â€“9 Pax</option>
+                <option value="10-16 Pax">10â€“16 Pax</option>
+                <option value="17+ Group">17+ Group</option>
+                <option value="Cargo / AOG">Cargo/AOG</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="sm:col-span-2 lg:col-span-2">
+            <button type="submit" class="w-full min-h-[48px] py-3 px-4 rounded-xl text-xs font-semibold uppercase tracking-widest gold-btn text-center">
+              Get Quote
+            </button>
           </div>
         </form>
 
@@ -222,24 +250,24 @@
   <!-- ========================================================= -->
   <!-- 3. TRUST, HERITAGE & REGULATORY METRICS BAR               -->
   <!-- ========================================================= -->
-  <section class="border-y border-white/10 bg-surface/60 py-10">
+  <section class="border-y border-white/10 bg-surface/60 py-7 sm:py-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 text-center md:divide-x divide-white/10">
-        <div>
-          <div class="font-serif text-3xl sm:text-4xl font-semibold text-white mb-1">Since 2005</div>
-          <p class="text-[10px] uppercase tracking-[0.22em] text-gold-400">Independent Heritage</p>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-6 md:gap-8 text-center md:divide-x divide-white/10">
+        <div class="p-3 sm:p-0 rounded-xl bg-obsidian/40 sm:bg-transparent border border-white/5 sm:border-0">
+          <div class="font-serif text-2xl sm:text-4xl font-semibold text-white mb-0.5 sm:mb-1">Since 2005</div>
+          <p class="text-[9.5px] sm:text-[10px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-gold-400">Independent Heritage</p>
         </div>
-        <div>
-          <div class="font-serif text-3xl sm:text-4xl font-semibold text-white mb-1">180+</div>
-          <p class="text-[10px] uppercase tracking-[0.22em] text-gold-400">Countries &amp; Airfields</p>
+        <div class="p-3 sm:p-0 rounded-xl bg-obsidian/40 sm:bg-transparent border border-white/5 sm:border-0">
+          <div class="font-serif text-2xl sm:text-4xl font-semibold text-white mb-0.5 sm:mb-1">180+</div>
+          <p class="text-[9.5px] sm:text-[10px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-gold-400">Countries &amp; Airfields</p>
         </div>
-        <div>
-          <div class="font-serif text-3xl sm:text-4xl font-semibold text-white mb-1">24 / 7 / 365</div>
-          <p class="text-[10px] uppercase tracking-[0.22em] text-gold-400">Changi Terminal 1 Ops</p>
+        <div class="p-3 sm:p-0 rounded-xl bg-obsidian/40 sm:bg-transparent border border-white/5 sm:border-0">
+          <div class="font-serif text-2xl sm:text-4xl font-semibold text-white mb-0.5 sm:mb-1">24 / 7 / 365</div>
+          <p class="text-[9.5px] sm:text-[10px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-gold-400">Changi Terminal 1 Ops</p>
         </div>
-        <div>
-          <div class="font-serif text-2xl sm:text-3xl font-semibold text-white mb-1 leading-tight pt-1">CAAS · ICAO · FAA</div>
-          <p class="text-[10px] uppercase tracking-[0.22em] text-gold-400">EASA &amp; Audited Operators</p>
+        <div class="p-3 sm:p-0 rounded-xl bg-obsidian/40 sm:bg-transparent border border-white/5 sm:border-0">
+          <div class="font-serif text-xl sm:text-3xl font-semibold text-white mb-0.5 sm:mb-1 leading-tight pt-0.5">CAAS Â· ICAO</div>
+          <p class="text-[9.5px] sm:text-[10px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-gold-400">FAA &amp; EASA Operators</p>
         </div>
       </div>
     </div>
@@ -248,10 +276,10 @@
   <!-- ========================================================= -->
   <!-- 4. STORYTELLING: WHO WE ARE & OUR PHILOSOPHY              -->
   <!-- ========================================================= -->
-  <section class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-      <div class="lg:col-span-6 space-y-6">
-        <p class="text-[11px] uppercase tracking-[0.3em] text-gold-400 font-semibold">Who We Are</p>
+  <section class="py-14 sm:py-20 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      <div class="lg:col-span-6 space-y-5 sm:space-y-6">
+        <p class="text-[11px] uppercase tracking-[0.28em] text-gold-400 font-semibold">Who We Are</p>
         <h2 class="font-serif text-3xl sm:text-5xl font-light text-white leading-tight">
           We Don&rsquo;t Just Charter Aircraft. <br />
           <span class="italic gold-gradient-text">We Deliver Outcomes.</span>
@@ -260,32 +288,34 @@
           Operating independently from Singapore Changi International Airport for over two decades, <strong class="text-white font-medium">Aircraft Charters International Pte Ltd</strong> bridges global aircraft availability with on-the-ground aviation mastery.
         </p>
         <p class="text-sm text-gray-400 font-light leading-relaxed">
-          Whether sourcing a nimble light jet for a last-minute regional summit, arranging a full ACMI airliner lease, or mobilizing an urgent AOG freighter across continents—our independence guarantees unbiased advice and rapid execution.
+          Whether sourcing a nimble light jet for a last-minute regional summit, arranging a full ACMI airliner lease, or mobilizing an urgent AOG freighter across continentsâ€”our independence guarantees unbiased advice and rapid execution.
         </p>
-        <div class="border-l-2 border-gold-500 pl-5 py-1 my-4">
+        <div class="border-l-2 border-gold-500 pl-4 sm:pl-5 py-1 my-3">
           <p class="font-serif italic text-xl text-gold-300">&ldquo;We Pride Our Sales on Our Service.&rdquo;</p>
-          <span class="text-[10px] uppercase tracking-[0.22em] text-gray-400">Aircraft Charters International · Singapore HQ</span>
+          <span class="text-[10px] uppercase tracking-[0.2em] text-gray-400">Aircraft Charters International Â· Singapore HQ</span>
         </div>
-        <div class="pt-2 flex flex-wrap gap-4">
-          <a href="aboutus.htm" class="px-6 py-3 rounded-full text-xs font-semibold uppercase tracking-widest border border-gold-500/50 text-gold-300 hover:bg-gold-500 hover:text-obsidian transition-all">
+        <div class="pt-1 flex flex-col sm:flex-row gap-3 sm:gap-4">
+          <a href="aboutus.htm" class="min-h-[46px] px-6 py-3 rounded-full text-xs font-semibold uppercase tracking-widest border border-gold-500/50 text-gold-300 hover:bg-gold-500 hover:text-obsidian transition-all text-center flex items-center justify-center">
             Explore Our Heritage
           </a>
-          <a href="ourservices.htm" class="px-6 py-3 rounded-full text-xs font-medium uppercase tracking-widest text-gray-300 hover:text-white border border-white/10 hover:border-white/30 transition-all">
+          <a href="ourservices.htm" class="min-h-[46px] px-6 py-3 rounded-full text-xs font-medium uppercase tracking-widest text-gray-300 hover:text-white border border-white/15 hover:border-white/30 transition-all text-center flex items-center justify-center">
             View Full Capabilities &rarr;
           </a>
         </div>
       </div>
 
       <div class="lg:col-span-6">
-        <div class="relative rounded-3xl overflow-hidden border border-white/10 shadow-2xl">
-          <img src="assets/images/fleet-midsize.jpg" alt="Bespoke Private Jet Cabin Interior" class="w-full h-[380px] sm:h-[440px] object-cover" />
-          <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-transparent"></div>
-          <div class="absolute bottom-5 left-5 right-5 glass-card rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-4">
+        <div class="rounded-2xl sm:rounded-3xl overflow-hidden border border-white/10 shadow-2xl bg-surface">
+          <div class="relative">
+            <img src="assets/images/fleet-midsize.jpg" alt="Bespoke Private Jet Cabin Interior" class="w-full h-60 sm:h-[400px] object-cover" />
+            <div class="hidden sm:block absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-transparent"></div>
+          </div>
+          <div class="p-4 sm:p-5 flex items-center justify-between gap-4 border-t border-white/10">
             <div>
               <span class="block text-[10px] uppercase tracking-[0.22em] text-gold-400">Unbiased Global Access</span>
               <span class="font-serif text-lg sm:text-xl text-white">From Single-Engine Jets to Widebody Freighters</span>
             </div>
-            <span class="hidden sm:inline-flex px-3 py-1 rounded-full bg-gold-500/15 border border-gold-500/40 text-[10px] font-mono text-gold-300 uppercase">SIN / XSP Hub</span>
+            <span class="shrink-0 px-3 py-1 rounded-full bg-gold-500/15 border border-gold-500/40 text-[10px] font-mono text-gold-300 uppercase">SIN / XSP</span>
           </div>
         </div>
       </div>
@@ -295,62 +325,62 @@
   <!-- ========================================================= -->
   <!-- 5. INTERACTIVE AIRCRAFT MATCHER & CHARTER COST ESTIMATOR  -->
   <!-- ========================================================= -->
-  <section id="estimator" class="py-24 bg-surface/40 border-y border-white/10 aviation-grid-bg reveal">
+  <section id="estimator" class="py-14 sm:py-20 lg:py-24 bg-surface/40 border-y border-white/10 aviation-grid-bg reveal">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-3xl mx-auto mb-14">
-        <p class="text-[11px] uppercase tracking-[0.3em] text-gold-400 font-semibold mb-2">Interactive Flight Advisor</p>
-        <h2 class="font-serif text-3xl sm:text-5xl font-light text-white mb-4">
+      <div class="text-center max-w-3xl mx-auto mb-8 sm:mb-14">
+        <p class="text-[11px] uppercase tracking-[0.28em] text-gold-400 font-semibold mb-2">Interactive Flight Advisor</p>
+        <h2 class="font-serif text-3xl sm:text-5xl font-light text-white mb-3 sm:mb-4">
           Which Aircraft Suits Your Mission?
         </h2>
-        <p class="text-sm text-gray-400 font-light">
-          Explore recommended aircraft classes, estimated flight duration, and indicative charter ranges before requesting live tail availability from our ops desk.
+        <p class="text-xs sm:text-sm text-gray-400 font-light">
+          Explore recommended aircraft classes, estimated flight duration, and indicative charter ranges before requesting live tail availability.
         </p>
       </div>
 
-      <div class="glass-card rounded-3xl p-6 sm:p-10 border border-gold-500/20 shadow-2xl max-w-5xl mx-auto">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="glass-card rounded-2xl sm:rounded-3xl p-4 sm:p-8 lg:p-10 border border-gold-500/20 shadow-2xl max-w-5xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
           <!-- Controls -->
-          <div class="lg:col-span-6 space-y-5">
+          <div class="lg:col-span-6 space-y-4 sm:space-y-5">
             <div>
-              <label for="estRoute" class="block text-[10px] uppercase tracking-[0.22em] text-gray-400 mb-2">Select Popular Sector</label>
-              <select id="estRoute" class="w-full bg-obsidian border border-white/15 rounded-xl px-4 py-3 text-xs text-white focus:outline-none focus:border-gold-500">
-                <option value="sin-dps">Singapore (XSP/SIN) &harr; Bali (DPS) · ~910 nm</option>
-                <option value="sin-bkk">Singapore (XSP/SIN) &harr; Bangkok (DMK) · ~780 nm</option>
-                <option value="sin-hkg" selected>Singapore (XSP/SIN) &harr; Hong Kong (HKG) · ~1,390 nm</option>
-                <option value="sin-hnd">Singapore (XSP/SIN) &harr; Tokyo (HND) · ~2,880 nm</option>
-                <option value="sin-dxb">Singapore (XSP/SIN) &harr; Dubai (DWC) · ~3,160 nm</option>
-                <option value="sin-lhr">Singapore (XSP/SIN) &harr; London (FAB) · ~5,870 nm</option>
+              <label for="estRoute" class="block text-[10px] uppercase tracking-[0.2em] text-gray-400 mb-1.5">Select Popular Sector</label>
+              <select id="estRoute" class="w-full min-h-[48px] bg-obsidian border border-white/15 rounded-xl px-3.5 py-3 text-xs text-white focus:outline-none focus:border-gold-500">
+                <option value="sin-dps">Singapore (XSP/SIN) &harr; Bali (DPS) Â· ~910 nm</option>
+                <option value="sin-bkk">Singapore (XSP/SIN) &harr; Bangkok (DMK) Â· ~780 nm</option>
+                <option value="sin-hkg" selected>Singapore (XSP/SIN) &harr; Hong Kong (HKG) Â· ~1,390 nm</option>
+                <option value="sin-hnd">Singapore (XSP/SIN) &harr; Tokyo (HND) Â· ~2,880 nm</option>
+                <option value="sin-dxb">Singapore (XSP/SIN) &harr; Dubai (DWC) Â· ~3,160 nm</option>
+                <option value="sin-lhr">Singapore (XSP/SIN) &harr; London (FAB) Â· ~5,870 nm</option>
                 <option value="custom">Custom Global Distance (Use Slider)</option>
               </select>
             </div>
 
-            <div>
-              <div class="flex justify-between items-center mb-2">
-                <label for="estDistanceSlider" class="text-[10px] uppercase tracking-[0.22em] text-gray-400">Sector Distance</label>
-                <span id="estDistanceLabel" class="font-mono text-xs text-gold-400 font-semibold">1,390 nm</span>
+            <div class="py-1">
+              <div class="flex justify-between items-center mb-2.5">
+                <label for="estDistanceSlider" class="text-[10px] uppercase tracking-[0.2em] text-gray-400">Drag Sector Distance</label>
+                <span id="estDistanceLabel" class="font-mono text-xs sm:text-sm text-gold-400 font-semibold px-2.5 py-0.5 rounded-md bg-gold-500/10 border border-gold-500/30">1,390 nm</span>
               </div>
-              <input id="estDistanceSlider" type="range" min="350" max="6500" step="50" value="1390" class="w-full gold-slider" />
-              <div class="flex justify-between text-[10px] text-gray-500 font-mono mt-1">
+              <input id="estDistanceSlider" type="range" min="350" max="6500" step="50" value="1390" class="w-full gold-slider my-1" />
+              <div class="flex justify-between text-[10px] text-gray-500 font-mono mt-1.5">
                 <span>350 nm (Regional)</span>
-                <span>3,200 nm (Mid-Long)</span>
+                <span class="hidden sm:inline">3,200 nm (Mid-Long)</span>
                 <span>6,500 nm (Ultra-Long)</span>
               </div>
             </div>
 
-            <div class="grid grid-cols-2 gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
               <div>
-                <label for="estPax" class="block text-[10px] uppercase tracking-[0.22em] text-gray-400 mb-2">Passengers / Payload</label>
-                <select id="estPax" class="w-full bg-obsidian border border-white/15 rounded-xl px-3.5 py-3 text-xs text-white focus:outline-none focus:border-gold-500">
-                  <option value="1-6">1–6 Executive Pax</option>
-                  <option value="7-9" selected>7–9 Executive Pax</option>
-                  <option value="10-16">10–16 VIP Pax</option>
-                  <option value="group">17–60+ Group / VIP Airliner</option>
+                <label for="estPax" class="block text-[10px] uppercase tracking-[0.2em] text-gray-400 mb-1.5">Passengers / Payload</label>
+                <select id="estPax" class="w-full min-h-[48px] bg-obsidian border border-white/15 rounded-xl px-3.5 py-3 text-xs text-white focus:outline-none focus:border-gold-500">
+                  <option value="1-6">1â€“6 Executive Pax</option>
+                  <option value="7-9" selected>7â€“9 Executive Pax</option>
+                  <option value="10-16">10â€“16 VIP Pax</option>
+                  <option value="group">17â€“60+ Group / VIP Airliner</option>
                   <option value="cargo">Heavy Cargo / AOG Freight</option>
                 </select>
               </div>
               <div>
-                <label for="estTrip" class="block text-[10px] uppercase tracking-[0.22em] text-gray-400 mb-2">Routing</label>
-                <select id="estTrip" class="w-full bg-obsidian border border-white/15 rounded-xl px-3.5 py-3 text-xs text-white focus:outline-none focus:border-gold-500">
+                <label for="estTrip" class="block text-[10px] uppercase tracking-[0.2em] text-gray-400 mb-1.5">Routing</label>
+                <select id="estTrip" class="w-full min-h-[48px] bg-obsidian border border-white/15 rounded-xl px-3.5 py-3 text-xs text-white focus:outline-none focus:border-gold-500">
                   <option value="oneway" selected>One Way</option>
                   <option value="roundtrip">Round Trip</option>
                 </select>
@@ -359,16 +389,16 @@
           </div>
 
           <!-- Dynamic Recommendation Output -->
-          <div class="lg:col-span-6 bg-obsidian/90 border border-gold-500/30 rounded-2xl p-6 sm:p-7 space-y-5">
-            <div class="flex items-center justify-between">
-              <span class="text-[10px] uppercase tracking-[0.25em] text-gold-400 font-semibold">Recommended Match</span>
-              <span class="text-[10px] font-mono text-emerald-400 flex items-center gap-1.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Global Network Ready
+          <div class="lg:col-span-6 bg-obsidian/95 border border-gold-500/30 rounded-2xl p-5 sm:p-7 space-y-4 sm:space-y-5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] uppercase tracking-[0.22em] text-gold-400 font-semibold">Recommended Match</span>
+              <span class="text-[10px] font-mono text-emerald-400 flex items-center gap-1.5 shrink-0">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Network Ready
               </span>
             </div>
 
             <div>
-              <h3 id="estOutCategory" class="font-serif text-3xl text-white font-medium">Super Midsize Jet</h3>
+              <h3 id="estOutCategory" class="font-serif text-2xl sm:text-3xl text-white font-medium">Super Midsize Jet</h3>
               <p id="estOutAircraft" class="text-xs text-gold-300 mt-1 font-medium">Bombardier Challenger 350 / Citation Longitude</p>
             </div>
 
@@ -376,23 +406,23 @@
               Balanced trans-regional range, stand-up double-club cabin, and efficient tarmac access.
             </p>
 
-            <div class="grid grid-cols-2 gap-4 py-4 border-y border-white/10">
-              <div>
-                <span class="block text-[10px] uppercase tracking-wider text-gray-400 mb-1">Est. Flight Time</span>
-                <span id="estOutTime" class="font-mono text-sm text-white font-semibold">3h 20m (est. one-way)</span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4 py-4 border-y border-white/10">
+              <div class="flex sm:block items-center justify-between">
+                <span class="block text-[10px] uppercase tracking-wider text-gray-400 sm:mb-1">Est. Flight Time</span>
+                <span id="estOutTime" class="font-mono text-sm text-white font-semibold">3h 20m (one-way)</span>
               </div>
-              <div>
-                <span class="block text-[10px] uppercase tracking-wider text-gray-400 mb-1">Indicative Charter Range</span>
-                <span id="estOutPrice" class="font-mono text-sm text-gold-400 font-semibold">US$25,500 – US$31,000</span>
+              <div class="flex sm:block items-center justify-between">
+                <span class="block text-[10px] uppercase tracking-wider text-gray-400 sm:mb-1">Indicative Range</span>
+                <span id="estOutPrice" class="font-mono text-sm text-gold-400 font-semibold">US$25,500 â€“ US$31,000</span>
               </div>
             </div>
 
             <div class="space-y-2">
-              <button type="button" onclick="lockEstimateQuote()" class="w-full py-3 rounded-xl text-xs font-semibold uppercase tracking-widest gold-btn">
-                Lock In Live Availability &amp; Formal Quote
+              <button type="button" onclick="lockEstimateQuote()" class="w-full min-h-[48px] py-3 rounded-xl text-xs font-semibold uppercase tracking-widest gold-btn">
+                Lock In Live Availability &amp; Quote
               </button>
-              <p class="text-[10px] text-gray-500 text-center">
-                Indicative estimates exclude live repositioning, slots, and bespoke catering. Formal all-inclusive quotes issued within 30 minutes.
+              <p class="text-[10px] text-gray-500 text-center leading-relaxed">
+                Indicative figures exclude live repositioning &amp; slots. Formal quotes issued within 30 mins.
               </p>
             </div>
           </div>
@@ -402,108 +432,112 @@
   </section>
 
   <!-- ========================================================= -->
-  <!-- 6. CURATED EXECUTIVE FLEET PREVIEW                        -->
+  <!-- 6. CURATED FLEET PREVIEW (MOBILE TOUCH SWIPE CAROUSEL)    -->
   <!-- ========================================================= -->
-  <section id="fleet" class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
-    <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+  <section id="fleet" class="py-14 sm:py-20 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-14 gap-4 sm:gap-6">
       <div>
-        <p class="text-[11px] uppercase tracking-[0.3em] text-gold-400 font-semibold mb-2">Global Aircraft Access</p>
-        <h2 class="font-serif text-3xl sm:text-5xl font-light text-white">Curated Fleet Categories</h2>
+        <p class="text-[11px] uppercase tracking-[0.28em] text-gold-400 font-semibold mb-2">Global Aircraft Access</p>
+        <div class="flex items-end justify-between gap-4">
+          <h2 class="font-serif text-3xl sm:text-5xl font-light text-white">Curated Fleet Categories</h2>
+          <span class="md:hidden text-[10px] uppercase tracking-widest text-gold-400/80 shrink-0 pb-1">Swipe &rarr;</span>
+        </div>
       </div>
       <div class="flex flex-col sm:flex-row sm:items-center gap-4">
         <p class="text-xs text-gray-400 max-w-sm font-light leading-relaxed">
-          Direct sourcing across audited partner fleets worldwide—matched precisely to your range, runway length, and cabin specification.
+          Direct sourcing across audited partner fleets worldwideâ€”matched precisely to your range, runway, and cabin specification.
         </p>
-        <a href="fleet.htm" class="px-5 py-2.5 rounded-full border border-gold-500/45 text-[11px] uppercase tracking-widest text-gold-300 hover:bg-gold-500 hover:text-obsidian transition-all whitespace-nowrap text-center">
+        <a href="fleet.htm" class="min-h-[44px] px-5 py-2.5 rounded-full border border-gold-500/45 text-[11px] uppercase tracking-widest text-gold-300 hover:bg-gold-500 hover:text-obsidian transition-all whitespace-nowrap flex items-center justify-center">
           Full Fleet &amp; Compare &rarr;
         </a>
       </div>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+    <!-- Horizontal Snap Carousel on Mobile (< md), 4-Col Grid on Desktop -->
+    <div class="flex overflow-x-auto snap-x snap-mandatory no-scrollbar gap-4 -mx-4 px-4 pb-2 md:grid md:grid-cols-2 lg:grid-cols-4 md:gap-6 md:overflow-visible md:mx-0 md:px-0 md:pb-0">
       <!-- Light Jets -->
-      <div class="glass-card glass-card-hover rounded-2xl overflow-hidden group flex flex-col">
-        <div class="relative h-48 overflow-hidden">
+      <div class="w-[80vw] max-w-[310px] shrink-0 snap-center md:w-auto md:max-w-none glass-card glass-card-hover rounded-2xl overflow-hidden group flex flex-col">
+        <div class="relative h-44 sm:h-48 overflow-hidden">
           <img src="assets/images/fleet-light.jpg" alt="Citation CJ4 Light Private Jet" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
           <span class="absolute top-3 right-3 text-[10px] tracking-widest font-semibold uppercase bg-obsidian/80 backdrop-blur-md px-2.5 py-1 rounded-full text-gold-300 border border-gold-500/35">Light Jet</span>
         </div>
-        <div class="p-6 flex-1 flex flex-col justify-between">
+        <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between">
           <div>
             <h3 class="font-serif text-2xl text-white font-medium mb-1">Citation CJ4</h3>
             <p class="text-xs text-gray-400 mb-4 font-light">Agile Southeast Asia hops with direct access to resort &amp; private strips.</p>
             <div class="grid grid-cols-3 gap-2 border-y border-white/10 py-3 mb-5 text-center font-mono">
-              <div><span class="block text-xs font-semibold text-white">4–6</span><span class="text-[9px] uppercase text-gray-400 font-sans">Pax</span></div>
+              <div><span class="block text-xs font-semibold text-white">4â€“6</span><span class="text-[9px] uppercase text-gray-400 font-sans">Pax</span></div>
               <div><span class="block text-xs font-semibold text-white">2,165 nm</span><span class="text-[9px] uppercase text-gray-400 font-sans">Range</span></div>
               <div><span class="block text-xs font-semibold text-white">451 kts</span><span class="text-[9px] uppercase text-gray-400 font-sans">Cruise</span></div>
             </div>
           </div>
-          <button onclick="openModal('Citation CJ4 (Light Jet)')" class="w-full py-2.5 rounded-xl border border-white/15 text-[11px] uppercase tracking-widest text-gray-200 hover:text-obsidian hover:bg-gold-500 hover:border-gold-500 transition-all">
+          <button onclick="openModal('Citation CJ4 (Light Jet)')" class="w-full min-h-[44px] py-2.5 rounded-xl border border-white/15 text-[11px] uppercase tracking-widest text-gray-200 hover:text-obsidian hover:bg-gold-500 hover:border-gold-500 transition-all">
             Request Aircraft
           </button>
         </div>
       </div>
 
       <!-- Super Midsize -->
-      <div class="glass-card glass-card-hover rounded-2xl overflow-hidden group flex flex-col">
-        <div class="relative h-48 overflow-hidden">
+      <div class="w-[80vw] max-w-[310px] shrink-0 snap-center md:w-auto md:max-w-none glass-card glass-card-hover rounded-2xl overflow-hidden group flex flex-col">
+        <div class="relative h-44 sm:h-48 overflow-hidden">
           <img src="assets/images/fleet-midsize.jpg" alt="Challenger 350 Super Midsize Cabin" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
           <span class="absolute top-3 right-3 text-[10px] tracking-widest font-semibold uppercase bg-obsidian/80 backdrop-blur-md px-2.5 py-1 rounded-full text-gold-300 border border-gold-500/35">Super Midsize</span>
         </div>
-        <div class="p-6 flex-1 flex flex-col justify-between">
+        <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between">
           <div>
             <h3 class="font-serif text-2xl text-white font-medium mb-1">Challenger 350</h3>
             <p class="text-xs text-gray-400 mb-4 font-light">Flat-floor stand-up double-club cabin ideal for regional executive charters.</p>
             <div class="grid grid-cols-3 gap-2 border-y border-white/10 py-3 mb-5 text-center font-mono">
-              <div><span class="block text-xs font-semibold text-white">8–9</span><span class="text-[9px] uppercase text-gray-400 font-sans">Pax</span></div>
+              <div><span class="block text-xs font-semibold text-white">8â€“9</span><span class="text-[9px] uppercase text-gray-400 font-sans">Pax</span></div>
               <div><span class="block text-xs font-semibold text-white">3,200 nm</span><span class="text-[9px] uppercase text-gray-400 font-sans">Range</span></div>
               <div><span class="block text-xs font-semibold text-white">470 kts</span><span class="text-[9px] uppercase text-gray-400 font-sans">Cruise</span></div>
             </div>
           </div>
-          <button onclick="openModal('Challenger 350 (Super Midsize)')" class="w-full py-2.5 rounded-xl border border-white/15 text-[11px] uppercase tracking-widest text-gray-200 hover:text-obsidian hover:bg-gold-500 hover:border-gold-500 transition-all">
+          <button onclick="openModal('Challenger 350 (Super Midsize)')" class="w-full min-h-[44px] py-2.5 rounded-xl border border-white/15 text-[11px] uppercase tracking-widest text-gray-200 hover:text-obsidian hover:bg-gold-500 hover:border-gold-500 transition-all">
             Request Aircraft
           </button>
         </div>
       </div>
 
       <!-- Ultra-Long Range -->
-      <div class="glass-card glass-card-hover rounded-2xl overflow-hidden group flex flex-col">
-        <div class="relative h-48 overflow-hidden">
+      <div class="w-[80vw] max-w-[310px] shrink-0 snap-center md:w-auto md:max-w-none glass-card glass-card-hover rounded-2xl overflow-hidden group flex flex-col">
+        <div class="relative h-44 sm:h-48 overflow-hidden">
           <img src="assets/images/fleet-ultralong.jpg" alt="Gulfstream G650ER Ultra Long Range" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
           <span class="absolute top-3 right-3 text-[10px] tracking-widest font-semibold uppercase bg-obsidian/80 backdrop-blur-md px-2.5 py-1 rounded-full text-gold-300 border border-gold-500/35">Ultra-Long Range</span>
         </div>
-        <div class="p-6 flex-1 flex flex-col justify-between">
+        <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between">
           <div>
             <h3 class="font-serif text-2xl text-white font-medium mb-1">G650ER / Global 7500</h3>
             <p class="text-xs text-gray-400 mb-4 font-light">Non-stop Singapore to London, Geneva, or Tokyo with full sleeping suites.</p>
             <div class="grid grid-cols-3 gap-2 border-y border-white/10 py-3 mb-5 text-center font-mono">
-              <div><span class="block text-xs font-semibold text-white">14–19</span><span class="text-[9px] uppercase text-gray-400 font-sans">Pax</span></div>
+              <div><span class="block text-xs font-semibold text-white">14â€“19</span><span class="text-[9px] uppercase text-gray-400 font-sans">Pax</span></div>
               <div><span class="block text-xs font-semibold text-white">7,500 nm</span><span class="text-[9px] uppercase text-gray-400 font-sans">Range</span></div>
               <div><span class="block text-xs font-semibold text-white">M 0.90</span><span class="text-[9px] uppercase text-gray-400 font-sans">Speed</span></div>
             </div>
           </div>
-          <button onclick="openModal('Gulfstream G650ER / Global 7500')" class="w-full py-2.5 rounded-xl border border-white/15 text-[11px] uppercase tracking-widest text-gray-200 hover:text-obsidian hover:bg-gold-500 hover:border-gold-500 transition-all">
+          <button onclick="openModal('Gulfstream G650ER / Global 7500')" class="w-full min-h-[44px] py-2.5 rounded-xl border border-white/15 text-[11px] uppercase tracking-widest text-gray-200 hover:text-obsidian hover:bg-gold-500 hover:border-gold-500 transition-all">
             Request Aircraft
           </button>
         </div>
       </div>
 
       <!-- VIP Airliners & Heavy Cargo -->
-      <div class="glass-card glass-card-hover rounded-2xl overflow-hidden group flex flex-col">
-        <div class="relative h-48 overflow-hidden">
+      <div class="w-[80vw] max-w-[310px] shrink-0 snap-center md:w-auto md:max-w-none glass-card glass-card-hover rounded-2xl overflow-hidden group flex flex-col">
+        <div class="relative h-44 sm:h-48 overflow-hidden">
           <img src="assets/images/fleet-vip.jpg" alt="Boeing Business Jet VIP Airliner" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
           <span class="absolute top-3 right-3 text-[10px] tracking-widest font-semibold uppercase bg-obsidian/80 backdrop-blur-md px-2.5 py-1 rounded-full text-gold-300 border border-gold-500/35">VIP Airliner / Cargo</span>
         </div>
-        <div class="p-6 flex-1 flex flex-col justify-between">
+        <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between">
           <div>
             <h3 class="font-serif text-2xl text-white font-medium mb-1">Boeing BBJ &amp; Freighters</h3>
             <p class="text-xs text-gray-400 mb-4 font-light">Heads of state, corporate groups, ACMI airliners, and odd-size cargo charters.</p>
             <div class="grid grid-cols-3 gap-2 border-y border-white/10 py-3 mb-5 text-center font-mono">
-              <div><span class="block text-xs font-semibold text-white">19–180+</span><span class="text-[9px] uppercase text-gray-400 font-sans">Pax/Cap</span></div>
+              <div><span class="block text-xs font-semibold text-white">19â€“180+</span><span class="text-[9px] uppercase text-gray-400 font-sans">Pax/Cap</span></div>
               <div><span class="block text-xs font-semibold text-white">6,200 nm</span><span class="text-[9px] uppercase text-gray-400 font-sans">Range</span></div>
               <div><span class="block text-xs font-semibold text-white">24/7</span><span class="text-[9px] uppercase text-gray-400 font-sans">AOG</span></div>
             </div>
           </div>
-          <button onclick="openModal('VIP Airliner / Heavy Cargo Charter')" class="w-full py-2.5 rounded-xl border border-white/15 text-[11px] uppercase tracking-widest text-gray-200 hover:text-obsidian hover:bg-gold-500 hover:border-gold-500 transition-all">
+          <button onclick="openModal('VIP Airliner / Heavy Cargo Charter')" class="w-full min-h-[44px] py-2.5 rounded-xl border border-white/15 text-[11px] uppercase tracking-widest text-gray-200 hover:text-obsidian hover:bg-gold-500 hover:border-gold-500 transition-all">
             Request Aircraft
           </button>
         </div>
@@ -514,11 +548,11 @@
   <!-- ========================================================= -->
   <!-- 7. FULL-SPECTRUM AVIATION SERVICES (6 CORE DIVISIONS)     -->
   <!-- ========================================================= -->
-  <section id="services" class="py-24 bg-surface/40 border-t border-white/10 reveal">
+  <section id="services" class="py-14 sm:py-20 lg:py-24 bg-surface/40 border-t border-white/10 reveal">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-14 gap-4">
         <div>
-          <p class="text-[11px] uppercase tracking-[0.3em] text-gold-400 font-semibold mb-2">End-to-End Capabilities</p>
+          <p class="text-[11px] uppercase tracking-[0.28em] text-gold-400 font-semibold mb-2">End-to-End Capabilities</p>
           <h2 class="font-serif text-3xl sm:text-5xl font-light text-white">Bespoke Aviation Solutions</h2>
         </div>
         <a href="ourservices.htm" class="text-xs uppercase tracking-[0.2em] text-gold-400 hover:text-gold-300 font-semibold">
@@ -526,57 +560,57 @@
         </a>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <a href="ourservices.htm#private-jet" class="glass-card glass-card-hover p-7 rounded-2xl flex flex-col justify-between group">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+        <a href="ourservices.htm#private-jet" class="glass-card glass-card-hover p-5 sm:p-7 rounded-2xl flex flex-col justify-between group active:border-gold-500/50">
           <div>
-            <span class="text-[10px] font-mono uppercase tracking-[0.22em] text-gold-400 block mb-3">01 · Executive Mobility</span>
-            <h3 class="font-serif text-2xl text-white font-medium mb-3 group-hover:text-gold-300 transition-colors">Private Jet &amp; Diplomatic Charter</h3>
-            <p class="text-xs text-gray-400 leading-relaxed font-light mb-5">Discreet manifests, private FBO tarmac access at Seletar &amp; JetQuay, diplomatic overflight clearances, and tailored fine-dining cabin service.</p>
+            <span class="text-[10px] font-mono uppercase tracking-[0.22em] text-gold-400 block mb-2 sm:mb-3">01 Â· Executive Mobility</span>
+            <h3 class="font-serif text-2xl text-white font-medium mb-2 sm:mb-3 group-hover:text-gold-300 transition-colors">Private Jet &amp; Diplomatic Charter</h3>
+            <p class="text-xs text-gray-400 leading-relaxed font-light mb-4 sm:mb-5">Discreet manifests, private FBO tarmac access at Seletar &amp; JetQuay, diplomatic overflight clearances, and tailored fine-dining cabin service.</p>
           </div>
           <span class="text-[11px] uppercase tracking-widest text-gold-400 font-semibold">View Service &rarr;</span>
         </a>
 
-        <a href="ourservices.htm#sales-leasing" class="glass-card glass-card-hover p-7 rounded-2xl flex flex-col justify-between group">
+        <a href="ourservices.htm#sales-leasing" class="glass-card glass-card-hover p-5 sm:p-7 rounded-2xl flex flex-col justify-between group active:border-gold-500/50">
           <div>
-            <span class="text-[10px] font-mono uppercase tracking-[0.22em] text-gold-400 block mb-3">02 · Fleet Advisory</span>
-            <h3 class="font-serif text-2xl text-white font-medium mb-3 group-hover:text-gold-300 transition-colors">Aircraft Sales &amp; ACMI / Dry Leasing</h3>
-            <p class="text-xs text-gray-400 leading-relaxed font-light mb-5">Outright aircraft acquisitions, dry/wet/ACMI commercial leases, technical pre-purchase surveys, and structured international aviation financing.</p>
+            <span class="text-[10px] font-mono uppercase tracking-[0.22em] text-gold-400 block mb-2 sm:mb-3">02 Â· Fleet Advisory</span>
+            <h3 class="font-serif text-2xl text-white font-medium mb-2 sm:mb-3 group-hover:text-gold-300 transition-colors">Aircraft Sales &amp; ACMI / Dry Leasing</h3>
+            <p class="text-xs text-gray-400 leading-relaxed font-light mb-4 sm:mb-5">Outright aircraft acquisitions, dry/wet/ACMI commercial leases, technical pre-purchase surveys, and structured international aviation financing.</p>
           </div>
           <span class="text-[11px] uppercase tracking-widest text-gold-400 font-semibold">View Service &rarr;</span>
         </a>
 
-        <a href="ourservices.htm#cargo-aog" class="glass-card glass-card-hover p-7 rounded-2xl flex flex-col justify-between group">
+        <a href="ourservices.htm#cargo-aog" class="glass-card glass-card-hover p-5 sm:p-7 rounded-2xl flex flex-col justify-between group active:border-gold-500/50">
           <div>
-            <span class="text-[10px] font-mono uppercase tracking-[0.22em] text-gold-400 block mb-3">03 · Critical Logistics</span>
-            <h3 class="font-serif text-2xl text-white font-medium mb-3 group-hover:text-gold-300 transition-colors">Heavy Cargo &amp; AOG Rapid Response</h3>
-            <p class="text-xs text-gray-400 leading-relaxed font-light mb-5">Outsize industrial equipment, urgent Airline-on-Ground (AOG) engine parts, military mobilization, and time-critical air freight worldwide.</p>
+            <span class="text-[10px] font-mono uppercase tracking-[0.22em] text-gold-400 block mb-2 sm:mb-3">03 Â· Critical Logistics</span>
+            <h3 class="font-serif text-2xl text-white font-medium mb-2 sm:mb-3 group-hover:text-gold-300 transition-colors">Heavy Cargo &amp; AOG Rapid Response</h3>
+            <p class="text-xs text-gray-400 leading-relaxed font-light mb-4 sm:mb-5">Outsize industrial equipment, urgent Airline-on-Ground (AOG) engine parts, military mobilization, and time-critical air freight worldwide.</p>
           </div>
           <span class="text-[11px] uppercase tracking-widest text-gold-400 font-semibold">View Service &rarr;</span>
         </a>
 
-        <a href="ourservices.htm#group-charter" class="glass-card glass-card-hover p-7 rounded-2xl flex flex-col justify-between group">
+        <a href="ourservices.htm#group-charter" class="glass-card glass-card-hover p-5 sm:p-7 rounded-2xl flex flex-col justify-between group active:border-gold-500/50">
           <div>
-            <span class="text-[10px] font-mono uppercase tracking-[0.22em] text-gold-400 block mb-3">04 · Group Aviation</span>
-            <h3 class="font-serif text-2xl text-white font-medium mb-3 group-hover:text-gold-300 transition-colors">Group, Incentive &amp; Event Charters</h3>
-            <p class="text-xs text-gray-400 leading-relaxed font-light mb-5">Dedicated commercial airliners for corporate summits, sports teams, entertainment tours, and high-capacity crew rotations on custom schedules.</p>
+            <span class="text-[10px] font-mono uppercase tracking-[0.22em] text-gold-400 block mb-2 sm:mb-3">04 Â· Group Aviation</span>
+            <h3 class="font-serif text-2xl text-white font-medium mb-2 sm:mb-3 group-hover:text-gold-300 transition-colors">Group, Incentive &amp; Event Charters</h3>
+            <p class="text-xs text-gray-400 leading-relaxed font-light mb-4 sm:mb-5">Dedicated commercial airliners for corporate summits, sports teams, entertainment tours, and high-capacity crew rotations on custom schedules.</p>
           </div>
           <span class="text-[11px] uppercase tracking-widest text-gold-400 font-semibold">View Service &rarr;</span>
         </a>
 
-        <a href="ourservices.htm#medevac" class="glass-card glass-card-hover p-7 rounded-2xl flex flex-col justify-between group">
+        <a href="ourservices.htm#medevac" class="glass-card glass-card-hover p-5 sm:p-7 rounded-2xl flex flex-col justify-between group active:border-gold-500/50">
           <div>
-            <span class="text-[10px] font-mono uppercase tracking-[0.22em] text-gold-400 block mb-3">05 · Emergency Missions</span>
-            <h3 class="font-serif text-2xl text-white font-medium mb-3 group-hover:text-gold-300 transition-colors">Medevac, Relief &amp; Repatriation</h3>
-            <p class="text-xs text-gray-400 leading-relaxed font-light mb-5">Bed-to-bed ICU air ambulances with flight physicians, disaster relief airlifts, and coordinated mass repatriation flights on rapid standby.</p>
+            <span class="text-[10px] font-mono uppercase tracking-[0.22em] text-gold-400 block mb-2 sm:mb-3">05 Â· Emergency Missions</span>
+            <h3 class="font-serif text-2xl text-white font-medium mb-2 sm:mb-3 group-hover:text-gold-300 transition-colors">Medevac, Relief &amp; Repatriation</h3>
+            <p class="text-xs text-gray-400 leading-relaxed font-light mb-4 sm:mb-5">Bed-to-bed ICU air ambulances with flight physicians, disaster relief airlifts, and coordinated mass repatriation flights on rapid standby.</p>
           </div>
           <span class="text-[11px] uppercase tracking-widest text-gold-400 font-semibold">View Service &rarr;</span>
         </a>
 
-        <a href="ourservices.htm#gsa-ops" class="glass-card glass-card-hover p-7 rounded-2xl flex flex-col justify-between group">
+        <a href="ourservices.htm#gsa-ops" class="glass-card glass-card-hover p-5 sm:p-7 rounded-2xl flex flex-col justify-between group active:border-gold-500/50">
           <div>
-            <span class="text-[10px] font-mono uppercase tracking-[0.22em] text-gold-400 block mb-3">06 · Airline Representation</span>
-            <h3 class="font-serif text-2xl text-white font-medium mb-3 group-hover:text-gold-300 transition-colors">Airline GSA &amp; Station Management</h3>
-            <p class="text-xs text-gray-400 leading-relaxed font-light mb-5">Passenger &amp; cargo General Sales Agent representation, airport station supervision, landing/overflight permits, fuel logistics, and ground handling.</p>
+            <span class="text-[10px] font-mono uppercase tracking-[0.22em] text-gold-400 block mb-2 sm:mb-3">06 Â· Airline Representation</span>
+            <h3 class="font-serif text-2xl text-white font-medium mb-2 sm:mb-3 group-hover:text-gold-300 transition-colors">Airline GSA &amp; Station Management</h3>
+            <p class="text-xs text-gray-400 leading-relaxed font-light mb-4 sm:mb-5">Passenger &amp; cargo General Sales Agent representation, airport station supervision, landing/overflight permits, fuel logistics, and ground handling.</p>
           </div>
           <span class="text-[11px] uppercase tracking-widest text-gold-400 font-semibold">View Service &rarr;</span>
         </a>
@@ -585,30 +619,34 @@
   </section>
 
   <!-- ========================================================= -->
-  <!-- 8. LIVE EMPTY LEGS & GLOBAL CORRIDORS                     -->
+  <!-- 8. LIVE EMPTY LEGS (MOBILE SWIPE CAROUSEL) & CORRIDORS    -->
   <!-- ========================================================= -->
-  <section id="emptylegs" class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
-    <div class="glass-card rounded-3xl p-7 sm:p-12 relative overflow-hidden border border-gold-500/20">
+  <section id="emptylegs" class="py-14 sm:py-20 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+    <div class="glass-card rounded-2xl sm:rounded-3xl p-5 sm:p-10 lg:p-12 relative overflow-hidden border border-gold-500/20">
       <div class="absolute -right-24 -top-24 w-96 h-96 rounded-full bg-gold-500/10 filter blur-3xl pointer-events-none"></div>
 
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-7 sm:mb-10">
         <div>
-          <div class="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.25em] text-gold-400 font-semibold mb-2">
+          <div class="inline-flex items-center gap-2 text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-gold-400 font-semibold mb-2">
             <span class="w-2 h-2 rounded-full bg-gold-400 animate-pulse"></span>
             Preferential One-Way Repositioning
           </div>
-          <h2 class="font-serif text-3xl sm:text-4xl text-white font-light">Featured Empty Leg Sectors</h2>
+          <div class="flex items-end justify-between gap-3">
+            <h2 class="font-serif text-3xl sm:text-4xl text-white font-light">Featured Empty Leg Sectors</h2>
+            <span class="md:hidden text-[10px] uppercase tracking-widest text-gold-400/80 shrink-0 pb-1">Swipe &rarr;</span>
+          </div>
           <p class="text-xs text-gray-400 font-light mt-1.5 max-w-xl">
-            Access significant savings on scheduled positioning flights across Asia-Pacific, Middle East, and European private hubs. Updated daily via our Changi ops desk.
+            Significant savings on scheduled positioning flights across Asia-Pacific, Middle East, and European private hubs.
           </p>
         </div>
-        <button onclick="openModal('Empty Leg Alerts & Live Routes')" class="px-6 py-3 rounded-full text-[11px] font-semibold uppercase tracking-widest border border-gold-500/50 text-gold-300 hover:bg-gold-500 hover:text-obsidian transition-all whitespace-nowrap">
+        <button onclick="openModal('Empty Leg Alerts & Live Routes')" class="min-h-[44px] px-6 py-3 rounded-full text-[11px] font-semibold uppercase tracking-widest border border-gold-500/50 text-gold-300 hover:bg-gold-500 hover:text-obsidian transition-all whitespace-nowrap">
           Request Live Empty Leg Sheet
         </button>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-        <div class="bg-obsidian/80 border border-white/10 rounded-2xl p-5 hover:border-gold-500/45 transition-all">
+      <!-- Horizontal Snap Carousel on Mobile (< md), 4-Col Grid on Desktop -->
+      <div class="flex overflow-x-auto snap-x snap-mandatory no-scrollbar gap-3.5 -mx-5 px-5 pb-2 md:grid md:grid-cols-2 lg:grid-cols-4 md:gap-5 md:overflow-visible md:mx-0 md:px-0 md:pb-0">
+        <div class="w-[76vw] max-w-[285px] shrink-0 snap-center md:w-auto md:max-w-none bg-obsidian/85 border border-white/10 rounded-2xl p-5 hover:border-gold-500/45 transition-all">
           <div class="flex justify-between items-center text-[10px] tracking-wider text-gray-400 uppercase mb-3">
             <span>Flexible Dates</span>
             <span class="text-gold-400 font-semibold">Citation CJ4</span>
@@ -618,13 +656,13 @@
             <span class="text-gold-400">&rarr;</span>
             <span>Bali (DPS)</span>
           </div>
-          <p class="text-[11px] text-gray-500 mb-4">Up to 6 Pax · ~2h 30m</p>
-          <button onclick="openModal('Empty Leg: Singapore (XSP) to Bali (DPS)', 'Singapore (XSP)', 'Bali (DPS)')" class="w-full py-2 rounded-lg bg-surface hover:bg-gold-500 hover:text-obsidian text-gold-300 text-[10px] font-semibold uppercase tracking-widest transition-colors">
+          <p class="text-[11px] text-gray-500 mb-4">Up to 6 Pax Â· ~2h 30m</p>
+          <button onclick="openModal('Empty Leg: Singapore (XSP) to Bali (DPS)', 'Singapore (XSP)', 'Bali (DPS)')" class="w-full min-h-[42px] py-2.5 rounded-xl bg-surface hover:bg-gold-500 hover:text-obsidian text-gold-300 text-[10px] font-semibold uppercase tracking-widest transition-colors">
             Check Availability
           </button>
         </div>
 
-        <div class="bg-obsidian/80 border border-white/10 rounded-2xl p-5 hover:border-gold-500/45 transition-all">
+        <div class="w-[76vw] max-w-[285px] shrink-0 snap-center md:w-auto md:max-w-none bg-obsidian/85 border border-white/10 rounded-2xl p-5 hover:border-gold-500/45 transition-all">
           <div class="flex justify-between items-center text-[10px] tracking-wider text-gray-400 uppercase mb-3">
             <span>Flexible Dates</span>
             <span class="text-gold-400 font-semibold">Challenger 350</span>
@@ -634,13 +672,13 @@
             <span class="text-gold-400">&rarr;</span>
             <span>Hong Kong (HKG)</span>
           </div>
-          <p class="text-[11px] text-gray-500 mb-4">Up to 9 Pax · ~3h 30m</p>
-          <button onclick="openModal('Empty Leg: Singapore (XSP) to Hong Kong (HKG)', 'Singapore (XSP)', 'Hong Kong (HKG)')" class="w-full py-2 rounded-lg bg-surface hover:bg-gold-500 hover:text-obsidian text-gold-300 text-[10px] font-semibold uppercase tracking-widest transition-colors">
+          <p class="text-[11px] text-gray-500 mb-4">Up to 9 Pax Â· ~3h 30m</p>
+          <button onclick="openModal('Empty Leg: Singapore (XSP) to Hong Kong (HKG)', 'Singapore (XSP)', 'Hong Kong (HKG)')" class="w-full min-h-[42px] py-2.5 rounded-xl bg-surface hover:bg-gold-500 hover:text-obsidian text-gold-300 text-[10px] font-semibold uppercase tracking-widest transition-colors">
             Check Availability
           </button>
         </div>
 
-        <div class="bg-obsidian/80 border border-white/10 rounded-2xl p-5 hover:border-gold-500/45 transition-all">
+        <div class="w-[76vw] max-w-[285px] shrink-0 snap-center md:w-auto md:max-w-none bg-obsidian/85 border border-white/10 rounded-2xl p-5 hover:border-gold-500/45 transition-all">
           <div class="flex justify-between items-center text-[10px] tracking-wider text-gray-400 uppercase mb-3">
             <span>Flexible Dates</span>
             <span class="text-gold-400 font-semibold">Global 7500</span>
@@ -650,13 +688,13 @@
             <span class="text-gold-400">&rarr;</span>
             <span>Geneva (GVA)</span>
           </div>
-          <p class="text-[11px] text-gray-500 mb-4">Up to 14 Pax · ~6h 25m</p>
-          <button onclick="openModal('Empty Leg: Dubai (DWC) to Geneva (GVA)', 'Dubai (DWC)', 'Geneva (GVA)')" class="w-full py-2 rounded-lg bg-surface hover:bg-gold-500 hover:text-obsidian text-gold-300 text-[10px] font-semibold uppercase tracking-widest transition-colors">
+          <p class="text-[11px] text-gray-500 mb-4">Up to 14 Pax Â· ~6h 25m</p>
+          <button onclick="openModal('Empty Leg: Dubai (DWC) to Geneva (GVA)', 'Dubai (DWC)', 'Geneva (GVA)')" class="w-full min-h-[42px] py-2.5 rounded-xl bg-surface hover:bg-gold-500 hover:text-obsidian text-gold-300 text-[10px] font-semibold uppercase tracking-widest transition-colors">
             Check Availability
           </button>
         </div>
 
-        <div class="bg-obsidian/80 border border-white/10 rounded-2xl p-5 hover:border-gold-500/45 transition-all">
+        <div class="w-[76vw] max-w-[285px] shrink-0 snap-center md:w-auto md:max-w-none bg-obsidian/85 border border-white/10 rounded-2xl p-5 hover:border-gold-500/45 transition-all">
           <div class="flex justify-between items-center text-[10px] tracking-wider text-gray-400 uppercase mb-3">
             <span>Flexible Dates</span>
             <span class="text-gold-400 font-semibold">Gulfstream G650</span>
@@ -666,15 +704,15 @@
             <span class="text-gold-400">&rarr;</span>
             <span>Nice (NCE)</span>
           </div>
-          <p class="text-[11px] text-gray-500 mb-4">Up to 14 Pax · ~1h 50m</p>
-          <button onclick="openModal('Empty Leg: London (FAB) to Nice (NCE)', 'London (FAB)', 'Nice (NCE)')" class="w-full py-2 rounded-lg bg-surface hover:bg-gold-500 hover:text-obsidian text-gold-300 text-[10px] font-semibold uppercase tracking-widest transition-colors">
+          <p class="text-[11px] text-gray-500 mb-4">Up to 14 Pax Â· ~1h 50m</p>
+          <button onclick="openModal('Empty Leg: London (FAB) to Nice (NCE)', 'London (FAB)', 'Nice (NCE)')" class="w-full min-h-[42px] py-2.5 rounded-xl bg-surface hover:bg-gold-500 hover:text-obsidian text-gold-300 text-[10px] font-semibold uppercase tracking-widest transition-colors">
             Check Availability
           </button>
         </div>
       </div>
 
       <!-- Global Regional Hubs Strip -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-8 pt-8 border-t border-white/10 text-xs">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-7 pt-7 border-t border-white/10 text-xs">
         <div>
           <span class="text-gold-400 font-semibold uppercase tracking-wider text-[10px] block mb-1">Asia-Pacific HQ</span>
           <p class="text-gray-400 font-light">Singapore (SIN/XSP), Hong Kong, Tokyo, Jakarta, Bali, Sydney</p>
@@ -696,40 +734,50 @@
   </section>
 
   <!-- ========================================================= -->
-  <!-- 9. CLIENT JOURNEY TIMELINE (RAMP-TO-RAMP PRECISION)       -->
+  <!-- 9. CLIENT JOURNEY TIMELINE (COMPACT MOBILE TIMELINE)      -->
   <!-- ========================================================= -->
-  <section class="py-24 bg-surface/40 border-y border-white/10 reveal">
+  <section class="py-14 sm:py-20 lg:py-24 bg-surface/40 border-y border-white/10 reveal">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-2xl mx-auto mb-16">
-        <p class="text-[11px] uppercase tracking-[0.3em] text-gold-400 font-semibold mb-2">How We Deliver</p>
+      <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-16">
+        <p class="text-[11px] uppercase tracking-[0.28em] text-gold-400 font-semibold mb-2">How We Deliver</p>
         <h2 class="font-serif text-3xl sm:text-5xl font-light text-white">The Charter Experience</h2>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-5 gap-6">
-        <div class="glass-card p-6 rounded-2xl relative">
-          <span class="font-mono text-xs text-gold-400 block mb-3">01</span>
-          <h3 class="font-serif text-xl text-white mb-2">Mission Brief</h3>
-          <p class="text-xs text-gray-400 font-light leading-relaxed">Share your route, schedule, passenger count, or cargo specs via phone, WhatsApp, or web.</p>
+      <div class="grid grid-cols-1 md:grid-cols-5 gap-3.5 md:gap-6">
+        <div class="glass-card p-4 sm:p-6 rounded-2xl flex md:block items-start gap-4">
+          <span class="w-9 h-9 rounded-full bg-gold-500/10 border border-gold-500/35 flex items-center justify-center font-mono text-xs text-gold-400 shrink-0 md:mb-3">01</span>
+          <div>
+            <h3 class="font-serif text-xl text-white mb-1 md:mb-2">Mission Brief</h3>
+            <p class="text-xs text-gray-400 font-light leading-relaxed">Share your route, schedule, passenger count, or cargo specs via phone, WhatsApp, or web.</p>
+          </div>
         </div>
-        <div class="glass-card p-6 rounded-2xl relative">
-          <span class="font-mono text-xs text-gold-400 block mb-3">02</span>
-          <h3 class="font-serif text-xl text-white mb-2">Aircraft Match</h3>
-          <p class="text-xs text-gray-400 font-light leading-relaxed">Within 30 minutes we source vetted aircraft options with transparent all-in pricing.</p>
+        <div class="glass-card p-4 sm:p-6 rounded-2xl flex md:block items-start gap-4">
+          <span class="w-9 h-9 rounded-full bg-gold-500/10 border border-gold-500/35 flex items-center justify-center font-mono text-xs text-gold-400 shrink-0 md:mb-3">02</span>
+          <div>
+            <h3 class="font-serif text-xl text-white mb-1 md:mb-2">Aircraft Match</h3>
+            <p class="text-xs text-gray-400 font-light leading-relaxed">Within 30 minutes we source vetted aircraft options with transparent all-in pricing.</p>
+          </div>
         </div>
-        <div class="glass-card p-6 rounded-2xl relative">
-          <span class="font-mono text-xs text-gold-400 block mb-3">03</span>
-          <h3 class="font-serif text-xl text-white mb-2">Permits &amp; Catering</h3>
-          <p class="text-xs text-gray-400 font-light leading-relaxed">We clear overflight/landing permits, FBO slots, customs, security, and bespoke cabin dining.</p>
+        <div class="glass-card p-4 sm:p-6 rounded-2xl flex md:block items-start gap-4">
+          <span class="w-9 h-9 rounded-full bg-gold-500/10 border border-gold-500/35 flex items-center justify-center font-mono text-xs text-gold-400 shrink-0 md:mb-3">03</span>
+          <div>
+            <h3 class="font-serif text-xl text-white mb-1 md:mb-2">Permits &amp; Catering</h3>
+            <p class="text-xs text-gray-400 font-light leading-relaxed">We clear overflight/landing permits, FBO slots, customs, security, and bespoke cabin dining.</p>
+          </div>
         </div>
-        <div class="glass-card p-6 rounded-2xl relative">
-          <span class="font-mono text-xs text-gold-400 block mb-3">04</span>
-          <h3 class="font-serif text-xl text-white mb-2">Private Boarding</h3>
-          <p class="text-xs text-gray-400 font-light leading-relaxed">Arrive 15 minutes before departure via private executive terminals with seamless tarmac transfer.</p>
+        <div class="glass-card p-4 sm:p-6 rounded-2xl flex md:block items-start gap-4">
+          <span class="w-9 h-9 rounded-full bg-gold-500/10 border border-gold-500/35 flex items-center justify-center font-mono text-xs text-gold-400 shrink-0 md:mb-3">04</span>
+          <div>
+            <h3 class="font-serif text-xl text-white mb-1 md:mb-2">Private Boarding</h3>
+            <p class="text-xs text-gray-400 font-light leading-relaxed">Arrive 15 minutes before departure via private executive terminals with seamless tarmac transfer.</p>
+          </div>
         </div>
-        <div class="glass-card p-6 rounded-2xl relative border-gold-500/35">
-          <span class="font-mono text-xs text-gold-400 block mb-3">05</span>
-          <h3 class="font-serif text-xl text-white mb-2">24/7 Flight Watch</h3>
-          <p class="text-xs text-gray-400 font-light leading-relaxed">Our Changi operations desk monitors every flight sector from wheels-up to arrival ground transfer.</p>
+        <div class="glass-card p-4 sm:p-6 rounded-2xl flex md:block items-start gap-4 border-gold-500/35">
+          <span class="w-9 h-9 rounded-full bg-gold-500/20 border border-gold-500/50 flex items-center justify-center font-mono text-xs text-gold-300 shrink-0 md:mb-3">05</span>
+          <div>
+            <h3 class="font-serif text-xl text-white mb-1 md:mb-2">24/7 Flight Watch</h3>
+            <p class="text-xs text-gray-400 font-light leading-relaxed">Our Changi operations desk monitors every flight sector from wheels-up to arrival ground transfer.</p>
+          </div>
         </div>
       </div>
     </div>
@@ -738,19 +786,19 @@
   <!-- ========================================================= -->
   <!-- 10. FREQUENTLY ASKED QUESTIONS                            -->
   <!-- ========================================================= -->
-  <section id="faq" class="py-24 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
-    <div class="text-center mb-12">
-      <p class="text-[11px] uppercase tracking-[0.3em] text-gold-400 font-semibold mb-2">Transparency &amp; Clarity</p>
+  <section id="faq" class="py-14 sm:py-20 lg:py-24 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+    <div class="text-center mb-9 sm:mb-12">
+      <p class="text-[11px] uppercase tracking-[0.28em] text-gold-400 font-semibold mb-2">Transparency &amp; Clarity</p>
       <h2 class="font-serif text-3xl sm:text-5xl font-light text-white">Frequently Asked Questions</h2>
     </div>
 
-    <div class="space-y-4">
+    <div class="space-y-3.5 sm:space-y-4">
       <div class="faq-item glass-card rounded-2xl open">
-        <button type="button" class="faq-trigger w-full px-6 py-5 flex items-center justify-between text-left gap-4">
-          <span class="font-serif text-xl text-white">How quickly can an aircraft be ready to depart?</span>
+        <button type="button" class="faq-trigger w-full min-h-[56px] px-5 sm:px-6 py-4 sm:py-5 flex items-center justify-between text-left gap-4">
+          <span class="font-serif text-lg sm:text-xl text-white leading-snug">How quickly can an aircraft be ready to depart?</span>
           <svg class="faq-chevron w-5 h-5 text-gray-400 transition-transform duration-300 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 9l-7 7-7-7"/></svg>
         </button>
-        <div class="faq-content px-6">
+        <div class="faq-content px-5 sm:px-6">
           <p class="text-xs sm:text-sm text-gray-400 font-light leading-relaxed pb-5">
             For urgent executive, AOG, or medical evacuation flights, aircraft can frequently be positioned and cleared for takeoff in as little as 2 to 4 hours depending on international overflight permit requirements.
           </p>
@@ -758,11 +806,11 @@
       </div>
 
       <div class="faq-item glass-card rounded-2xl">
-        <button type="button" class="faq-trigger w-full px-6 py-5 flex items-center justify-between text-left gap-4">
-          <span class="font-serif text-xl text-white">What safety standards do your partner operators meet?</span>
+        <button type="button" class="faq-trigger w-full min-h-[56px] px-5 sm:px-6 py-4 sm:py-5 flex items-center justify-between text-left gap-4">
+          <span class="font-serif text-lg sm:text-xl text-white leading-snug">What safety standards do your partner operators meet?</span>
           <svg class="faq-chevron w-5 h-5 text-gray-400 transition-transform duration-300 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 9l-7 7-7-7"/></svg>
         </button>
-        <div class="faq-content px-6">
+        <div class="faq-content px-5 sm:px-6">
           <p class="text-xs sm:text-sm text-gray-400 font-light leading-relaxed pb-5">
             Every flight is operated exclusively by licensed commercial air carriers complying with CAAS, ICAO Annex 19, FAA Part 135, or EASA Air Operator Certificate (AOC) regulations, with rigorous independent safety vetting (ARG/US, Wyvern, and IS-BAO where applicable).
           </p>
@@ -770,23 +818,23 @@
       </div>
 
       <div class="faq-item glass-card rounded-2xl">
-        <button type="button" class="faq-trigger w-full px-6 py-5 flex items-center justify-between text-left gap-4">
-          <span class="font-serif text-xl text-white">How is private jet charter pricing calculated?</span>
+        <button type="button" class="faq-trigger w-full min-h-[56px] px-5 sm:px-6 py-4 sm:py-5 flex items-center justify-between text-left gap-4">
+          <span class="font-serif text-lg sm:text-xl text-white leading-snug">How is private jet charter pricing calculated?</span>
           <svg class="faq-chevron w-5 h-5 text-gray-400 transition-transform duration-300 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 9l-7 7-7-7"/></svg>
         </button>
-        <div class="faq-content px-6">
+        <div class="faq-content px-5 sm:px-6">
           <p class="text-xs sm:text-sm text-gray-400 font-light leading-relaxed pb-5">
-            Charter pricing covers the entire aircraft rather than per-seat fares. Your formal quotation transparently includes flight hours, fuel, crew expenses, airport landing/FBO ramp fees, navigation permits, and standard VIP catering—with zero hidden markups.
+            Charter pricing covers the entire aircraft rather than per-seat fares. Your formal quotation transparently includes flight hours, fuel, crew expenses, airport landing/FBO ramp fees, navigation permits, and standard VIP cateringâ€”with zero hidden markups.
           </p>
         </div>
       </div>
 
       <div class="faq-item glass-card rounded-2xl">
-        <button type="button" class="faq-trigger w-full px-6 py-5 flex items-center justify-between text-left gap-4">
-          <span class="font-serif text-xl text-white">Do you handle aircraft purchases, ACMI leases, and airline GSA?</span>
+        <button type="button" class="faq-trigger w-full min-h-[56px] px-5 sm:px-6 py-4 sm:py-5 flex items-center justify-between text-left gap-4">
+          <span class="font-serif text-lg sm:text-xl text-white leading-snug">Do you handle aircraft purchases, ACMI leases, and airline GSA?</span>
           <svg class="faq-chevron w-5 h-5 text-gray-400 transition-transform duration-300 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 9l-7 7-7-7"/></svg>
         </button>
-        <div class="faq-content px-6">
+        <div class="faq-content px-5 sm:px-6">
           <p class="text-xs sm:text-sm text-gray-400 font-light leading-relaxed pb-5">
             Yes. Beyond on-demand charters, Aircraft Charters International Pte Ltd specializes in outright aircraft sales, dry/wet/ACMI commercial leases, passenger and cargo General Sales Agency (GSA), and airport station management supervision.
           </p>
@@ -798,34 +846,34 @@
   <!-- ========================================================= -->
   <!-- 11. GLOBAL FOOTER & LIVE WORLD FLIGHT DESK CLOCKS         -->
   <!-- ========================================================= -->
-  <footer class="mt-auto bg-surface border-t border-white/10 pt-16 pb-10">
+  <footer class="mt-auto bg-surface border-t border-white/10 pt-12 sm:pt-16 pb-24 md:pb-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <!-- Live Global Clocks -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pb-12 border-b border-white/10 text-center">
-        <div class="p-4 rounded-xl bg-obsidian/70 border border-gold-500/25">
-          <span class="text-[10px] tracking-[0.22em] uppercase text-gold-300 block mb-1">Singapore (HQ)</span>
-          <span id="tz-sg" class="font-mono text-sm text-white font-semibold">--:-- SGT</span>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 pb-10 sm:pb-12 border-b border-white/10 text-center">
+        <div class="p-3.5 sm:p-4 rounded-xl bg-obsidian/70 border border-gold-500/25">
+          <span class="text-[9.5px] sm:text-[10px] tracking-[0.2em] uppercase text-gold-300 block mb-1">Singapore (HQ)</span>
+          <span id="tz-sg" class="font-mono text-xs sm:text-sm text-white font-semibold">--:-- SGT</span>
         </div>
-        <div class="p-4 rounded-xl bg-obsidian/70 border border-white/5">
-          <span class="text-[10px] tracking-[0.22em] uppercase text-gray-400 block mb-1">Dubai</span>
-          <span id="tz-dxb" class="font-mono text-sm text-gold-400 font-semibold">--:-- GST</span>
+        <div class="p-3.5 sm:p-4 rounded-xl bg-obsidian/70 border border-white/5">
+          <span class="text-[9.5px] sm:text-[10px] tracking-[0.2em] uppercase text-gray-400 block mb-1">Dubai</span>
+          <span id="tz-dxb" class="font-mono text-xs sm:text-sm text-gold-400 font-semibold">--:-- GST</span>
         </div>
-        <div class="p-4 rounded-xl bg-obsidian/70 border border-white/5">
-          <span class="text-[10px] tracking-[0.22em] uppercase text-gray-400 block mb-1">London</span>
-          <span id="tz-lon" class="font-mono text-sm text-gold-400 font-semibold">--:-- LON</span>
+        <div class="p-3.5 sm:p-4 rounded-xl bg-obsidian/70 border border-white/5">
+          <span class="text-[9.5px] sm:text-[10px] tracking-[0.2em] uppercase text-gray-400 block mb-1">London</span>
+          <span id="tz-lon" class="font-mono text-xs sm:text-sm text-gold-400 font-semibold">--:-- LON</span>
         </div>
-        <div class="p-4 rounded-xl bg-obsidian/70 border border-white/5">
-          <span class="text-[10px] tracking-[0.22em] uppercase text-gray-400 block mb-1">New York</span>
-          <span id="tz-ny" class="font-mono text-sm text-gold-400 font-semibold">--:-- NYC</span>
+        <div class="p-3.5 sm:p-4 rounded-xl bg-obsidian/70 border border-white/5">
+          <span class="text-[9.5px] sm:text-[10px] tracking-[0.2em] uppercase text-gray-400 block mb-1">New York</span>
+          <span id="tz-ny" class="font-mono text-xs sm:text-sm text-gold-400 font-semibold">--:-- NYC</span>
         </div>
       </div>
 
-      <!-- Footer Columns -->
-      <div class="grid grid-cols-1 md:grid-cols-5 gap-10 py-12">
-        <div class="md:col-span-2 space-y-4">
+      <!-- Footer Columns (2-col link lists on mobile!) -->
+      <div class="grid grid-cols-2 md:grid-cols-5 gap-8 sm:gap-10 py-10 sm:py-12">
+        <div class="col-span-2 space-y-3.5">
           <div>
-            <span class="text-sm font-bold tracking-[0.24em] text-white uppercase">Aircraft Charters</span>
-            <span class="text-xs tracking-[0.34em] text-gold-400 uppercase ml-1">International</span>
+            <span class="text-sm font-bold tracking-[0.22em] text-white uppercase">Aircraft Charters</span>
+            <span class="text-xs tracking-[0.32em] text-gold-400 uppercase ml-1">International</span>
           </div>
           <p class="font-serif italic text-gold-300 text-base">&ldquo;We Pride Our Sales on Our Service.&rdquo;</p>
           <p class="text-xs text-gray-400 font-light leading-relaxed max-w-sm">
@@ -833,56 +881,56 @@
           </p>
           <div class="text-xs text-gray-400 pt-1 leading-relaxed">
             <span class="text-white font-medium block mb-0.5">Global Headquarters:</span>
-            80 Airport Boulevard #04-67, Passenger Terminal Building 1<br />
+            80 Airport Boulevard #04-67, Terminal 1<br />
             Singapore Changi International Airport, Singapore 918642
           </div>
         </div>
 
         <div>
-          <h4 class="text-[11px] uppercase tracking-[0.22em] text-white font-semibold mb-4">Company</h4>
+          <h4 class="text-[11px] uppercase tracking-[0.2em] text-white font-semibold mb-3.5">Company</h4>
           <ul class="space-y-2.5 text-xs text-gray-400 font-light">
-            <li><a href="index.htm" class="hover:text-gold-400 transition-colors">Home</a></li>
-            <li><a href="aboutus.htm" class="hover:text-gold-400 transition-colors">About Our Heritage</a></li>
-            <li><a href="fleet.htm" class="hover:text-gold-400 transition-colors">Fleet &amp; Comparison</a></li>
-            <li><a href="ourservices.htm" class="hover:text-gold-400 transition-colors">Services &amp; Leasing</a></li>
-            <li><a href="contactus.htm" class="hover:text-gold-400 transition-colors">Contact &amp; Dispatch</a></li>
-            <li><a href="legal.htm" class="hover:text-gold-400 transition-colors">Legal &amp; Compliance</a></li>
+            <li><a href="index.htm" class="hover:text-gold-400 transition-colors py-0.5 inline-block">Home</a></li>
+            <li><a href="aboutus.htm" class="hover:text-gold-400 transition-colors py-0.5 inline-block">About Us</a></li>
+            <li><a href="fleet.htm" class="hover:text-gold-400 transition-colors py-0.5 inline-block">Fleet Guide</a></li>
+            <li><a href="ourservices.htm" class="hover:text-gold-400 transition-colors py-0.5 inline-block">Services</a></li>
+            <li><a href="contactus.htm" class="hover:text-gold-400 transition-colors py-0.5 inline-block">Contact</a></li>
+            <li><a href="legal.htm" class="hover:text-gold-400 transition-colors py-0.5 inline-block">Legal</a></li>
           </ul>
         </div>
 
         <div>
-          <h4 class="text-[11px] uppercase tracking-[0.22em] text-white font-semibold mb-4">Capabilities</h4>
+          <h4 class="text-[11px] uppercase tracking-[0.2em] text-white font-semibold mb-3.5">Capabilities</h4>
           <ul class="space-y-2.5 text-xs text-gray-400 font-light">
-            <li><a href="ourservices.htm#private-jet" class="hover:text-gold-400 transition-colors">Executive Jet Charters</a></li>
-            <li><a href="ourservices.htm#group-charter" class="hover:text-gold-400 transition-colors">Group &amp; Event Airliners</a></li>
-            <li><a href="ourservices.htm#cargo-aog" class="hover:text-gold-400 transition-colors">Heavy Cargo &amp; AOG</a></li>
-            <li><a href="ourservices.htm#sales-leasing" class="hover:text-gold-400 transition-colors">Aircraft Sales &amp; ACMI</a></li>
-            <li><a href="ourservices.htm#medevac" class="hover:text-gold-400 transition-colors">Medevac &amp; Relief</a></li>
-            <li><a href="ourservices.htm#gsa-ops" class="hover:text-gold-400 transition-colors">Airline GSA &amp; Permits</a></li>
+            <li><a href="ourservices.htm#private-jet" class="hover:text-gold-400 transition-colors py-0.5 inline-block">Private Jets</a></li>
+            <li><a href="ourservices.htm#group-charter" class="hover:text-gold-400 transition-colors py-0.5 inline-block">Group Airliners</a></li>
+            <li><a href="ourservices.htm#cargo-aog" class="hover:text-gold-400 transition-colors py-0.5 inline-block">Cargo &amp; AOG</a></li>
+            <li><a href="ourservices.htm#sales-leasing" class="hover:text-gold-400 transition-colors py-0.5 inline-block">Sales &amp; ACMI</a></li>
+            <li><a href="ourservices.htm#medevac" class="hover:text-gold-400 transition-colors py-0.5 inline-block">Medevac</a></li>
+            <li><a href="ourservices.htm#gsa-ops" class="hover:text-gold-400 transition-colors py-0.5 inline-block">Airline GSA</a></li>
           </ul>
         </div>
 
-        <div>
-          <h4 class="text-[11px] uppercase tracking-[0.22em] text-white font-semibold mb-4">24/7 Operations Desk</h4>
+        <div class="col-span-2 md:col-span-1">
+          <h4 class="text-[11px] uppercase tracking-[0.2em] text-white font-semibold mb-3.5">24/7 Operations Desk</h4>
           <p class="text-xs text-gray-400 mb-2">Tel: <a href="tel:+6565420800" class="text-white hover:text-gold-400 font-mono">+65 6542 0800</a></p>
           <p class="text-xs text-gray-400 mb-3">Fax: <span class="text-gray-300 font-mono">+65 6542 6238</span></p>
           <a href="mailto:sales@aircraftchartersintl.com" class="text-xs text-gold-400 hover:underline block mb-4 font-mono break-all">
             sales@aircraftchartersintl.com
           </a>
-          <button onclick="openModal()" class="w-full py-2.5 rounded-xl text-[11px] font-semibold uppercase tracking-widest gold-btn">
+          <button onclick="openModal()" class="w-full min-h-[44px] py-2.5 rounded-xl text-[11px] font-semibold uppercase tracking-widest gold-btn">
             Request a Charter
           </button>
         </div>
       </div>
 
       <!-- Bottom Compliance & Agency Credit -->
-      <div class="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center text-[11px] text-gray-500 gap-4">
+      <div class="pt-7 border-t border-white/10 flex flex-col md:flex-row justify-between items-center text-[11px] text-gray-500 gap-4 text-center md:text-left">
         <div>
           &copy; 2005&ndash;2026 Aircraft Charters International Pte Ltd. All rights reserved.
           <span class="mx-2 text-white/20">|</span>
           <a href="legal.htm" class="hover:text-gold-400 transition-colors">Terms &amp; Privacy</a>
         </div>
-        <div class="text-center md:text-right text-[10px] leading-relaxed max-w-xl">
+        <div class="md:text-right text-[10px] leading-relaxed max-w-xl">
           Aircraft Charters International Pte Ltd acts as an authorized charter broker and aviation agent; all flights are operated by licensed CAAS / ICAO / FAA / EASA air carriers.
           <span class="block mt-1 text-gray-500">
             Crafted by <a href="https://valennedigital.com" target="_blank" rel="noopener" class="text-gold-400/80 hover:text-gold-300 transition-colors">Valenne Digital</a>
@@ -893,9 +941,9 @@
   </footer>
 
   <!-- ========================================================= -->
-  <!-- 12. FLOATING 24/7 CONCIERGE / WHATSAPP WIDGET             -->
+  <!-- 12. DESKTOP FLOATING CONCIERGE (MOBILE USES BOTTOM DOCK)  -->
   <!-- ========================================================= -->
-  <div class="fixed bottom-5 right-5 z-40">
+  <div class="hidden md:block fixed bottom-5 right-5 z-40">
     <div id="conciergePanel" class="hidden mb-3 w-72 glass-card border border-gold-500/35 rounded-2xl p-4 shadow-2xl">
       <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-3">
         <div>
@@ -924,59 +972,62 @@
         <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
         <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
       </span>
-      <span class="hidden sm:inline uppercase text-[10px] tracking-[0.2em] text-gold-300">24/7 Concierge</span>
+      <span class="uppercase text-[10px] tracking-[0.2em] text-gold-300">24/7 Concierge</span>
     </button>
   </div>
 
   <!-- ========================================================= -->
-  <!-- 13. GLOBAL CHARTER INQUIRY MODAL                          -->
+  <!-- 13. BOTTOM-SHEET MOBILE / CENTERED DESKTOP CHARTER MODAL  -->
   <!-- ========================================================= -->
-  <div id="charterModal" class="fixed inset-0 z-[60] hidden flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-    <div class="glass-card max-w-lg w-full rounded-3xl p-6 sm:p-8 border border-gold-500/30 relative max-h-[92vh] overflow-y-auto">
-      <button onclick="closeModal()" class="absolute top-5 right-5 text-gray-400 hover:text-white p-1" aria-label="Close Modal">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12" /></svg>
+  <div id="charterModal" class="fixed inset-0 z-[60] hidden flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/80 backdrop-blur-md">
+    <div class="glass-card w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl p-5 sm:p-8 safe-bottom-sheet border-t sm:border border-gold-500/30 relative max-h-[90dvh] overflow-y-auto">
+      <!-- iOS-style mobile bottom-sheet handle -->
+      <div class="w-10 h-1 rounded-full bg-white/20 mx-auto mb-4 sm:hidden"></div>
+
+      <button onclick="closeModal()" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:text-white" aria-label="Close Modal">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12" /></svg>
       </button>
 
-      <div class="text-center mb-6">
-        <span class="text-[10px] uppercase tracking-[0.28em] text-gold-400 font-semibold block mb-1">Confidential Dispatch</span>
+      <div class="text-center mb-5 pr-6 sm:pr-0">
+        <span class="text-[10px] uppercase tracking-[0.26em] text-gold-400 font-semibold block mb-1">Confidential Dispatch</span>
         <h3 id="modalTitle" class="font-serif text-2xl sm:text-3xl text-white font-light">Request a Private Charter</h3>
         <p class="text-xs text-gray-400 mt-1">Our Singapore Changi flight coordinators respond within 30 minutes, 24/7.</p>
       </div>
 
-      <form onsubmit="handleInquirySubmit(event, 'modal')" class="space-y-4">
+      <form onsubmit="handleInquirySubmit(event, 'modal')" class="space-y-3.5">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block text-[10px] uppercase tracking-wider text-gray-400 mb-1">Full Name</label>
-            <input type="text" required placeholder="Your Name / Executive PA" class="w-full bg-obsidian/80 border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-gray-600 focus:outline-none focus:border-gold-500" />
+            <input type="text" required placeholder="Your Name / Executive PA" class="w-full min-h-[48px] bg-obsidian/90 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-gold-500" />
           </div>
           <div>
             <label class="block text-[10px] uppercase tracking-wider text-gray-400 mb-1">Direct Phone / WhatsApp</label>
-            <input type="tel" required placeholder="+65 / International" class="w-full bg-obsidian/80 border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-gray-600 focus:outline-none focus:border-gold-500" />
+            <input type="tel" required placeholder="+65 / International" class="w-full min-h-[48px] bg-obsidian/90 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-gold-500" />
           </div>
         </div>
 
         <div>
           <label class="block text-[10px] uppercase tracking-wider text-gray-400 mb-1">Corporate or Personal Email</label>
-          <input type="email" required placeholder="name@company.com" class="w-full bg-obsidian/80 border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-gray-600 focus:outline-none focus:border-gold-500" />
+          <input type="email" required placeholder="name@company.com" class="w-full min-h-[48px] bg-obsidian/90 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-gold-500" />
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block text-[10px] uppercase tracking-wider text-gray-400 mb-1">Origin Airport</label>
-            <input id="modalOrigin" type="text" placeholder="e.g. Singapore (XSP / SIN)" class="w-full bg-obsidian/80 border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-gray-600 focus:outline-none focus:border-gold-500" />
+            <input id="modalOrigin" type="text" placeholder="e.g. Singapore (XSP / SIN)" class="w-full min-h-[48px] bg-obsidian/90 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-gold-500" />
           </div>
           <div>
             <label class="block text-[10px] uppercase tracking-wider text-gray-400 mb-1">Destination Airport</label>
-            <input id="modalDest" type="text" placeholder="e.g. Tokyo (HND) / Dubai (DWC)" class="w-full bg-obsidian/80 border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-gray-600 focus:outline-none focus:border-gold-500" />
+            <input id="modalDest" type="text" placeholder="e.g. Tokyo (HND) / Dubai (DWC)" class="w-full min-h-[48px] bg-obsidian/90 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-gold-500" />
           </div>
         </div>
 
         <div>
           <label class="block text-[10px] uppercase tracking-wider text-gray-400 mb-1">Mission Brief &amp; Aircraft Preferences</label>
-          <textarea id="modalNotes" rows="3" placeholder="Passengers, dates, catering, diplomatic/medical requirements, or cargo dimensions..." class="w-full bg-obsidian/80 border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-gray-600 focus:outline-none focus:border-gold-500"></textarea>
+          <textarea id="modalNotes" rows="3" placeholder="Passengers, dates, catering, diplomatic/medical requirements, or cargo dimensions..." class="w-full bg-obsidian/90 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-gold-500"></textarea>
         </div>
 
-        <button type="submit" class="w-full py-3 rounded-xl text-xs font-semibold uppercase tracking-widest gold-btn">
+        <button type="submit" class="w-full min-h-[48px] py-3.5 rounded-xl text-xs font-semibold uppercase tracking-widest gold-btn">
           Transmit Charter Brief
         </button>
       </form>

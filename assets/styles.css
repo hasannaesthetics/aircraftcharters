@@ -1,6 +1,6 @@
 /* ==========================================================================
    Aircraft Charters International Pte Ltd — Stealth Luxury Design System
-   Crafted by Valenne Digital (valennedigital.com)
+   Mobile-First UI/UX & Touch Optimization | Crafted by Valenne Digital
    ========================================================================== */
 
 :root {
@@ -20,40 +20,91 @@
 html {
   scroll-behavior: smooth;
   background-color: var(--bg-obsidian);
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   background-color: var(--bg-obsidian);
   color: var(--text-ivory);
   overflow-x: hidden;
+  -webkit-tap-highlight-color: rgba(212, 175, 55, 0.14);
+}
+
+/* Anchor Jump Offset for Sticky Header */
+section[id],
+div[id] {
+  scroll-margin-top: 5.25rem;
+}
+
+/* Prevent iOS Safari Auto-Zoom on Form Focus (< 768px must be >= 16px) */
+@media (max-width: 767px) {
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="date"],
+  input[type="number"],
+  select,
+  textarea {
+    font-size: 16px !important;
+    line-height: 1.35 !important;
+  }
+
+  /* Ensure WebKit date input matches full container width cleanly */
+  input[type="date"] {
+    -webkit-appearance: none;
+    appearance: none;
+    min-height: 48px;
+    display: block;
+    width: 100%;
+  }
+}
+
+/* Hide Scrollbar Utility for Horizontal Mobile Swipe Strips & Carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Safe-Area Padding for iPhone Home Indicator */
+.safe-bottom-dock {
+  padding-bottom: max(0.65rem, env(safe-area-inset-bottom));
+}
+
+.safe-bottom-sheet {
+  padding-bottom: max(1.5rem, calc(env(safe-area-inset-bottom) + 0.75rem));
 }
 
 /* Frosted Glass Navigation */
 .glass-nav {
-  background: rgba(10, 12, 16, 0.78);
+  background: rgba(10, 12, 16, 0.84);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .glass-nav.scrolled {
-  background: rgba(10, 12, 16, 0.92);
-  border-bottom-color: rgba(212, 175, 55, 0.18);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  background: rgba(10, 12, 16, 0.95);
+  border-bottom-color: rgba(212, 175, 55, 0.22);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
 }
 
 /* Luxury Glass Cards */
 .glass-card {
-  background: linear-gradient(160deg, rgba(24, 28, 38, 0.88) 0%, rgba(16, 19, 26, 0.92) 100%);
+  background: linear-gradient(160deg, rgba(24, 28, 38, 0.9) 0%, rgba(15, 18, 25, 0.94) 100%);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  transition: border-color 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
+  transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.glass-card-hover:hover {
-  border-color: rgba(212, 175, 55, 0.42);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 24px rgba(212, 175, 55, 0.06);
+@media (hover: hover) {
+  .glass-card-hover:hover {
+    border-color: rgba(212, 175, 55, 0.42);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 24px rgba(212, 175, 55, 0.06);
+  }
 }
 
 /* Brushed Champagne Gold Typography & Accents */
@@ -66,17 +117,21 @@ body {
 .gold-btn {
   background: linear-gradient(135deg, #E5C365 0%, #D4AF37 55%, #B89628 100%);
   color: #0A0C10;
-  transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  touch-action: manipulation;
 }
 
-.gold-btn:hover {
-  filter: brightness(1.08);
-  transform: translateY(-1px);
-  box-shadow: 0 10px 28px rgba(212, 175, 55, 0.28);
+@media (hover: hover) {
+  .gold-btn:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+    box-shadow: 0 10px 28px rgba(212, 175, 55, 0.28);
+  }
 }
 
 .gold-btn:active {
-  transform: translateY(0);
+  transform: scale(0.985);
+  filter: brightness(0.96);
 }
 
 /* Subtle Architectural Grid Background */
@@ -84,14 +139,14 @@ body {
   background-image:
     linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
-  background-size: 64px 64px;
+  background-size: 56px 56px;
 }
 
-/* Smooth Reveal on Scroll */
+/* Smooth Reveal on Scroll (Gentle on Mobile) */
 .reveal {
   opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(14px);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .reveal.is-visible {
@@ -99,35 +154,58 @@ body {
   transform: translateY(0);
 }
 
-/* Custom Range Slider for Charter Estimator */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Touch-Optimized Range Slider for Charter Estimator */
 input[type="range"].gold-slider {
   -webkit-appearance: none;
   appearance: none;
-  height: 4px;
-  background: rgba(255, 255, 255, 0.14);
+  height: 6px;
+  background: rgba(255, 255, 255, 0.16);
   border-radius: 999px;
   outline: none;
+  touch-action: pan-y;
 }
 
 input[type="range"].gold-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 18px;
-  height: 18px;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
   background: linear-gradient(135deg, #F3E5AB, #D4AF37);
-  border: 2px solid #0A0C10;
+  border: 3px solid #0A0C10;
   cursor: pointer;
-  box-shadow: 0 0 12px rgba(212, 175, 55, 0.5);
+  box-shadow: 0 0 14px rgba(212, 175, 55, 0.55);
 }
 
 input[type="range"].gold-slider::-moz-range-thumb {
-  width: 18px;
-  height: 18px;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
   background: linear-gradient(135deg, #F3E5AB, #D4AF37);
-  border: 2px solid #0A0C10;
+  border: 3px solid #0A0C10;
   cursor: pointer;
+}
+
+@media (min-width: 768px) {
+  input[type="range"].gold-slider {
+    height: 4px;
+  }
+  input[type="range"].gold-slider::-webkit-slider-thumb {
+    width: 20px;
+    height: 20px;
+  }
+  input[type="range"].gold-slider::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+  }
 }
 
 /* Custom Date Input Icon Color Fix */
@@ -140,12 +218,12 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 .faq-content {
   max-height: 0;
   overflow: hidden;
-  transition: max-height 0.35s ease, opacity 0.35s ease;
+  transition: max-height 0.35s ease, opacity 0.3s ease;
   opacity: 0;
 }
 
 .faq-item.open .faq-content {
-  max-height: 360px;
+  max-height: 480px;
   opacity: 1;
 }
 
@@ -154,23 +232,22 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   color: #D4AF37;
 }
 
-/* Custom Dark Scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-
-::-webkit-scrollbar-track {
-  background: #0A0C10;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #252B38;
-  border-radius: 3px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #D4AF37;
+/* Custom Desktop Dark Scrollbar */
+@media (min-width: 768px) {
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0A0C10;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #252B38;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #D4AF37;
+  }
 }
 
 /* Toast Notification */
@@ -182,4 +259,5 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 .toast-exit {
   transform: translateY(16px);
   opacity: 0;
+  pointer-events: none;
 }
