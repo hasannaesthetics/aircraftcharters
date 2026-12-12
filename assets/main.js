@@ -410,6 +410,9 @@
     const routeFields = document.getElementById('heroRouteFields');
 
     if (tripRow) tripRow.classList.toggle('hidden', activeDivision === 'cargo' || activeDivision === 'acmi');
+    if (activeDivision === 'cargo' || activeDivision === 'acmi') {
+      window.setTripType('oneway');
+    }
     if (paxWrap) paxWrap.classList.toggle('hidden', activeDivision !== 'private' && activeDivision !== 'group');
     if (cargoWrap) cargoWrap.classList.toggle('hidden', activeDivision !== 'cargo');
     if (acmiWrap) acmiWrap.classList.toggle('hidden', activeDivision !== 'acmi');
@@ -626,8 +629,8 @@
       if (mRouteBlock) mRouteBlock.classList.remove('hidden');
       if (mCarry) mCarry.classList.add('hidden');
       if (mNotes) mNotes.value = extraNote || (subject ? 'Inquiry regarding: ' + subject : '');
-      if (mDate && !mDate.value) mDate.value = '';
-      if (mPax && !mPax.value) mPax.value = '';
+      if (mDate) mDate.value = '';
+      if (mPax) mPax.value = '';
     }
 
     charterModal.classList.remove('hidden');
@@ -679,14 +682,13 @@
       specSummary += ' · ' + acmiType + ' (' + acmiClass + ')' + (date ? ' · Target Start: ' + date : '');
     } else if (activeDivision === 'cargo') {
       const payload = (document.getElementById('heroCargoPayload') || {}).value || 'Cargo Payload';
-      const urgency = (document.getElementById('heroCargoUrgency') || {}).value || 'Standard';
-      specSummary += ' · ' + dep + ' → ' + arr + (date ? ' on ' + date : '') + ' · Payload: ' + payload + ' (' + urgency + ')';
+      specSummary += ' · ' + (dep || 'TBD') + ' → ' + (arr || 'TBD') + (date ? ' on ' + date : '') + ' · Payload: ' + payload;
     } else {
       const pax = (document.getElementById('heroPax') || {}).value || '';
       const modeMap = { oneway: 'One Way', roundtrip: 'Round Trip', multicity: 'Multi-City' };
       specSummary +=
         ' (' + (modeMap[activeTripType] || 'One Way') + ') · ' +
-        dep + ' → ' + arr +
+        (dep || 'TBD') + ' → ' + (arr || 'TBD') +
         (date ? ' · Depart: ' + date : '') +
         (activeTripType === 'roundtrip' && retDate ? ' · Return: ' + retDate : '') +
         (activeTripType === 'multicity' && (leg2Orig || leg2Dest) ? ' · Sector 2: ' + leg2Orig + ' → ' + leg2Dest : '') +
@@ -859,7 +861,7 @@
       category = 'Ultra-Long Range Flagship';
       aircraft = 'Gulfstream G650ER · Bombardier Global 7500';
       speedKtas = 510;
-      cabinSpec = '1.88m Cabin Height · Multi-Zone Living & Full Berthing Beds';
+      cabinSpec = '1.88m–1.91m Stand-Up Cabin · Multi-Zone Living & Full Berthing Beds';
       rationale = 'Intercontinental non-stop reach connecting Singapore directly with London, Geneva, Zurich, or Tokyo at Mach 0.90.';
     } else if (nm <= 1850 && paxMode === '1-7') {
       category = 'Light Executive Jet';
