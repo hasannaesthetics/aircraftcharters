@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>About Us | Aircraft Charters International Pte Ltd</title>
-  <meta name="description" content="Independent aviation charter brokerage, ACMI leasing, and airline GSA headquartered at Singapore Changi International Airport since 2005. We Pride Our Sales on Our Service." />
+  <meta name="description" content="Independent aviation charter brokerage, ACMI leasing, and airline GSA headquartered at Singapore Changi International Airport Terminal 1 since 2005. We Pride Our Sales on Our Service." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -17,9 +17,9 @@
         extend: {
           colors: {
             obsidian: '#0A0C10',
-            surface: '#14171F',
-            surfaceLight: '#1C212B',
-            gold: { 300: '#F3E5AB', 400: '#E5C365', 500: '#D4AF37', 600: '#B89628', 700: '#8C6F19' },
+            surface: '#141821',
+            surfaceLight: '#1C222E',
+            gold: { 300: '#F5E7B2', 400: '#E5C365', 500: '#D4AF37', 600: '#B89628', 700: '#8C6F19' },
           },
           fontFamily: {
             serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
@@ -32,204 +32,143 @@
   <link rel="stylesheet" href="assets/styles.css" />
 </head>
 
-<body class="bg-obsidian text-[#F3F4F6] font-sans antialiased selection:bg-gold-500 selection:text-black min-h-screen flex flex-col">
+<body class="bg-obsidian text-[#F5F6F8] font-sans antialiased selection:bg-gold-500 selection:text-black min-h-screen flex flex-col">
 
-  <!-- Header -->
-  <header id="siteHeader" class="fixed top-0 left-0 right-0 z-50 glass-nav transition-all duration-300">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between gap-2">
-      <a href="index.htm" class="flex items-center gap-2.5 sm:gap-3 group min-w-0">
-        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-gold-500/45 flex items-center justify-center bg-surface group-hover:border-gold-400 transition-colors shrink-0">
-          <svg class="w-4 h-4 sm:w-5 sm:h-5 text-gold-400 transform -rotate-45 group-hover:rotate-0 transition-transform duration-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
-          </svg>
-        </div>
-        <div class="truncate">
-          <span class="block text-xs sm:text-[15px] font-bold tracking-[0.18em] sm:tracking-[0.24em] text-white uppercase leading-tight truncate">Aircraft Charters</span>
-          <span class="block text-[8.5px] sm:text-[9.5px] tracking-[0.34em] sm:tracking-[0.44em] text-gold-400 uppercase mt-0.5">International</span>
-        </div>
-      </a>
+  <header id="siteHeader" class="fixed top-0 left-0 right-0 z-50 glass-nav transition-all duration-300"></header>
 
-      <nav class="hidden md:flex items-center space-x-7 lg:space-x-8 text-[11px] uppercase tracking-[0.22em] font-medium text-gray-300">
-        <a href="index.htm" class="hover:text-gold-400 transition-colors">Home</a>
-        <a href="fleet.htm" class="hover:text-gold-400 transition-colors">Fleet</a>
-        <a href="ourservices.htm" class="hover:text-gold-400 transition-colors">Services</a>
-        <a href="index.htm#emptylegs" class="hover:text-gold-400 transition-colors">Empty Legs</a>
-        <a href="aboutus.htm" class="text-gold-400 border-b border-gold-500 pb-1">About</a>
-        <a href="contactus.htm" class="hover:text-gold-400 transition-colors">Contact</a>
+  <!-- Asymmetric Editorial Subpage Header -->
+  <section class="relative pt-24 pb-10 sm:pt-32 sm:pb-14 bg-[#11151D] border-b border-white/10 aviation-grid-bg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <nav aria-label="Breadcrumb" class="text-[11px] uppercase tracking-[0.2em] text-gray-400 mb-4 flex items-center gap-2">
+        <a href="index.htm" class="hover:text-gold-400">Home</a>
+        <span>/</span>
+        <span class="text-gold-400">About Our Heritage</span>
       </nav>
 
-      <div class="hidden lg:flex items-center space-x-5">
-        <a href="tel:+6565420800" class="flex items-center gap-2 text-xs text-gray-300 hover:text-white">
-          <span class="inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-          <span class="font-mono text-[11px]">+65 6542 0800</span>
-        </a>
-        <button onclick="openModal()" class="px-5 py-2.5 rounded-full text-[11px] font-semibold uppercase tracking-[0.16em] gold-btn">
-          Request a Charter
-        </button>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+        <div class="lg:col-span-7">
+          <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-normal text-white leading-tight">
+            Independent Aviation Mastery <span class="italic gold-gradient-text">Since 2005</span>
+          </h1>
+        </div>
+        <p class="lg:col-span-5 text-sm sm:text-[15px] text-gray-300 leading-relaxed">
+          Anchored inside Singapore Changi International Airport Passenger Terminal Building 1 (#04-67)&mdash;delivering impartial aircraft sourcing, ACMI leasing, and airline station representation worldwide.
+        </p>
       </div>
-
-      <div class="flex items-center gap-2 md:hidden shrink-0">
-        <button onclick="openModal()" class="px-3 py-1.5 rounded-full text-[10px] font-semibold uppercase tracking-wider gold-btn">Charter</button>
-        <button id="mobileMenuBtn" aria-expanded="false" aria-label="Toggle Menu" class="w-11 h-11 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center text-gray-200 hover:text-gold-400">
-          <svg id="hamburgerIcon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16" /></svg>
-          <svg id="closeIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12" /></svg>
-        </button>
-      </div>
-    </div>
-
-    <div id="mobileMenu" class="hidden md:hidden glass-card border-b border-gold-500/20 px-5 pt-3 pb-6 max-h-[calc(100dvh-4rem)] overflow-y-auto">
-      <nav class="flex flex-col divide-y divide-white/5 text-xs uppercase tracking-[0.2em] text-gray-200 font-medium">
-        <a href="index.htm" class="min-h-[48px] flex items-center justify-between hover:text-gold-400"><span>Home</span><span class="text-gray-500">&rarr;</span></a>
-        <a href="fleet.htm" class="min-h-[48px] flex items-center justify-between hover:text-gold-400"><span>Executive Fleet &amp; Compare</span><span class="text-gray-500">&rarr;</span></a>
-        <a href="ourservices.htm" class="min-h-[48px] flex items-center justify-between hover:text-gold-400"><span>Services &amp; ACMI Leasing</span><span class="text-gray-500">&rarr;</span></a>
-        <a href="aboutus.htm" class="min-h-[48px] flex items-center justify-between text-gold-400"><span>About Our Heritage</span><span>&rarr;</span></a>
-        <a href="contactus.htm" class="min-h-[48px] flex items-center justify-between hover:text-gold-400"><span>Contact &amp; Changi HQ</span><span class="text-gray-500">&rarr;</span></a>
-      </nav>
-      <div class="mt-4 pt-4 border-t border-white/10">
-        <button onclick="toggleMenu(true); openModal();" class="w-full min-h-[48px] rounded-xl text-xs font-semibold uppercase tracking-widest gold-btn">Request a Private Charter</button>
-      </div>
-    </div>
-  </header>
-
-  <!-- Hero Banner -->
-  <section class="relative pt-24 pb-12 sm:pt-36 sm:pb-20 overflow-hidden bg-surface border-b border-white/10 aviation-grid-bg">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-gold-500/35 bg-obsidian/75 mb-5 max-w-full">
-        <span class="w-1.5 h-1.5 rounded-full bg-gold-400 shrink-0"></span>
-        <span class="text-[9.5px] sm:text-[10px] uppercase tracking-[0.14em] sm:tracking-[0.28em] text-gold-300 font-semibold whitespace-nowrap">We Pride Our Sales on Our Service</span>
-      </div>
-      <h1 class="font-serif text-3xl sm:text-6xl font-light text-white mb-4 sm:mb-6">
-        About Aircraft Charters <br class="hidden sm:inline" />
-        <span class="italic gold-gradient-text font-normal">International Pte Ltd</span>
-      </h1>
-      <p class="text-gray-300 text-xs sm:text-base max-w-2xl mx-auto font-light leading-relaxed">
-        An independent, privately owned aviation organization anchored at Singapore Changi International Airport since 2005—connecting global clients to the world&rsquo;s aircraft with precision, discretion, and speed.
-      </p>
     </div>
   </section>
 
-  <!-- Heritage & Independence -->
-  <section class="py-12 sm:py-24 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14 sm:space-y-24">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center reveal">
-      <div class="lg:col-span-6 order-2 lg:order-1 space-y-5 sm:space-y-6">
-        <p class="text-[11px] uppercase tracking-[0.28em] text-gold-400 font-semibold">Our Story</p>
-        <h2 class="font-serif text-2xl sm:text-4xl text-white font-light leading-snug">
-          Our Independence Ensures <span class="italic text-gold-300">You Always Come First.</span>
-        </h2>
-        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed font-light">
-          Aircraft Charters International Pte Ltd is an independent, privately owned company. Because we are not tied to a single airline or fleet owner, we possess complete flexibility to source the exact aircraft that delivers optimal safety, range, and cost efficiency for every operation.
-        </p>
-        <p class="text-xs sm:text-sm text-gray-400 leading-relaxed font-light">
-          With our in-depth knowledge of worldwide aircraft availability and our global database, we match aircraft to mission requirements within minutes. We also represent major international carriers as their General Sales Agent (GSA) and in Airport Station Representation—managing day-to-day flight operations, commercial sales, administration, and ramp supervision.
-        </p>
-        <p class="text-xs sm:text-sm text-gray-400 leading-relaxed font-light">
-          When you work with Aircraft Charters International Pte Ltd, you are working directly with aviation veterans whose hands-on experience on the tarmac turns complex logistics into effortless journeys.
-        </p>
-      </div>
+  <!-- Warm Stone Editorial Contrast Chapter: Story & Independence -->
+  <section class="stone-chapter py-14 sm:py-20 border-b border-black/10 reveal">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div class="lg:col-span-6 order-2 lg:order-1 space-y-5">
+          <p class="text-[11px] uppercase tracking-[0.26em] text-[#8C6F19] font-bold">Our Origin &amp; Philosophy</p>
+          <h2 class="font-serif text-3xl sm:text-4xl text-[#12151C] font-normal leading-snug">
+            Our Independence Ensures <span class="italic text-[#8C6F19]">You Always Come First.</span>
+          </h2>
+          <p class="text-sm sm:text-[15px] text-[#2A303C] leading-relaxed">
+            <strong>Aircraft Charters International Pte Ltd</strong> is an independent, privately owned company. Because we hold zero allegiance to a single manufacturer or closed fleet, we exercise complete objectivity&mdash;selecting the exact aircraft that delivers optimal safety, range, and commercial efficiency for every operation.
+          </p>
+          <p class="text-sm sm:text-[15px] text-[#3B4252] leading-relaxed">
+            With our deep command of worldwide aircraft availability, we match aircraft to mission requirements within minutes. Beyond on-demand charters, we represent major international airlines as their General Sales Agent (GSA) and in Airport Station Representation&mdash;overseeing day-to-day flight operations, commercial sales, administration, and ramp supervision.
+          </p>
+          <div class="border-l-2 border-[#B89628] pl-4 py-1.5 bg-black/[0.03] rounded-r-xl">
+            <p class="font-serif italic text-2xl text-[#12151C]">&ldquo;We Pride Our Sales on Our Service.&rdquo;</p>
+            <span class="text-[11px] uppercase tracking-[0.18em] text-[#596273] font-semibold">Official Motto &middot; Aircraft Charters International Pte Ltd</span>
+          </div>
+        </div>
 
-      <div class="lg:col-span-6 order-1 lg:order-2">
-        <div class="glass-card rounded-2xl sm:rounded-3xl p-3.5 sm:p-4 border border-white/10">
-          <img src="assets/images/fleet-ultralong.jpg" alt="Ultra Long Range Jet in Flight" class="rounded-xl sm:rounded-2xl w-full h-56 sm:h-80 object-cover" />
-          <div class="grid grid-cols-3 gap-2 sm:gap-4 pt-4 pb-1 px-1 text-center">
-            <div>
-              <span class="font-serif text-xl sm:text-2xl text-gold-400 font-semibold block">20+ Yrs</span>
-              <span class="text-[9.5px] sm:text-[10px] uppercase tracking-wider text-gray-400">Mastery</span>
-            </div>
-            <div>
-              <span class="font-serif text-xl sm:text-2xl text-gold-400 font-semibold block">Changi T1</span>
-              <span class="text-[9.5px] sm:text-[10px] uppercase tracking-wider text-gray-400">Singapore HQ</span>
-            </div>
-            <div>
-              <span class="font-serif text-xl sm:text-2xl text-gold-400 font-semibold block">180+</span>
-              <span class="text-[9.5px] sm:text-[10px] uppercase tracking-wider text-gray-400">Countries</span>
+        <div class="lg:col-span-6 order-1 lg:order-2">
+          <div class="stone-card rounded-3xl p-4">
+            <img src="assets/images/fleet-ultralong.jpg" alt="Ultra-Long-Range Business Jet Above Clouds" class="rounded-2xl w-full h-60 sm:h-80 object-cover" />
+            <div class="grid grid-cols-3 gap-3 pt-4 pb-1 text-center">
+              <div>
+                <span class="font-serif text-2xl text-[#8C6F19] font-bold block">20+ Yrs</span>
+                <span class="text-[11px] uppercase tracking-wider text-[#3B4252] font-medium">Operating History</span>
+              </div>
+              <div>
+                <span class="font-serif text-2xl text-[#8C6F19] font-bold block">Changi T1</span>
+                <span class="text-[11px] uppercase tracking-wider text-[#3B4252] font-medium">Singapore HQ</span>
+              </div>
+              <div>
+                <span class="font-serif text-2xl text-[#8C6F19] font-bold block">180+</span>
+                <span class="text-[11px] uppercase tracking-wider text-[#3B4252] font-medium">Countries Served</span>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </div>
+  </section>
 
-    <!-- Our Promise: 3 Pillars -->
+  <!-- Our Promise & Safety Culture -->
+  <section class="py-14 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14 sm:space-y-20">
     <div class="reveal">
-      <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
-        <p class="text-[11px] uppercase tracking-[0.28em] text-gold-400 font-semibold mb-2">Our Promise</p>
-        <h2 class="font-serif text-3xl sm:text-4xl text-white font-light">Safety. Discretion. Precision.</h2>
+      <div class="text-center max-w-2xl mx-auto mb-9 sm:mb-12">
+        <p class="text-[11px] uppercase tracking-[0.26em] text-gold-400 font-semibold mb-2">Our Promise</p>
+        <h2 class="font-serif text-3xl sm:text-4xl text-white font-normal">Safety. Discretion. Precision.</h2>
       </div>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
         <div class="glass-card glass-card-hover p-6 sm:p-8 rounded-2xl">
-          <span class="font-mono text-xs text-gold-400 block mb-2.5">01 · SAFETY FIRST</span>
+          <span class="font-mono text-xs text-gold-400 block mb-2.5">01 &middot; SAFETY FIRST</span>
           <h3 class="font-serif text-2xl text-white mb-2.5">Uncompromising Vetting</h3>
-          <p class="text-xs text-gray-400 font-light leading-relaxed">
-            Every mission is matched strictly with certified AOC operators verified against international civil aviation authorities, crew currency logs, and maintenance standards.
+          <p class="text-sm text-gray-300 leading-relaxed">
+            Every mission is matched strictly with licensed AOC carriers verified against civil aviation authorities, crew currency logs, and rigorous maintenance audits.
           </p>
         </div>
         <div class="glass-card glass-card-hover p-6 sm:p-8 rounded-2xl">
-          <span class="font-mono text-xs text-gold-400 block mb-2.5">02 · PRIVACY</span>
+          <span class="font-mono text-xs text-gold-400 block mb-2.5">02 &middot; PRIVACY</span>
           <h3 class="font-serif text-2xl text-white mb-2.5">Executive Discretion</h3>
-          <p class="text-xs text-gray-400 font-light leading-relaxed">
-            Strict confidentiality across passenger manifests, corporate M&amp;A roadshows, royal delegations, and private FBO tarmac protocols worldwide.
+          <p class="text-sm text-gray-300 leading-relaxed">
+            Strict confidentiality across passenger manifests, corporate M&amp;A roadshows, state delegations, and private FBO tarmac transfers worldwide.
           </p>
         </div>
         <div class="glass-card glass-card-hover p-6 sm:p-8 rounded-2xl">
-          <span class="font-mono text-xs text-gold-400 block mb-2.5">03 · EXECUTION</span>
+          <span class="font-mono text-xs text-gold-400 block mb-2.5">03 &middot; EXECUTION</span>
           <h3 class="font-serif text-2xl text-white mb-2.5">Ramp-to-Ramp Control</h3>
-          <p class="text-xs text-gray-400 font-light leading-relaxed">
-            From flight plans, landing permits, and fuel releases to ground handling and cargo load control—we manage every operational detail on the ground.
+          <p class="text-sm text-gray-300 leading-relaxed">
+            From flight plans, diplomatic permits, and fuel releases to ground handling and cargo load engineering&mdash;we supervise every operational detail on the ground.
           </p>
         </div>
       </div>
     </div>
 
     <!-- Safety, Regulatory & Accreditation Banner -->
-    <div class="glass-card rounded-2xl sm:rounded-3xl p-6 sm:p-12 border border-gold-500/25 reveal">
+    <div class="glass-card rounded-2xl sm:rounded-3xl p-6 sm:p-12 border border-gold-500/30 reveal">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
-        <div class="lg:col-span-7 space-y-3.5 sm:space-y-4">
-          <span class="text-[10px] uppercase tracking-[0.28em] text-gold-400 font-semibold">Safety &amp; Regulatory Culture</span>
-          <h2 class="font-serif text-2xl sm:text-4xl text-white font-light">
+        <div class="lg:col-span-7 space-y-4">
+          <span class="text-[11px] uppercase tracking-[0.26em] text-gold-400 font-semibold">Safety &amp; Regulatory Standards</span>
+          <h2 class="font-serif text-2xl sm:text-4xl text-white font-normal">
             &ldquo;If You Think Safety Is Expensive, <span class="italic text-gold-300">Try an Accident.</span>&rdquo;
           </h2>
-          <p class="text-xs sm:text-sm text-gray-300 font-light leading-relaxed">
-            Operating out of Singapore—one of the world&rsquo;s strictest aviation jurisdictions—we uphold uncompromising regulatory discipline. All chartered aircraft are operated by fully licensed air carriers adhering to global civil aviation standards.
+          <p class="text-sm text-gray-200 leading-relaxed">
+            Operating out of Singapore&mdash;one of the world&rsquo;s strictest aviation jurisdictions&mdash;we uphold uncompromising regulatory discipline. All chartered flights are operated by certified air carriers adhering to international civil aviation safety standards.
           </p>
         </div>
         <div class="lg:col-span-5 grid grid-cols-2 gap-3 text-center">
-          <div class="p-3.5 sm:p-4 rounded-xl bg-obsidian/80 border border-white/10">
+          <div class="p-4 rounded-xl bg-obsidian/85 border border-white/15">
             <span class="font-serif text-xl text-white block">CAAS</span>
-            <span class="text-[9.5px] sm:text-[10px] text-gray-400 uppercase tracking-wider">Singapore Aviation</span>
+            <span class="text-[11px] text-gray-300 uppercase tracking-wider">Singapore Aviation</span>
           </div>
-          <div class="p-3.5 sm:p-4 rounded-xl bg-obsidian/80 border border-white/10">
+          <div class="p-4 rounded-xl bg-obsidian/85 border border-white/15">
             <span class="font-serif text-xl text-white block">ICAO</span>
-            <span class="text-[9.5px] sm:text-[10px] text-gray-400 uppercase tracking-wider">Annex 19 SMS</span>
+            <span class="text-[11px] text-gray-300 uppercase tracking-wider">Annex 19 SMS</span>
           </div>
-          <div class="p-3.5 sm:p-4 rounded-xl bg-obsidian/80 border border-white/10">
+          <div class="p-4 rounded-xl bg-obsidian/85 border border-white/15">
             <span class="font-serif text-xl text-white block">FAA / EASA</span>
-            <span class="text-[9.5px] sm:text-[10px] text-gray-400 uppercase tracking-wider">Part 135 &amp; EU AOC</span>
+            <span class="text-[11px] text-gray-300 uppercase tracking-wider">Part 135 &amp; EU AOC</span>
           </div>
-          <div class="p-3.5 sm:p-4 rounded-xl bg-obsidian/80 border border-white/10">
+          <div class="p-4 rounded-xl bg-obsidian/85 border border-white/15">
             <span class="font-serif text-xl text-white block">IS-BAO</span>
-            <span class="text-[9.5px] sm:text-[10px] text-gray-400 uppercase tracking-wider">ARG/US &amp; Wyvern</span>
+            <span class="text-[11px] text-gray-300 uppercase tracking-wider">ARG/US &amp; Wyvern</span>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Footer -->
-  <footer class="mt-auto bg-surface border-t border-white/10 pt-10 pb-24 md:pb-10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center text-xs text-gray-400 gap-4 text-center md:text-left">
-      <div>
-        &copy; 2005&ndash;2026 Aircraft Charters International Pte Ltd.
-        <span class="hidden sm:inline text-gold-400/80 italic ml-2">We Pride Our Sales on Our Service.</span>
-      </div>
-      <div class="flex flex-wrap justify-center gap-5 sm:gap-6">
-        <a href="index.htm" class="hover:text-gold-400">Home</a>
-        <a href="fleet.htm" class="hover:text-gold-400">Fleet</a>
-        <a href="ourservices.htm" class="hover:text-gold-400">Services</a>
-        <a href="contactus.htm" class="hover:text-gold-400">Contact</a>
-        <a href="legal.htm" class="hover:text-gold-400">Legal</a>
-        <a href="https://valennedigital.com" target="_blank" rel="noopener" class="text-gold-400/75 hover:text-gold-300">Valenne Digital</a>
-      </div>
-    </div>
-  </footer>
+  <footer></footer>
 
   <script src="assets/main.js"></script>
 </body>

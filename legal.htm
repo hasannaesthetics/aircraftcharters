@@ -8,7 +8,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -17,8 +17,8 @@
         extend: {
           colors: {
             obsidian: '#0A0C10',
-            surface: '#14171F',
-            gold: { 300: '#F3E5AB', 400: '#E5C365', 500: '#D4AF37', 600: '#B89628' },
+            surface: '#141821',
+            gold: { 300: '#F5E7B2', 400: '#E5C365', 500: '#D4AF37', 600: '#B89628' },
           },
           fontFamily: {
             serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
@@ -31,102 +31,53 @@
   <link rel="stylesheet" href="assets/styles.css" />
 </head>
 
-<body class="bg-obsidian text-[#F3F4F6] font-sans antialiased selection:bg-gold-500 selection:text-black min-h-screen flex flex-col">
+<body class="bg-obsidian text-[#F5F6F8] font-sans antialiased selection:bg-gold-500 selection:text-black min-h-screen flex flex-col">
 
-  <!-- Header -->
-  <header id="siteHeader" class="fixed top-0 left-0 right-0 z-50 glass-nav">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between gap-2">
-      <a href="index.htm" class="flex items-center gap-2.5 sm:gap-3 min-w-0">
-        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-gold-500/45 flex items-center justify-center bg-surface shrink-0">
-          <svg class="w-4 h-4 sm:w-5 sm:h-5 text-gold-400 transform -rotate-45" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
-          </svg>
-        </div>
-        <div class="truncate">
-          <span class="block text-xs sm:text-[15px] font-bold tracking-[0.18em] sm:tracking-[0.24em] text-white uppercase leading-tight truncate">Aircraft Charters</span>
-          <span class="block text-[8.5px] sm:text-[9.5px] tracking-[0.34em] sm:tracking-[0.44em] text-gold-400 uppercase mt-0.5">International</span>
-        </div>
-      </a>
+  <header id="siteHeader" class="fixed top-0 left-0 right-0 z-50 glass-nav"></header>
 
-      <nav class="hidden md:flex items-center space-x-7 lg:space-x-8 text-[11px] uppercase tracking-[0.22em] font-medium text-gray-300">
-        <a href="index.htm" class="hover:text-gold-400 transition-colors">Home</a>
-        <a href="fleet.htm" class="hover:text-gold-400 transition-colors">Fleet</a>
-        <a href="ourservices.htm" class="hover:text-gold-400 transition-colors">Services</a>
-        <a href="aboutus.htm" class="hover:text-gold-400 transition-colors">About</a>
-        <a href="contactus.htm" class="hover:text-gold-400 transition-colors">Contact</a>
-      </nav>
-
-      <div class="flex items-center gap-2 md:hidden shrink-0">
-        <button onclick="openModal()" class="px-3 py-1.5 rounded-full text-[10px] font-semibold uppercase tracking-wider gold-btn">Charter</button>
-        <button id="mobileMenuBtn" aria-expanded="false" aria-label="Toggle Menu" class="w-11 h-11 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center text-gray-200 hover:text-gold-400">
-          <svg id="hamburgerIcon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16" /></svg>
-          <svg id="closeIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12" /></svg>
-        </button>
-      </div>
-    </div>
-
-    <div id="mobileMenu" class="hidden md:hidden glass-card border-b border-gold-500/20 px-5 pt-3 pb-6 max-h-[calc(100dvh-4rem)] overflow-y-auto">
-      <nav class="flex flex-col divide-y divide-white/5 text-xs uppercase tracking-[0.2em] text-gray-200 font-medium">
-        <a href="index.htm" class="min-h-[48px] flex items-center justify-between hover:text-gold-400"><span>Home</span><span class="text-gray-500">&rarr;</span></a>
-        <a href="fleet.htm" class="min-h-[48px] flex items-center justify-between hover:text-gold-400"><span>Executive Fleet &amp; Compare</span><span class="text-gray-500">&rarr;</span></a>
-        <a href="ourservices.htm" class="min-h-[48px] flex items-center justify-between hover:text-gold-400"><span>Services &amp; ACMI Leasing</span><span class="text-gray-500">&rarr;</span></a>
-        <a href="aboutus.htm" class="min-h-[48px] flex items-center justify-between hover:text-gold-400"><span>About Our Heritage</span><span class="text-gray-500">&rarr;</span></a>
-        <a href="contactus.htm" class="min-h-[48px] flex items-center justify-between hover:text-gold-400"><span>Contact &amp; Changi HQ</span><span class="text-gray-500">&rarr;</span></a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="pt-24 sm:pt-36 pb-16 sm:pb-24 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-10">
+  <main class="pt-24 sm:pt-32 pb-16 sm:pb-24 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-8">
     <div class="border-b border-white/10 pb-6 sm:pb-8">
-      <span class="text-[10px] uppercase tracking-[0.28em] text-gold-400 font-semibold block mb-2">Regulatory &amp; Governance</span>
-      <h1 class="font-serif text-3xl sm:text-5xl text-white font-light">Legal, Compliance &amp; Privacy</h1>
+      <nav aria-label="Breadcrumb" class="text-[11px] uppercase tracking-[0.2em] text-gray-400 mb-3 flex items-center gap-2">
+        <a href="index.htm" class="hover:text-gold-400">Home</a>
+        <span>/</span>
+        <span class="text-gold-400">Legal &amp; Governance</span>
+      </nav>
+      <h1 class="font-serif text-3xl sm:text-5xl text-white font-normal">Legal, Compliance &amp; Privacy</h1>
     </div>
 
-    <section class="glass-card p-5 sm:p-7 rounded-2xl space-y-3">
-      <h2 class="font-serif text-xl sm:text-2xl text-gold-300">1. Charter Broker &amp; Operator Disclosure</h2>
-      <p class="text-xs sm:text-sm text-gray-300 font-light leading-relaxed">
+    <section class="glass-card p-6 sm:p-8 rounded-2xl space-y-3">
+      <h2 class="font-serif text-2xl text-gold-300">1. Charter Broker &amp; Operator Disclosure</h2>
+      <p class="text-sm text-gray-200 leading-relaxed">
         Aircraft Charters International Pte Ltd (&ldquo;ACI&rdquo;) operates as an independent international aviation charter broker, General Sales Agent (GSA), and aircraft leasing advisor. ACI is not a direct or indirect air carrier and does not own or operate aircraft in its own right. All flights arranged by ACI are operated exclusively by third-party commercial air carriers holding valid Air Operator Certificates (AOC) issued by recognized civil aviation authorities including CAAS, ICAO member states, FAA (Part 135/121), or EASA.
       </p>
     </section>
 
-    <section class="glass-card p-5 sm:p-7 rounded-2xl space-y-3">
-      <h2 class="font-serif text-xl sm:text-2xl text-gold-300">2. Privacy &amp; Confidentiality (Singapore PDPA)</h2>
-      <p class="text-xs sm:text-sm text-gray-300 font-light leading-relaxed">
+    <section class="glass-card p-6 sm:p-8 rounded-2xl space-y-3">
+      <h2 class="font-serif text-2xl text-gold-300">2. Privacy &amp; Confidentiality (Singapore PDPA)</h2>
+      <p class="text-sm text-gray-200 leading-relaxed">
         We treat passenger manifests, flight itineraries, corporate inquiries, and contact records with strict confidentiality in compliance with the Singapore Personal Data Protection Act (PDPA). Information submitted through our website or dispatch desk is used solely to coordinate aircraft quotations, regulatory overflight/customs clearances, and requested aviation services. We never sell or distribute client data to unauthorized third parties.
       </p>
     </section>
 
-    <section class="glass-card p-5 sm:p-7 rounded-2xl space-y-3">
-      <h2 class="font-serif text-xl sm:text-2xl text-gold-300">3. Indicative Estimates &amp; Terms of Use</h2>
-      <p class="text-xs sm:text-sm text-gray-300 font-light leading-relaxed">
-        Any charter estimates, range figures, or empty leg routes displayed on this website are provided for indicative planning purposes only and do not constitute a binding offer. Final flight pricing is confirmed exclusively via written Charter Agreement issued by Aircraft Charters International Pte Ltd following verification of live aircraft positioning, airport slots, overflight permits, and fuel rates.
+    <section class="glass-card p-6 sm:p-8 rounded-2xl space-y-3">
+      <h2 class="font-serif text-2xl text-gold-300">3. Aircraft Specifications &amp; Terms of Use</h2>
+      <p class="text-sm text-gray-200 leading-relaxed">
+        Range figures, flight durations, cabin dimensions, and empty leg positioning routes displayed on this website are provided for planning purposes only and do not constitute a binding offer. Final flight pricing and tail availability are confirmed exclusively via written Charter Agreement issued by Aircraft Charters International Pte Ltd following verification of live aircraft positioning, airport slots, overflight permits, and fuel rates.
       </p>
     </section>
 
-    <section class="glass-card p-5 sm:p-7 rounded-2xl space-y-3">
-      <h2 class="font-serif text-xl sm:text-2xl text-gold-300">4. Corporate Registered Office</h2>
-      <p class="text-xs sm:text-sm text-gray-300 font-light leading-relaxed">
+    <section class="glass-card p-6 sm:p-8 rounded-2xl space-y-3">
+      <h2 class="font-serif text-2xl text-gold-300">4. Corporate Registered Office</h2>
+      <p class="text-sm text-gray-200 leading-relaxed">
         Aircraft Charters International Pte Ltd<br />
         80 Airport Boulevard #04-67, Passenger Terminal Building 1<br />
         Singapore Changi International Airport, Singapore 918642<br />
-        Tel: +65 6542 0800 &middot; Email: <a href="mailto:sales@aircraftchartersintl.com" class="text-gold-400 hover:underline break-all">sales@aircraftchartersintl.com</a>
+        Tel: +65 6542 0800 &middot; Email: <a href="mailto:sales@aircraftchartersintl.com" class="text-gold-400 hover:underline">sales@aircraftchartersintl.com</a>
       </p>
     </section>
   </main>
 
-  <footer class="mt-auto bg-surface border-t border-white/10 pt-10 pb-24 md:pb-10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center text-xs text-gray-400 gap-4 text-center md:text-left">
-      <div>&copy; 2005&ndash;2026 Aircraft Charters International Pte Ltd.</div>
-      <div class="flex flex-wrap justify-center gap-5 sm:gap-6">
-        <a href="index.htm" class="hover:text-gold-400">Home</a>
-        <a href="fleet.htm" class="hover:text-gold-400">Fleet</a>
-        <a href="aboutus.htm" class="hover:text-gold-400">About</a>
-        <a href="ourservices.htm" class="hover:text-gold-400">Services</a>
-        <a href="contactus.htm" class="hover:text-gold-400">Contact</a>
-        <a href="https://valennedigital.com" target="_blank" rel="noopener" class="text-gold-400/75 hover:text-gold-300">Valenne Digital</a>
-      </div>
-    </div>
-  </footer>
+  <footer></footer>
 
   <script src="assets/main.js"></script>
 </body>
