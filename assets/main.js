@@ -75,12 +75,12 @@
 
         // Visible on BOTH Tablet (md: 768px+) AND Desktop (lg: 1024px+) — Eliminates Tablet CTA Dead Zone!
         '<div class="hidden md:flex items-center space-x-3 lg:space-x-5 shrink-0">' +
-          '<a href="tel:+6565420800" class="flex items-center gap-2 text-xs tracking-wider text-gray-200 hover:text-white transition-colors" title="Call 24/7 Changi Flight Operations">' +
+          '<a href="tel:+6565420800" class="flex items-center gap-2 text-xs tracking-wider text-gray-200 hover:text-white transition-colors" title="Speak to the Changi Charter Desk">' +
             '<span class="relative flex h-2 w-2">' +
               '<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>' +
               '<span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>' +
             '</span>' +
-            '<span class="text-gold-400 font-medium hidden xl:inline">24/7 Ops</span>' +
+            '<span class="text-gold-400 font-medium hidden xl:inline">Speak to a Broker</span>' +
             '<span class="text-gray-200 font-mono text-[11px] hidden lg:inline">+65 6542 0800</span>' +
           '</a>' +
           '<button type="button" onclick="openModal()" class="px-4 lg:px-5 py-2.5 rounded-full text-[11px] font-semibold uppercase tracking-[0.15em] gold-btn whitespace-nowrap">' +
@@ -88,11 +88,11 @@
           '</button>' +
         '</div>' +
 
-        // Mobile Header Right: Subtle Live 24/7 Phone Chip (NO competing gold button!) + 44x44 Hamburger
+        // Mobile Header Right: Subtle Live Contact Chip (NO competing gold button!) + 44x44 Hamburger
         '<div class="flex items-center gap-2 md:hidden shrink-0">' +
-          '<a href="tel:+6565420800" aria-label="Call 24/7 Changi Ops" class="h-10 px-3 rounded-full bg-white/[0.04] border border-white/15 flex items-center gap-1.5 text-[11px] font-medium text-gray-200 active:bg-white/10">' +
+          '<a href="tel:+6565420800" aria-label="Call Changi Charter Desk" class="h-10 px-3 rounded-full bg-white/[0.04] border border-white/15 flex items-center gap-1.5 text-[11px] font-medium text-gray-200 active:bg-white/10">' +
             '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>' +
-            '<span>24/7</span>' +
+            '<span>Desk</span>' +
           '</a>' +
           '<button id="mobileMenuBtn" type="button" aria-expanded="false" aria-label="Toggle Navigation Menu" class="w-11 h-11 rounded-xl bg-white/[0.04] border border-white/15 flex items-center justify-center text-gray-200 hover:text-gold-400 active:bg-white/10">' +
             '<svg id="hamburgerIcon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16" /></svg>' +
@@ -104,8 +104,8 @@
       // Canonical 7-Item Mobile Drawer Across All 6 Pages
       '<div id="mobileMenu" class="hidden md:hidden glass-card border-b border-gold-500/25 px-5 pt-3 pb-6 max-h-[calc(100dvh-4rem)] overflow-y-auto">' +
         '<div class="pb-3 mb-2 border-b border-white/10 flex items-center justify-between">' +
-          '<span class="text-[11px] uppercase tracking-[0.2em] text-gold-400 font-semibold">Changi T1 Flight Desk</span>' +
-          '<span class="text-[11px] text-emerald-400 flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Live 24/7</span>' +
+          '<span class="text-[11px] uppercase tracking-[0.2em] text-gold-400 font-semibold">Changi Charter Desk</span>' +
+          '<span class="text-[11px] text-emerald-400 flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Direct Broker Desk</span>' +
         '</div>' +
         '<nav class="flex flex-col divide-y divide-white/5 text-xs uppercase tracking-[0.18em] font-medium">' +
           mobileNavRow('index.htm', 'Home', 'index.htm') +
@@ -117,16 +117,11 @@
           mobileNavRow('contactus.htm', 'Contact & Changi HQ', 'contactus.htm') +
         '</nav>' +
         '<div class="mt-4 pt-4 border-t border-white/10 space-y-3">' +
-          '<div class="grid grid-cols-2 gap-2.5">' +
-            '<a href="tel:+6565420800" class="min-h-[46px] rounded-xl bg-obsidian/90 border border-white/15 flex items-center justify-center gap-2 text-xs text-gray-200 font-medium">' +
-              '<span>Call +65 6542 0800</span>' +
-            '</a>' +
-            '<a href="https://wa.me/6565420800?text=Hello%20Aircraft%20Charters%20International%2C%20I%20would%20like%20to%20inquire%20about%20a%20charter." target="_blank" rel="noopener" class="min-h-[46px] rounded-xl bg-obsidian/90 border border-emerald-500/35 flex items-center justify-center gap-2 text-xs text-emerald-300 font-medium">' +
-              '<span class="w-2 h-2 rounded-full bg-emerald-400"></span><span>WhatsApp Ops</span>' +
-            '</a>' +
-          '</div>' +
+          '<a href="tel:+6565420800" class="w-full min-h-[46px] rounded-xl bg-obsidian/90 border border-white/15 flex items-center justify-center gap-2 text-xs text-gray-200 font-medium">' +
+            '<span>Call +65 6542 0800</span>' +
+          '</a>' +
           '<button type="button" onclick="toggleMenu(true); openModal();" class="w-full min-h-[48px] rounded-xl text-xs font-semibold uppercase tracking-widest gold-btn">' +
-            'Inquire / Build Flight Brief' +
+            'Speak to a Broker' +
           '</button>' +
         '</div>' +
       '</div>';
@@ -198,7 +193,7 @@
             '<ul class="space-y-2.5 text-sm text-gray-300">' +
               '<li><a href="ourservices.htm#private-jet" class="hover:text-gold-400 transition-colors">Private Jet Charter</a></li>' +
               '<li><a href="ourservices.htm#group-charter" class="hover:text-gold-400 transition-colors">Group &amp; Event Airliners</a></li>' +
-              '<li><a href="ourservices.htm#cargo-aog" class="hover:text-gold-400 transition-colors">Heavy Cargo &amp; 24/7 AOG</a></li>' +
+              '<li><a href="ourservices.htm#cargo-aog" class="hover:text-gold-400 transition-colors">Heavy Cargo &amp; Urgent AOG</a></li>' +
               '<li><a href="ourservices.htm#sales-leasing" class="hover:text-gold-400 transition-colors">Aircraft Sales &amp; ACMI</a></li>' +
               '<li><a href="ourservices.htm#medevac" class="hover:text-gold-400 transition-colors">Medevac &amp; Relief</a></li>' +
               '<li><a href="ourservices.htm#gsa-ops" class="hover:text-gold-400 transition-colors">Airline GSA &amp; Permits</a></li>' +
@@ -206,19 +201,19 @@
           '</div>' +
 
           '<div class="col-span-2 lg:col-span-3">' +
-            '<h4 class="text-[11px] uppercase tracking-[0.2em] text-white font-semibold mb-3.5">24/7 Changi Dispatch</h4>' +
+            '<h4 class="text-[11px] uppercase tracking-[0.2em] text-white font-semibold mb-3.5">Changi Charter Desk</h4>' +
             '<p class="text-sm text-gray-300 mb-1.5">Tel: <a href="tel:+6565420800" class="text-white hover:text-gold-400 font-mono">+65 6542 0800</a></p>' +
             '<p class="text-sm text-gray-300 mb-3">Fax: <span class="text-gray-300 font-mono">+65 6542 6238</span></p>' +
             '<a href="mailto:sales@aircraftchartersintl.com" class="text-xs text-gold-400 hover:underline block mb-4 font-mono whitespace-nowrap">' +
               'sales@aircraftchartersintl.com' +
             '</a>' +
             '<button type="button" onclick="openModal()" class="w-full min-h-[44px] py-2.5 px-4 rounded-xl text-[11px] font-semibold uppercase tracking-widest gold-btn">' +
-              'Inquire Now' +
+              'Contact the Desk' +
             '</button>' +
           '</div>' +
         '</div>' +
 
-        // pr-0 md:pr-44 gives clean clearance so the bottom-right Desktop 24/7 Concierge pill NEVER covers disclaimer copy!
+        // pr-0 md:pr-44 gives clean clearance so the bottom-right Desktop Broker pill NEVER covers disclaimer copy!
         '<div class="pt-7 border-t border-white/10 md:pr-44 flex flex-col md:flex-row justify-between items-center text-xs text-gray-400 gap-4 text-center md:text-left">' +
           '<div>' +
             '&copy; 2005&ndash;2026 Aircraft Charters International Pte Ltd. All rights reserved.' +
@@ -226,7 +221,7 @@
             '<a href="legal.htm" class="hover:text-gold-400 transition-colors">Terms &amp; PDPA</a>' +
           '</div>' +
           '<div class="md:text-right text-[11px] leading-relaxed max-w-xl text-gray-400">' +
-            'ACI acts as an authorized charter broker and airline agent; flights are operated by licensed CAAS / ICAO / FAA / EASA AOC air carriers.' +
+            'ACI acts as an independent charter broker and airline agent; flights are operated by licensed third-party AOC air carriers.' +
             '<span class="block mt-1">' +
               'Crafted by <a href="https://valennedigital.com" target="_blank" rel="noopener" class="text-gold-400 hover:text-gold-300 transition-colors">Valenne Digital</a>' +
             '</span>' +
@@ -423,16 +418,17 @@
     if (paxSelect) {
       if (activeDivision === 'group') {
         paxSelect.innerHTML =
-          '<option value="20-50 Pax">20–50 Pax</option>' +
-          '<option value="50-120 Pax" selected>50–120 Pax</option>' +
-          '<option value="120-250 Pax">120–250 Pax</option>' +
-          '<option value="250+ Airliner">250+ Pax</option>';
+          '<option value="20-400+ Pax" selected>20–400+ Pax (Group Airliners)</option>' +
+          '<option value="20-50 Pax">20–50 Pax (Regional Group)</option>' +
+          '<option value="50-120 Pax">50–120 Pax (Narrowbody Jet)</option>' +
+          '<option value="120-400+ Pax">120–400+ Pax (Widebody Airliner)</option>';
       } else if (activeDivision === 'private') {
         paxSelect.innerHTML =
-          '<option value="1-4 Pax">1–4 Pax</option>' +
-          '<option value="5-8 Pax" selected>5–8 Pax</option>' +
-          '<option value="9-14 Pax">9–14 Pax</option>' +
-          '<option value="15-19 VIP">15–19 VIP</option>';
+          '<option value="6-7 Pax">6–7 Pax (Light Jet)</option>' +
+          '<option value="8-10 Pax" selected>8–10 Pax (Super Midsize)</option>' +
+          '<option value="13-16 Pax">13–16 Pax (Ultra-Long Range)</option>' +
+          '<option value="19+ VIP">19+ Pax (VIP Airliner / BBJ)</option>' +
+          '<option value="20-400+ Pax">20–400+ Pax (Group Airliners)</option>';
       }
     }
   };
@@ -493,7 +489,7 @@
       '</button>' +
 
       '<div class="mb-4 pr-8">' +
-        '<span class="text-[11px] uppercase tracking-[0.24em] text-gold-400 font-semibold block mb-1">24/7 Changi Flight Desk</span>' +
+        '<span class="text-[11px] uppercase tracking-[0.24em] text-gold-400 font-semibold block mb-1">Changi Charter Desk</span>' +
         '<h3 id="modalTitle" class="font-serif text-2xl sm:text-3xl text-white font-light">Build Your Flight Brief</h3>' +
       '</div>' +
 
@@ -514,7 +510,7 @@
             '<select id="modalDivision" name="division" class="w-full min-h-[48px] bg-obsidian/90 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-gold-500">' +
               '<option value="Private Jet Charter">Private Jet &amp; Executive Charter</option>' +
               '<option value="Group & Event Airliner">Group &amp; Event Airliner Charter (20–400+ Pax)</option>' +
-              '<option value="Heavy Cargo & Urgent AOG">Heavy Cargo &amp; Urgent 24/7 AOG</option>' +
+              '<option value="Heavy Cargo & Urgent AOG">Heavy Cargo &amp; Urgent AOG</option>' +
               '<option value="Aircraft Sales & ACMI Leasing">Aircraft Sales, ACMI / Dry Leasing &amp; GSA</option>' +
               '<option value="Emergency Medevac / Relief">Emergency Medevac / Humanitarian</option>' +
             '</select>' +
@@ -523,11 +519,11 @@
           '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">' +
             '<div>' +
               '<label for="modalOrigin" class="block text-[11px] uppercase tracking-wider text-gray-300 mb-1">Origin Airport / City</label>' +
-              '<input id="modalOrigin" name="origin" type="text" placeholder="Singapore (XSP / SIN)" class="w-full min-h-[48px] bg-obsidian/90 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-gold-500" />' +
+              '<input id="modalOrigin" name="origin" type="text" placeholder="Singapore Seletar / Changi (XSP / SIN)" class="w-full min-h-[48px] bg-obsidian/90 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-gold-500" />' +
             '</div>' +
             '<div>' +
               '<label for="modalDest" class="block text-[11px] uppercase tracking-wider text-gray-300 mb-1">Destination Airport / City</label>' +
-              '<input id="modalDest" name="destination" type="text" placeholder="Tokyo / Dubai / London" class="w-full min-h-[48px] bg-obsidian/90 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-gold-500" />' +
+              '<input id="modalDest" name="destination" type="text" placeholder="Tokyo Haneda / Dubai DWC / London Farnborough" class="w-full min-h-[48px] bg-obsidian/90 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-gold-500" />' +
             '</div>' +
           '</div>' +
 
@@ -549,7 +545,7 @@
             '<input id="modalName" name="full_name" type="text" required placeholder="Full Name / Executive PA" class="w-full min-h-[48px] bg-obsidian/90 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-gold-500" />' +
           '</div>' +
           '<div>' +
-            '<label for="modalPhone" class="block text-[11px] uppercase tracking-wider text-gray-300 mb-1">Direct Phone / WhatsApp *</label>' +
+            '<label for="modalPhone" class="block text-[11px] uppercase tracking-wider text-gray-300 mb-1">Direct Phone *</label>' +
             '<input id="modalPhone" name="phone" type="tel" required placeholder="+65 / International" class="w-full min-h-[48px] bg-obsidian/90 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-gold-500" />' +
           '</div>' +
         '</div>' +
@@ -564,11 +560,11 @@
           '<textarea id="modalNotes" name="mission_notes" rows="2" placeholder="Return date, preferred aircraft, catering, medevac, or lease terms..." class="w-full bg-obsidian/90 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-gold-500"></textarea>' +
         '</div>' +
 
-        '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">' +
+        '<div class="pt-1">' +
           '<button type="submit" class="w-full min-h-[48px] py-3 px-4 rounded-xl text-xs font-semibold uppercase tracking-wider gold-btn">' +
-            'Send Email Inquiry' +
+            'Send Charter Inquiry' +
           '</button>' +
-          '<button type="button" onclick="transmitWhatsAppBrief()" class="w-full min-h-[48px] py-3 px-4 rounded-xl text-xs font-semibold uppercase tracking-wider bg-emerald-500/15 border border-emerald-500/45 text-emerald-300 hover:bg-emerald-500/25 transition-colors flex items-center justify-center gap-2">' +
+          '<button type="button" onclick="transmitWhatsAppBrief()" class="hidden w-full min-h-[48px] py-3 px-4 rounded-xl text-xs font-semibold uppercase tracking-wider bg-emerald-500/15 border border-emerald-500/45 text-emerald-300 hover:bg-emerald-500/25 transition-colors items-center justify-center gap-2">' +
             '<span class="w-2 h-2 rounded-full bg-emerald-400"></span>' +
             '<span>Send via WhatsApp</span>' +
           '</button>' +
@@ -823,9 +819,9 @@
     'sin-dps': { label: 'Singapore (XSP/SIN) ↔ Bali (DPS)', nm: 910 },
     'sin-bkk': { label: 'Singapore (XSP/SIN) ↔ Bangkok (DMK)', nm: 780 },
     'sin-hkg': { label: 'Singapore (XSP/SIN) ↔ Hong Kong (HKG)', nm: 1390 },
-    'sin-hnd': { label: 'Singapore (XSP/SIN) ↔ Tokyo (HND)', nm: 2880 },
-    'sin-dxb': { label: 'Singapore (XSP/SIN) ↔ Dubai (DWC)', nm: 3160 },
-    'sin-lhr': { label: 'Singapore (XSP/SIN) ↔ London (FAB)', nm: 5870 },
+    'sin-hnd': { label: 'Singapore (XSP/SIN) ↔ Tokyo Haneda (HND)', nm: 2880 },
+    'sin-dxb': { label: 'Singapore (XSP/SIN) ↔ Dubai Al Maktoum (DWC)', nm: 3160 },
+    'sin-lhr': { label: 'Singapore (XSP/SIN) ↔ London Farnborough (FAB)', nm: 5870 },
     'custom': { label: 'Custom Global Sector', nm: 1800 }
   };
 
@@ -842,33 +838,39 @@
     let category = 'Super Midsize Business Jet';
     let aircraft = 'Bombardier Challenger 350 · Dassault Falcon 2000LXS';
     let speedKtas = 470;
-    let cabinSpec = '1.83m Stand-Up Cabin · 9–10 Suitcases';
-    let rationale = 'Optimal trans-regional performance with flat-floor double-club seating, hot galley service, and non-stop Asia-Pacific reach.';
+    let cabinSpec = '8–10 Pax · 1.83m Stand-Up Cabin · 9–10 Suitcases';
+    let rationale = 'Well-suited for trans-regional missions with flat-floor double-club seating, hot galley service, and non-stop Asia-Pacific reach.';
 
     if (paxMode === 'cargo') {
       category = 'Dedicated Cargo & AOG Freighter';
       aircraft = 'Boeing 737-800F · B767-300F · B747-400F Nose-Load';
       speedKtas = 455;
       cabinSpec = '22t – 112t Main-Deck Payload · Priority AOG Ramp';
-      rationale = 'Engineered for aircraft turbines, outsize industrial machinery, pharmaceutical cold-chain, and rapid humanitarian airlifts.';
-    } else if (paxMode === 'group') {
-      category = 'VIP Airliner / Group Commercial Charter';
-      aircraft = 'Boeing BBJ · Airbus ACJ320 · Regional Commercial Jet';
+      rationale = 'Engineered for aircraft turbines, outsize industrial machinery, pharmaceutical cold-chain, and humanitarian airlifts.';
+    } else if (paxMode === '20-400+') {
+      category = 'Group Commercial Airliner Charter';
+      aircraft = 'Airbus A320 / Boeing 737 · Widebody Commercial Airliner';
       speedKtas = 470;
-      cabinSpec = '19–180+ Seats · Private Staterooms or Custom Group Config';
+      cabinSpec = '20–400+ Seats · Group & Delegation Configurations';
       rationale = 'Tailored schedules, dedicated terminal check-in, and high-capacity baggage hold for delegations, summits, and tours.';
-    } else if (nm > 3600 || paxMode === '10-16') {
+    } else if (paxMode === '19+') {
+      category = 'VIP Airliner / Boeing Business Jet';
+      aircraft = 'Boeing BBJ · Airbus ACJ320';
+      speedKtas = 470;
+      cabinSpec = '19+ Seats · Private Staterooms & Conference Suites';
+      rationale = 'Executive wide-cabin configuration for senior delegations requiring private suites, lounge seating, and intercontinental endurance.';
+    } else if (nm > 3600 || paxMode === '13-16') {
       category = 'Ultra-Long Range Flagship';
       aircraft = 'Gulfstream G650ER · Bombardier Global 7500';
       speedKtas = 510;
-      cabinSpec = '1.88m–1.91m Stand-Up Cabin · Multi-Zone Living & Full Berthing Beds';
-      rationale = 'Intercontinental non-stop reach connecting Singapore directly with London, Geneva, Zurich, or Tokyo at Mach 0.90.';
-    } else if (nm <= 1850 && paxMode === '1-7') {
+      cabinSpec = '13–16 Pax · 1.88m–1.91m Stand-Up Cabin & Berthing Beds';
+      rationale = 'Intercontinental non-stop reach connecting Singapore directly with London Farnborough (FAB), Geneva (GVA), or Zurich (ZRH).';
+    } else if (nm <= 1850 && paxMode === '6-7') {
       category = 'Light Executive Jet';
       aircraft = 'Cessna Citation CJ4 · Embraer Phenom 300E';
       speedKtas = 445;
-      cabinSpec = '6–7 Club Seats · Short-Runway Island & Regional Access';
-      rationale = 'Fast 15-minute Seletar FBO boarding and agile access to regional business hubs and resort airfields across ASEAN.';
+      cabinSpec = '6–7 Pax · Short-Runway Island & Regional Access';
+      rationale = 'Convenient Seletar (XSP) private terminal boarding and agile access to regional business hubs across Southeast Asia.';
     }
 
     const flightHours = Math.max(1.1, nm / speedKtas + 0.35);
@@ -977,17 +979,13 @@
       'md:hidden fixed bottom-0 left-0 right-0 z-40 glass-nav border-t border-white/15 px-3 pt-2.5 safe-bottom-dock transition-all duration-300 ' +
       (isHome ? 'mobile-dock-hidden' : 'mobile-dock-visible');
     dock.innerHTML =
-      '<div class="grid grid-cols-12 gap-2 items-center max-w-md mx-auto">' +
-        '<a href="tel:+6565420800" class="col-span-3 min-h-[44px] rounded-xl bg-surface border border-white/15 flex items-center justify-center gap-1.5 text-[11px] font-medium text-gray-200 active:bg-white/10">' +
+      '<div class="grid grid-cols-12 gap-2.5 items-center max-w-md mx-auto">' +
+        '<a href="tel:+6565420800" class="col-span-5 min-h-[44px] rounded-xl bg-surface border border-white/15 flex items-center justify-center gap-1.5 text-[11px] font-medium text-gray-200 active:bg-white/10">' +
           '<svg class="w-3.5 h-3.5 text-gold-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>' +
-          '<span>Call</span>' +
+          '<span>Call Desk</span>' +
         '</a>' +
-        '<a href="https://wa.me/6565420800?text=Hello%20Aircraft%20Charters%20International%2C%20I%20would%20like%20to%20inquire%20about%20a%20charter." target="_blank" rel="noopener" class="col-span-4 min-h-[44px] rounded-xl bg-surface border border-emerald-500/35 flex items-center justify-center gap-1.5 text-[11px] font-medium text-emerald-300 active:bg-emerald-500/10">' +
-          '<span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>' +
-          '<span>WhatsApp</span>' +
-        '</a>' +
-        '<button type="button" onclick="openModal()" class="col-span-5 min-h-[44px] rounded-xl text-[11px] font-semibold uppercase tracking-wider gold-btn flex items-center justify-center">' +
-          'Inquire Now' +
+        '<button type="button" onclick="openModal()" class="col-span-7 min-h-[44px] rounded-xl text-[11px] font-semibold uppercase tracking-wider gold-btn flex items-center justify-center">' +
+          'Speak to a Broker' +
         '</button>' +
       '</div>';
     document.body.appendChild(dock);
@@ -1007,7 +1005,7 @@
     toggleDockOnScroll();
   }
 
-  // Inject Universal Desktop Floating 24/7 Concierge Across All 6 Pages!
+  // Inject Universal Desktop Floating Broker Contact Widget Across All 6 Pages!
   let desktopConcierge = document.getElementById('desktopConciergeRoot');
   const legacyConcierge = document.getElementById('conciergeToggle');
   if (legacyConcierge && legacyConcierge.parentElement) {
@@ -1021,29 +1019,26 @@
       '<div id="conciergePanel" class="hidden mb-3 w-72 glass-card border border-gold-500/40 rounded-2xl p-4 shadow-2xl">' +
         '<div class="flex items-center justify-between border-b border-white/10 pb-3 mb-3">' +
           '<div>' +
-            '<span class="block text-[10px] uppercase tracking-[0.2em] text-gold-400 font-semibold">24/7 Flight Concierge</span>' +
-            '<span class="text-xs text-white font-medium">Changi Terminal 1 Dispatch</span>' +
+            '<span class="block text-[10px] uppercase tracking-[0.2em] text-gold-400 font-semibold">Contact the Desk</span>' +
+            '<span class="text-xs text-white font-medium">Changi Charter Brokerage</span>' +
           '</div>' +
           '<span class="w-2 h-2 rounded-full bg-emerald-400"></span>' +
         '</div>' +
         '<div class="space-y-2">' +
-          '<a href="https://wa.me/6565420800?text=Hello%20Aircraft%20Charters%20International%2C%20I%20would%20like%20to%20inquire%20about%20a%20charter%20flight." target="_blank" rel="noopener" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-obsidian/90 border border-white/15 hover:border-emerald-400/50 text-xs text-gray-200 hover:text-white transition-all">' +
-            '<span class="w-2 h-2 rounded-full bg-emerald-400"></span><span>WhatsApp Flight Desk</span>' +
-          '</a>' +
           '<a href="tel:+6565420800" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-obsidian/90 border border-white/15 hover:border-gold-500/50 text-xs text-gray-200 hover:text-white transition-all">' +
             '<span class="w-2 h-2 rounded-full bg-gold-400"></span><span>Call +65 6542 0800</span>' +
           '</a>' +
           '<button type="button" onclick="openModal(\'Callback Request\')" class="w-full py-2.5 rounded-xl text-[11px] font-semibold uppercase tracking-widest gold-btn">' +
-            'Request Instant Callback' +
+            'Request a Callback' +
           '</button>' +
         '</div>' +
       '</div>' +
-      '<button id="conciergeToggle" type="button" aria-label="Open 24/7 Flight Concierge" class="flex items-center gap-2.5 px-4 py-3 rounded-full glass-card border border-gold-500/50 hover:border-gold-400 shadow-2xl text-xs font-semibold tracking-wider text-white transition-all hover:scale-105">' +
+      '<button id="conciergeToggle" type="button" aria-label="Speak to a Broker" class="flex items-center gap-2.5 px-4 py-3 rounded-full glass-card border border-gold-500/50 hover:border-gold-400 shadow-2xl text-xs font-semibold tracking-wider text-white transition-all hover:scale-105">' +
         '<span class="relative flex h-2.5 w-2.5">' +
           '<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>' +
           '<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>' +
         '</span>' +
-        '<span class="uppercase text-[11px] tracking-[0.18em] text-gold-300">24/7 Concierge</span>' +
+        '<span class="uppercase text-[11px] tracking-[0.18em] text-gold-300">Speak to a Broker</span>' +
       '</button>';
     document.body.appendChild(desktopConcierge);
 
@@ -1079,9 +1074,16 @@
   setInterval(updateClocks, 30000);
 
   /* ------------------------------------------------------------------------
-     13. Non-Blocking Scroll & Hash-Jump Reveal Observer
+     13. Progressive-Enhancement Scroll & Hash-Jump Reveal Observer
      ------------------------------------------------------------------------ */
   const revealEls = document.querySelectorAll('.reveal');
+  const isMobileViewport = window.matchMedia && window.matchMedia('(max-width: 767px)').matches;
+  const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function showAllReveals() {
+    revealEls.forEach((el) => el.classList.add('is-visible'));
+  }
+
   function revealHashTarget() {
     if (!window.location.hash) return;
     try {
@@ -1096,7 +1098,10 @@
   window.addEventListener('hashchange', revealHashTarget);
   revealHashTarget();
 
-  if ('IntersectionObserver' in window && revealEls.length) {
+  if (isMobileViewport || prefersReducedMotion || !('IntersectionObserver' in window)) {
+    showAllReveals();
+  } else if (revealEls.length) {
+    document.documentElement.classList.add('js-reveal-ready');
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -1106,10 +1111,8 @@
           }
         });
       },
-      { threshold: 0.04, rootMargin: '60px 0px' }
+      { threshold: 0.02, rootMargin: '0px 0px 100px 0px' }
     );
     revealEls.forEach((el) => observer.observe(el));
-  } else {
-    revealEls.forEach((el) => el.classList.add('is-visible'));
   }
 })();
