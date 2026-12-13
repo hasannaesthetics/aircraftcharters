@@ -645,13 +645,16 @@
       if (mPax) mPax.value = '';
     }
 
+    charterModal.querySelectorAll('.airport-dropdown').forEach((d) => d.classList.add('hidden'));
     charterModal.classList.remove('hidden');
     document.body.style.overflow = 'hidden';
 
-    setTimeout(() => {
-      const focusTarget = prefilledMode ? document.getElementById('modalName') : mOrig;
-      if (focusTarget) focusTarget.focus();
-    }, 60);
+    if (window.innerWidth >= 768) {
+      setTimeout(() => {
+        const focusTarget = prefilledMode ? document.getElementById('modalName') : mOrig;
+        if (focusTarget) focusTarget.focus();
+      }, 60);
+    }
   };
 
   window.openMobileDivisionBrief = function (divKey) {
