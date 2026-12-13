@@ -276,39 +276,156 @@
      2. Custom Dark-Luxury Airport & FBO Autocomplete Combobox
      ------------------------------------------------------------------------ */
   const AIRPORTS = [
+    // Southeast Asia (Singapore, Malaysia, Indonesia, Thailand, Vietnam, Philippines, Cambodia, Brunei, Myanmar, Laos)
     { code: 'XSP', icao: 'WSSL', city: 'Singapore Seletar Executive FBO', region: 'Singapore' },
     { code: 'SIN', icao: 'WSSS', city: 'Singapore Changi (JetQuay CIP / Cargo)', region: 'Singapore' },
+    { code: 'SZB', icao: 'WMSA', city: 'Kuala Lumpur Subang Skypark', region: 'Malaysia' },
+    { code: 'KUL', icao: 'WMKK', city: 'Kuala Lumpur International', region: 'Malaysia' },
+    { code: 'PEN', icao: 'WMKP', city: 'Penang International', region: 'Malaysia' },
+    { code: 'LGK', icao: 'WMKL', city: 'Langkawi International', region: 'Malaysia' },
+    { code: 'JHB', icao: 'WMKJ', city: 'Johor Bahru Senai', region: 'Malaysia' },
+    { code: 'BKI', icao: 'WBKK', city: 'Kota Kinabalu International', region: 'Malaysia' },
+    { code: 'KCH', icao: 'WBGG', city: 'Kuching International', region: 'Malaysia' },
+    { code: 'MYY', icao: 'WBGR', city: 'Miri Airport', region: 'Malaysia' },
+    { code: 'IPH', icao: 'WMKI', city: 'Ipoh Sultan Azlan Shah', region: 'Malaysia' },
     { code: 'HLP', icao: 'WIHH', city: 'Jakarta Halim Perdanakusuma', region: 'Indonesia' },
     { code: 'CGK', icao: 'WIII', city: 'Jakarta Soekarno-Hatta', region: 'Indonesia' },
     { code: 'DPS', icao: 'WADD', city: 'Bali Ngurah Rai VIP', region: 'Indonesia' },
-    { code: 'SZB', icao: 'WMSA', city: 'Kuala Lumpur Subang Skypark', region: 'Malaysia' },
+    { code: 'SUB', icao: 'WARR', city: 'Surabaya Juanda', region: 'Indonesia' },
+    { code: 'KNO', icao: 'WIMM', city: 'Medan Kualanamu', region: 'Indonesia' },
+    { code: 'BTH', icao: 'WIDD', city: 'Batam Hang Nadim', region: 'Indonesia' },
+    { code: 'UPG', icao: 'WAAA', city: 'Makassar Sultan Hasanuddin', region: 'Indonesia' },
+    { code: 'BPN', icao: 'WALL', city: 'Balikpapan Sepinggan', region: 'Indonesia' },
+    { code: 'MDC', icao: 'WAMM', city: 'Manado Sam Ratulangi', region: 'Indonesia' },
+    { code: 'LOP', icao: 'WADL', city: 'Lombok Zainuddin Abdul Madjid', region: 'Indonesia' },
     { code: 'DMK', icao: 'VTBD', city: 'Bangkok Don Mueang MJets FBO', region: 'Thailand' },
+    { code: 'BKK', icao: 'VTBS', city: 'Bangkok Suvarnabhumi', region: 'Thailand' },
     { code: 'HKT', icao: 'VTSP', city: 'Phuket International', region: 'Thailand' },
+    { code: 'USM', icao: 'VTSM', city: 'Koh Samui Airport', region: 'Thailand' },
+    { code: 'CNX', icao: 'VTCC', city: 'Chiang Mai International', region: 'Thailand' },
+    { code: 'KBV', icao: 'VTSG', city: 'Krabi International', region: 'Thailand' },
+    { code: 'UTP', icao: 'VTBU', city: 'U-Tapao Pattaya International', region: 'Thailand' },
     { code: 'SGN', icao: 'VVTS', city: 'Ho Chi Minh City Tan Son Nhat', region: 'Vietnam' },
+    { code: 'HAN', icao: 'VVNB', city: 'Hanoi Noi Bai International', region: 'Vietnam' },
+    { code: 'DAD', icao: 'VVDN', city: 'Da Nang International', region: 'Vietnam' },
+    { code: 'PQC', icao: 'VVPQ', city: 'Phu Quoc International', region: 'Vietnam' },
+    { code: 'CXR', icao: 'VVCR', city: 'Nha Trang Cam Ranh', region: 'Vietnam' },
+    { code: 'HPH', icao: 'VVCI', city: 'Haiphong Cat Bi', region: 'Vietnam' },
     { code: 'MNL', icao: 'RPLL', city: 'Manila Ninoy Aquino General Aviation', region: 'Philippines' },
+    { code: 'CRK', icao: 'RPLC', city: 'Clark International', region: 'Philippines' },
+    { code: 'CEB', icao: 'RPVM', city: 'Mactan-Cebu International', region: 'Philippines' },
+    { code: 'DVO', icao: 'RPMD', city: 'Davao Francisco Bangoy', region: 'Philippines' },
+    { code: 'MPH', icao: 'RPVE', city: 'Caticlan Boracay Godofredo P. Ramos', region: 'Philippines' },
+    { code: 'PNH', icao: 'VDPP', city: 'Phnom Penh International', region: 'Cambodia' },
+    { code: 'SAI', icao: 'VDSA', city: 'Siem Reap-Angkor International', region: 'Cambodia' },
+    { code: 'KOS', icao: 'VDSV', city: 'Sihanoukville International', region: 'Cambodia' },
+    { code: 'BWN', icao: 'WBSB', city: 'Bandar Seri Begawan Brunei International', region: 'Brunei' },
+    { code: 'RGN', icao: 'VYYY', city: 'Yangon International', region: 'Myanmar' },
+    { code: 'MDL', icao: 'VYMD', city: 'Mandalay International', region: 'Myanmar' },
+    { code: 'VTE', icao: 'VLVT', city: 'Vientiane Wattay International', region: 'Laos' },
+    { code: 'LPQ', icao: 'VLLB', city: 'Luang Prabang International', region: 'Laos' },
+
+    // Rest of Asia-Pacific (Hong Kong, Macau, China, Taiwan, Japan, South Korea, India, Maldives, Sri Lanka, Australia, New Zealand)
     { code: 'HKG', icao: 'VHHH', city: 'Hong Kong Business Aviation Centre', region: 'Hong Kong' },
+    { code: 'MFM', icao: 'VMMC', city: 'Macau International', region: 'Macau' },
+    { code: 'PEK', icao: 'ZBAA', city: 'Beijing Capital VIP Terminal', region: 'China' },
+    { code: 'PKX', icao: 'ZBAD', city: 'Beijing Daxing International', region: 'China' },
+    { code: 'SHA', icao: 'ZSSS', city: 'Shanghai Hongqiao FBO', region: 'China' },
+    { code: 'PVG', icao: 'ZSPD', city: 'Shanghai Pudong International', region: 'China' },
+    { code: 'CAN', icao: 'ZGGG', city: 'Guangzhou Baiyun', region: 'China' },
+    { code: 'SZX', icao: 'ZGSZ', city: 'Shenzhen Bao\'an Business Aviation', region: 'China' },
+    { code: 'CTU', icao: 'ZUUU', city: 'Chengdu Shuangliu', region: 'China' },
+    { code: 'SYX', icao: 'ZJSY', city: 'Sanya Phoenix International', region: 'China' },
+    { code: 'HGH', icao: 'ZSHC', city: 'Hangzhou Xiaoshan', region: 'China' },
+    { code: 'XMN', icao: 'ZSAM', city: 'Xiamen Gaoqi', region: 'China' },
+    { code: 'TSA', icao: 'RCSS', city: 'Taipei Songshan Executive FBO', region: 'Taiwan' },
+    { code: 'TPE', icao: 'RCTP', city: 'Taipei Taoyuan International', region: 'Taiwan' },
+    { code: 'KHH', icao: 'RCKH', city: 'Kaohsiung International', region: 'Taiwan' },
     { code: 'HND', icao: 'RJTT', city: 'Tokyo Haneda Premier Gate', region: 'Japan' },
-    { code: 'NRT', icao: 'RJAA', city: 'Tokyo Narita', region: 'Japan' },
-    { code: 'ICN', icao: 'RKSI', city: 'Seoul Gimpo / Incheon SGBAC', region: 'South Korea' },
-    { code: 'PVG', icao: 'ZSPD', city: 'Shanghai Pudong / Hongqiao', region: 'China' },
-    { code: 'SYD', icao: 'YSSY', city: 'Sydney Kingsford Smith VIP', region: 'Australia' },
-    { code: 'PER', icao: 'YPPH', city: 'Perth Executive Terminal', region: 'Australia' },
+    { code: 'NRT', icao: 'RJAA', city: 'Tokyo Narita Premier Gate', region: 'Japan' },
+    { code: 'KIX', icao: 'RJBB', city: 'Osaka Kansai International', region: 'Japan' },
+    { code: 'NGO', icao: 'RJGG', city: 'Nagoya Chubu Centrair', region: 'Japan' },
+    { code: 'FUK', icao: 'RJFF', city: 'Fukuoka International', region: 'Japan' },
+    { code: 'CTS', icao: 'RJCC', city: 'Sapporo New Chitose', region: 'Japan' },
+    { code: 'OKA', icao: 'ROAH', city: 'Okinawa Naha Airport', region: 'Japan' },
+    { code: 'GMP', icao: 'RKSS', city: 'Seoul Gimpo Business Aviation (SGBAC)', region: 'South Korea' },
+    { code: 'ICN', icao: 'RKSI', city: 'Seoul Incheon International', region: 'South Korea' },
+    { code: 'PUS', icao: 'RKPK', city: 'Busan Gimhae International', region: 'South Korea' },
+    { code: 'CJU', icao: 'RKPC', city: 'Jeju International', region: 'South Korea' },
     { code: 'BOM', icao: 'VABB', city: 'Mumbai Kalina General Aviation', region: 'India' },
     { code: 'DEL', icao: 'VIDP', city: 'New Delhi General Aviation Terminal', region: 'India' },
+    { code: 'BLR', icao: 'VOBL', city: 'Bengaluru Kempegowda', region: 'India' },
+    { code: 'HYD', icao: 'VOHS', city: 'Hyderabad Rajiv Gandhi', region: 'India' },
+    { code: 'MAA', icao: 'VOMM', city: 'Chennai International', region: 'India' },
+    { code: 'CCU', icao: 'VECC', city: 'Kolkata Netaji Subhas Chandra Bose', region: 'India' },
+    { code: 'GOI', icao: 'VOGO', city: 'Goa Dabolim International', region: 'India' },
+    { code: 'AMD', icao: 'VAAH', city: 'Ahmedabad Sardar Vallabhbhai Patel', region: 'India' },
+    { code: 'MLE', icao: 'VRMM', city: 'Male Velana International', region: 'Maldives' },
+    { code: 'CMB', icao: 'VCBI', city: 'Colombo Bandaranaike', region: 'Sri Lanka' },
+    { code: 'RML', icao: 'VCCC', city: 'Colombo Ratmalana Executive', region: 'Sri Lanka' },
+    { code: 'SYD', icao: 'YSSY', city: 'Sydney Kingsford Smith VIP', region: 'Australia' },
+    { code: 'MEB', icao: 'YMEN', city: 'Melbourne Essendon Fields Exec', region: 'Australia' },
+    { code: 'MEL', icao: 'YMML', city: 'Melbourne Tullamarine', region: 'Australia' },
+    { code: 'BNE', icao: 'YBBN', city: 'Brisbane International', region: 'Australia' },
+    { code: 'PER', icao: 'YPPH', city: 'Perth Executive Terminal', region: 'Australia' },
+    { code: 'ADL', icao: 'YPAD', city: 'Adelaide Airport', region: 'Australia' },
+    { code: 'OOL', icao: 'YBCG', city: 'Gold Coast Coolangatta', region: 'Australia' },
+    { code: 'CNS', icao: 'YBCS', city: 'Cairns International', region: 'Australia' },
+    { code: 'AKL', icao: 'NZAA', city: 'Auckland International Exec Jet', region: 'New Zealand' },
+    { code: 'WLG', icao: 'NZWN', city: 'Wellington International', region: 'New Zealand' },
+    { code: 'ZQN', icao: 'NZQN', city: 'Queenstown Airport', region: 'New Zealand' },
+    { code: 'CHC', icao: 'NZCH', city: 'Christchurch International', region: 'New Zealand' },
+
+    // Middle East (UAE, Saudi Arabia, Qatar, Oman, Bahrain, Kuwait)
     { code: 'DWC', icao: 'OMDW', city: 'Dubai Al Maktoum VIP Terminal', region: 'UAE' },
     { code: 'DXB', icao: 'OMDB', city: 'Dubai International JetOps', region: 'UAE' },
-    { code: 'AUH', icao: 'OMAA', city: 'Abu Dhabi Al Bateen (AZI)', region: 'UAE' },
+    { code: 'AZI', icao: 'OMAD', city: 'Abu Dhabi Al Bateen Executive', region: 'UAE' },
+    { code: 'AUH', icao: 'OMAA', city: 'Abu Dhabi Zayed International', region: 'UAE' },
+    { code: 'SHJ', icao: 'OMSJ', city: 'Sharjah International Exec', region: 'UAE' },
     { code: 'RUH', icao: 'OERK', city: 'Riyadh King Khalid Royal / Private', region: 'Saudi Arabia' },
+    { code: 'JED', icao: 'OEJN', city: 'Jeddah King Abdulaziz Exec', region: 'Saudi Arabia' },
+    { code: 'DMM', icao: 'OEDF', city: 'Dammam King Fahd International', region: 'Saudi Arabia' },
+    { code: 'MED', icao: 'OEMA', city: 'Madinah Prince Mohammad Bin Abdulaziz', region: 'Saudi Arabia' },
+    { code: 'DIA', icao: 'OTBD', city: 'Doha International Executive', region: 'Qatar' },
     { code: 'DOH', icao: 'OTHH', city: 'Doha Hamad Amiri / Emiri', region: 'Qatar' },
+    { code: 'MCT', icao: 'OOMS', city: 'Muscat International', region: 'Oman' },
+    { code: 'SLL', icao: 'OOSA', city: 'Salalah International', region: 'Oman' },
+    { code: 'BAH', icao: 'OBBI', city: 'Bahrain International Exec', region: 'Bahrain' },
+    { code: 'KWI', icao: 'OKKK', city: 'Kuwait International Royal / Exec', region: 'Kuwait' },
+
+    // Europe — Main Business Aviation Hubs
     { code: 'FAB', icao: 'EGLF', city: 'London Farnborough Airport', region: 'United Kingdom' },
     { code: 'LTN', icao: 'EGGW', city: 'London Luton Signature / Harrods', region: 'United Kingdom' },
+    { code: 'BQH', icao: 'EGKB', city: 'London Biggin Hill Executive', region: 'United Kingdom' },
+    { code: 'STN', icao: 'EGSS', city: 'London Stansted Private Jet', region: 'United Kingdom' },
     { code: 'LBG', icao: 'LFPB', city: 'Paris Le Bourget', region: 'France' },
     { code: 'NCE', icao: 'LFMN', city: 'Nice Cote d\'Azur', region: 'France' },
     { code: 'GVA', icao: 'LSGG', city: 'Geneva Cointrin VIP', region: 'Switzerland' },
     { code: 'ZRH', icao: 'LSZH', city: 'Zurich General Aviation', region: 'Switzerland' },
+    { code: 'SMV', icao: 'LSZS', city: 'St. Moritz Samedan Engadin', region: 'Switzerland' },
+    { code: 'LIN', icao: 'LIML', city: 'Milan Linate Prime FBO', region: 'Italy' },
+    { code: 'CIA', icao: 'LIRA', city: 'Rome Ciampino General Aviation', region: 'Italy' },
+    { code: 'OLB', icao: 'LIEO', city: 'Olbia Costa Smeralda Eccelsa', region: 'Italy' },
+    { code: 'IBZ', icao: 'LEIB', city: 'Ibiza Private Aviation Terminal', region: 'Spain' },
+    { code: 'PMI', icao: 'LEPA', city: 'Palma de Mallorca General Aviation', region: 'Spain' },
+    { code: 'AMS', icao: 'EHAM', city: 'Amsterdam Schiphol Oost Exec', region: 'Netherlands' },
+    { code: 'MUC', icao: 'EDDM', city: 'Munich General Aviation Terminal', region: 'Germany' },
+    { code: 'VIE', icao: 'LOWW', city: 'Vienna VIP & General Aviation', region: 'Austria' },
+    { code: 'ATH', icao: 'LGAV', city: 'Athens Eleftherios Venizelos', region: 'Greece' },
+
+    // United States — Main Business Aviation Hubs
     { code: 'TEB', icao: 'KTEB', city: 'New York Teterboro', region: 'United States' },
+    { code: 'HPN', icao: 'KHPN', city: 'New York Westchester County', region: 'United States' },
     { code: 'VNY', icao: 'KVNY', city: 'Los Angeles Van Nuys', region: 'United States' },
-    { code: 'OPF', icao: 'KOPF', city: 'Miami Opa-locka Executive', region: 'United States' }
+    { code: 'OPF', icao: 'KOPF', city: 'Miami Opa-locka Executive', region: 'United States' },
+    { code: 'PBI', icao: 'KPBI', city: 'Palm Beach International Jet', region: 'United States' },
+    { code: 'LAS', icao: 'KLAS', city: 'Las Vegas Harry Reid Exec FBO', region: 'United States' },
+    { code: 'ASE', icao: 'KASE', city: 'Aspen Pitkin County', region: 'United States' },
+    { code: 'SDL', icao: 'KSDL', city: 'Scottsdale Executive Airport', region: 'United States' },
+    { code: 'PWK', icao: 'KPWK', city: 'Chicago Executive Airport', region: 'United States' },
+    { code: 'IAD', icao: 'KIAD', city: 'Washington Dulles FBO', region: 'United States' },
+    { code: 'DAL', icao: 'KDAL', city: 'Dallas Love Field Exec', region: 'United States' },
+    { code: 'SJC', icao: 'KSJC', city: 'San Jose Mineta Signature FBO', region: 'United States' }
   ];
 
   function attachAirportAutocomplete(input) {
@@ -323,44 +440,106 @@
     dropdown.className = 'airport-dropdown hidden';
     wrapper.appendChild(dropdown);
 
+    let suppressNextRender = false;
+    const rowClass =
+      'w-full px-3.5 py-2.5 text-left hover:bg-gold-500/15 flex items-center justify-between gap-2 border-b border-white/5 last:border-0 transition-colors';
+
+    function commitSelection(value) {
+      suppressNextRender = true;
+      input.value = value;
+      dropdown.classList.add('hidden');
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+
+    function scoreAirport(a, q, tokens) {
+      const code = a.code.toLowerCase();
+      const icao = a.icao.toLowerCase();
+      const city = a.city.toLowerCase();
+      const region = a.region.toLowerCase();
+      const combined = code + ' ' + icao + ' ' + city + ' ' + region;
+
+      if (!tokens.every((t) => combined.includes(t))) return -1;
+      if (code === q || icao === q) return 0;
+      if (code.startsWith(q) || icao.startsWith(q)) return 1;
+      if (city.startsWith(q)) return 2;
+      if (region.startsWith(q)) return 3;
+      return 4;
+    }
+
     function renderMatches(query) {
-      const q = (query || '').trim().toLowerCase();
-      const matches = q
-        ? AIRPORTS.filter((a) =>
-            a.code.toLowerCase().includes(q) ||
-            a.icao.toLowerCase().includes(q) ||
-            a.city.toLowerCase().includes(q) ||
-            a.region.toLowerCase().includes(q)
-          ).slice(0, 6)
-        : AIRPORTS.slice(0, 6);
+      const raw = (query || '').trim();
+      const q = raw.toLowerCase();
+      dropdown.innerHTML = '';
+
+      let matches;
+      if (!q) {
+        matches = AIRPORTS.slice(0, 8);
+      } else {
+        const tokens = q.split(/\s+/).filter(Boolean);
+        const scored = [];
+        AIRPORTS.forEach((a, idx) => {
+          const tier = scoreAirport(a, q, tokens);
+          if (tier >= 0) scored.push({ a, tier, idx });
+        });
+        scored.sort((x, y) => (x.tier !== y.tier ? x.tier - y.tier : x.idx - y.idx));
+        matches = scored.slice(0, 8).map((item) => item.a);
+      }
 
       if (!matches.length) {
-        dropdown.classList.add('hidden');
+        if (!raw) {
+          dropdown.classList.add('hidden');
+          return;
+        }
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = rowClass;
+        const left = document.createElement('span');
+        left.className = 'text-xs text-white truncate';
+        left.textContent = 'Use "' + raw + '"';
+        const right = document.createElement('span');
+        right.className = 'font-mono text-[11px] text-gold-400 shrink-0';
+        right.textContent = '\u2192';
+        btn.appendChild(left);
+        btn.appendChild(right);
+        btn.addEventListener('mousedown', (e) => {
+          e.preventDefault();
+          commitSelection(raw);
+        });
+        dropdown.appendChild(btn);
+        dropdown.classList.remove('hidden');
         return;
       }
 
-      dropdown.innerHTML = matches
-        .map(
-          (a) =>
-            '<button type="button" data-val="' + a.city + ' (' + a.code + ')" class="w-full px-3.5 py-2.5 text-left hover:bg-gold-500/15 flex items-center justify-between gap-2 border-b border-white/5 last:border-0 transition-colors">' +
-              '<span class="text-xs text-white truncate">' + a.city + '</span>' +
-              '<span class="font-mono text-[11px] text-gold-400 shrink-0">' + a.code + ' / ' + a.icao + '</span>' +
-            '</button>'
-        )
-        .join('');
-      dropdown.classList.remove('hidden');
-
-      dropdown.querySelectorAll('button').forEach((btn) => {
+      matches.forEach((a) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = rowClass;
+        const left = document.createElement('span');
+        left.className = 'text-xs text-white truncate';
+        left.textContent = a.city;
+        const right = document.createElement('span');
+        right.className = 'font-mono text-[11px] text-gold-400 shrink-0';
+        right.textContent = a.code + ' / ' + a.icao;
+        btn.appendChild(left);
+        btn.appendChild(right);
         btn.addEventListener('mousedown', (e) => {
           e.preventDefault();
-          input.value = btn.getAttribute('data-val');
-          dropdown.classList.add('hidden');
+          commitSelection(a.city + ' (' + a.code + ')');
         });
+        dropdown.appendChild(btn);
       });
+
+      dropdown.classList.remove('hidden');
     }
 
     input.addEventListener('focus', () => renderMatches(input.value));
-    input.addEventListener('input', () => renderMatches(input.value));
+    input.addEventListener('input', () => {
+      if (suppressNextRender) {
+        suppressNextRender = false;
+        return;
+      }
+      renderMatches(input.value);
+    });
     input.addEventListener('blur', () => {
       setTimeout(() => dropdown.classList.add('hidden'), 150);
     });
