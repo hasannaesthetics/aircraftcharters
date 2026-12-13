@@ -498,12 +498,14 @@
       '</div>' +
 
       '<form id="globalCharterForm" onsubmit="handleInquirySubmit(event, \'modal\')" class="space-y-3.5">' +
+        '<input type="hidden" id="modalSubject" name="subject" value="[ACI Charter Desk] Private Jet Charter" />' +
         // Division Selector inside Modal (for mobile 1-tap entry!)
         '<div id="modalRouteBlock" class="space-y-3.5">' +
           '<div>' +
             '<label for="modalDivision" class="block text-[11px] uppercase tracking-wider text-gray-300 mb-1">Mission Division</label>' +
             '<select id="modalDivision" name="division" class="w-full min-h-[48px] bg-obsidian/90 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-gold-500">' +
               '<option value="Private Jet Charter">Private Jet &amp; Executive Charter</option>' +
+              '<option value="Empty Leg Enquiry">Empty Leg Enquiry</option>' +
               '<option value="Group & Event Airliner">Group &amp; Event Airliner Charter (20–400+ Pax)</option>' +
               '<option value="Heavy Cargo & Urgent AOG">Heavy Cargo &amp; Urgent AOG</option>' +
               '<option value="Aircraft Sales & ACMI Leasing">Aircraft Sales, ACMI / Dry Leasing &amp; GSA</option>' +
@@ -559,10 +561,6 @@
           '<button type="submit" class="w-full min-h-[48px] py-3 px-4 rounded-xl text-xs font-semibold uppercase tracking-wider gold-btn">' +
             'Send Charter Inquiry' +
           '</button>' +
-          '<button type="button" onclick="transmitWhatsAppBrief()" class="hidden w-full min-h-[48px] py-3 px-4 rounded-xl text-xs font-semibold uppercase tracking-wider bg-emerald-500/15 border border-emerald-500/45 text-emerald-300 hover:bg-emerald-500/25 transition-colors items-center justify-center gap-2">' +
-            '<span class="w-2 h-2 rounded-full bg-emerald-400"></span>' +
-            '<span>Send via WhatsApp</span>' +
-          '</button>' +
         '</div>' +
       '</form>' +
     '</div>';
@@ -580,6 +578,25 @@
     if (rb) rb.classList.remove('hidden');
     if (cs) cs.classList.add('hidden');
   };
+
+  function syncModalSubject(origVal, destVal) {
+    const mSub = document.getElementById('modalSubject');
+    const mDiv = document.getElementById('modalDivision');
+    if (!mSub) return;
+    const divVal = (mDiv && mDiv.value) || 'Charter Inquiry';
+    const orig = (origVal !== undefined ? origVal : ((document.getElementById('modalOrigin') || {}).value || '')).trim();
+    const dest = (destVal !== undefined ? destVal : ((document.getElementById('modalDest') || {}).value || '')).trim();
+    let subj = '[ACI Charter Desk] ' + divVal;
+    if (divVal === 'Empty Leg Enquiry' && (orig || dest)) {
+      subj += ': ' + (orig || 'TBD') + ' -> ' + (dest || 'TBD');
+    }
+    mSub.value = subj;
+  }
+
+  ['modalDivision', 'modalOrigin', 'modalDest'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener(id === 'modalDivision' ? 'change' : 'input', () => syncModalSubject());
+  });
 
   window.openModal = function (subject, originVal, destVal, extraNote, prefilledMode) {
     if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
@@ -601,7 +618,8 @@
     // Map division shortcuts cleanly
     if (mDiv && subject) {
       const s = subject.toLowerCase();
-      if (s.includes('cargo') || s.includes('aog') || s.includes('freighter')) mDiv.value = 'Heavy Cargo & Urgent AOG';
+      if (s.includes('empty leg')) mDiv.value = 'Empty Leg Enquiry';
+      else if (s.includes('cargo') || s.includes('aog') || s.includes('freighter')) mDiv.value = 'Heavy Cargo & Urgent AOG';
       else if (s.includes('group') || s.includes('bbj') || s.includes('airliner')) mDiv.value = 'Group & Event Airliner';
       else if (s.includes('acmi') || s.includes('lease') || s.includes('sales') || s.includes('gsa')) mDiv.value = 'Aircraft Sales & ACMI Leasing';
       else if (s.includes('medevac') || s.includes('relief')) mDiv.value = 'Emergency Medevac / Relief';
@@ -610,6 +628,7 @@
 
     if (mOrig) mOrig.value = originVal || '';
     if (mDest) mDest.value = destVal || '';
+    syncModalSubject(originVal || '', destVal || '');
 
     if (prefilledMode && mCarry && mCarryText && mRouteBlock) {
       mRouteBlock.classList.add('hidden');
@@ -619,7 +638,9 @@
     } else {
       if (mRouteBlock) mRouteBlock.classList.remove('hidden');
       if (mCarry) mCarry.classList.add('hidden');
-      if (mNotes) mNotes.value = extraNote || (subject ? 'Inquiry regarding: ' + subject : '');
+      if (mNotes) {
+        mNotes.value = extraNote || (subject && subject !== 'Empty Leg Enquiry' ? 'Inquiry regarding: ' + subject : '');
+      }
       if (mDate) mDate.value = '';
       if (mPax) mPax.value = '';
     }
@@ -739,9 +760,10 @@
 
     if (formType === 'modal') {
       const { lines, div } = collectModalBriefLines();
+      const subj = (document.getElementById('modalSubject') || {}).value || ('[ACI Charter Desk] ' + div);
       const mailto =
         'mailto:sales@aircraftchartersintl.com?subject=' +
-        encodeURIComponent('[ACI Flight Desk] ' + div) +
+        encodeURIComponent(subj) +
         '&body=' +
         encodeURIComponent(lines.join('\n'));
       window.location.href = mailto;
@@ -763,7 +785,7 @@
     form.reset();
     window.showToast(
       'Flight Brief Prepared for Dispatch',
-      'Your email client has been opened for sales@aircraftchartersintl.com — or tap WhatsApp anytime for instant 24/7 Changi T1 coordination.'
+      'Your email client has been opened for sales@aircraftchartersintl.com. Our charter desk will follow up with available options.'
     );
   };
 
