@@ -108,7 +108,7 @@
         </div>
 
         <button type="button" onclick="openMobileDivisionBrief()" class="w-full min-h-[48px] px-4 py-3 rounded-xl text-xs font-semibold uppercase tracking-[0.16em] gold-btn flex items-center justify-between">
-          <span>Speak to a Broker</span>
+          <span>Request a Quote</span>
           <span class="text-sm">&rarr;</span>
         </button>
 
@@ -148,21 +148,21 @@
         </div>
 
         <form onsubmit="handleHeroSearch(event)" class="space-y-4">
-          <div class="grid grid-cols-12 gap-3.5 items-end">
+          <div class="grid grid-cols-2 xl:grid-cols-12 gap-3.5 items-end">
             <!-- Route Origin & Destination (Shown for Jet, Group, Cargo) -->
-            <div id="heroRouteFields" class="col-span-6 grid grid-cols-2 gap-3.5">
+            <div id="heroRouteFields" class="col-span-2 xl:col-span-5 grid grid-cols-2 gap-3.5">
               <div>
                 <label for="heroDeparture" class="block text-[11px] uppercase tracking-[0.15em] text-gray-300 mb-1.5">Origin (City / Airport Code)</label>
-                <input id="heroDeparture" name="origin" type="text" placeholder="Singapore Seletar / Changi (XSP / SIN)" class="w-full min-h-[46px] bg-obsidian/90 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-gray-400 focus:outline-none focus:border-gold-500" />
+                <input id="heroDeparture" name="origin" type="text" placeholder="e.g. Singapore Seletar" class="w-full min-h-[46px] bg-obsidian/90 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-gray-400 focus:outline-none focus:border-gold-500" />
               </div>
               <div>
                 <label for="heroDestination" class="block text-[11px] uppercase tracking-[0.15em] text-gray-300 mb-1.5">Destination (City / Airport Code)</label>
-                <input id="heroDestination" name="destination" type="text" placeholder="Tokyo Haneda / Dubai DWC / London Farnborough" class="w-full min-h-[46px] bg-obsidian/90 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-gray-400 focus:outline-none focus:border-gold-500" />
+                <input id="heroDestination" name="destination" type="text" placeholder="e.g. Tokyo Haneda" class="w-full min-h-[46px] bg-obsidian/90 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-gray-400 focus:outline-none focus:border-gold-500" />
               </div>
             </div>
 
             <!-- ACMI / Sales Mode Fields (Shown when Sales & ACMI tab active) -->
-            <div id="heroAcmiWrap" class="hidden col-span-6 grid grid-cols-2 gap-3.5">
+            <div id="heroAcmiWrap" class="hidden col-span-2 xl:col-span-8 grid grid-cols-2 gap-3.5">
               <div>
                 <label for="heroAcmiType" class="block text-[11px] uppercase tracking-[0.15em] text-gray-300 mb-1.5">Requirement</label>
                 <select id="heroAcmiType" name="acmi_requirement" class="w-full min-h-[46px] bg-obsidian/90 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-gold-500">
@@ -183,13 +183,13 @@
             </div>
 
             <!-- Departure / Start Date -->
-            <div class="col-span-2">
+            <div class="col-span-1 xl:col-span-2">
               <label for="heroDate" class="block text-[11px] uppercase tracking-[0.15em] text-gray-300 mb-1.5">Target Date</label>
               <input id="heroDate" name="departure_date" type="date" class="w-full min-h-[46px] bg-obsidian/90 border border-white/15 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-gold-500" />
             </div>
 
             <!-- Pax Selector (Jet / Group) -->
-            <div id="heroPaxWrap" class="col-span-2">
+            <div id="heroPaxWrap" class="col-span-1 xl:col-span-3">
               <label for="heroPax" class="block text-[11px] uppercase tracking-[0.15em] text-gray-300 mb-1.5">Passengers</label>
               <select id="heroPax" name="passengers" class="w-full min-h-[46px] bg-obsidian/90 border border-white/15 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-gold-500">
                 <option value="6-7 Pax">6&ndash;7 Pax (Light Jet)</option>
@@ -201,7 +201,7 @@
             </div>
 
             <!-- Cargo Payload & Urgency (Shown when Cargo & AOG tab active) -->
-            <div id="heroCargoWrap" class="hidden col-span-2">
+            <div id="heroCargoWrap" class="hidden col-span-1 xl:col-span-3">
               <label for="heroCargoPayload" class="block text-[11px] uppercase tracking-[0.15em] text-gray-300 mb-1.5">Payload / Urgency</label>
               <select id="heroCargoPayload" name="cargo_payload" class="w-full min-h-[46px] bg-obsidian/90 border border-white/15 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-gold-500">
                 <option value="Urgent AOG (<5t)">Urgent AOG (&lt;5t)</option>
@@ -212,7 +212,7 @@
             </div>
 
             <!-- Submit CTA -->
-            <div class="col-span-2">
+            <div class="col-span-2 xl:col-span-2">
               <button type="submit" class="w-full min-h-[46px] py-2.5 px-4 rounded-xl text-xs font-semibold uppercase tracking-wider gold-btn text-center">
                 Inquire &rarr;
               </button>

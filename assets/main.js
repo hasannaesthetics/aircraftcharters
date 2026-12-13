@@ -54,40 +54,39 @@
 
     header.innerHTML =
       '<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between gap-3">' +
-        '<a href="index.htm" class="flex items-center gap-2.5 sm:gap-3 group min-w-0">' +
+        '<a href="index.htm" class="flex items-center gap-2.5 sm:gap-3 group shrink-0">' +
           '<div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-gold-500/45 flex items-center justify-center bg-surface group-hover:border-gold-400 transition-colors shrink-0">' +
             ACI_CREST_SVG +
           '</div>' +
-          '<div class="truncate">' +
-            '<span class="block text-xs sm:text-[15px] font-bold tracking-[0.17em] sm:tracking-[0.23em] text-white uppercase leading-tight truncate">Aircraft Charters</span>' +
-            '<span class="block text-[9.5px] sm:text-[10px] tracking-[0.32em] sm:tracking-[0.42em] text-gold-400 uppercase mt-0.5">International</span>' +
+          '<div>' +
+            '<span class="block text-[11px] sm:text-[15px] font-bold tracking-[0.14em] sm:tracking-[0.23em] text-white uppercase leading-tight whitespace-nowrap">Aircraft Charters</span>' +
+            '<span class="block text-[9px] sm:text-[10px] tracking-[0.28em] sm:tracking-[0.42em] text-gold-400 uppercase mt-0.5 whitespace-nowrap">International</span>' +
           '</div>' +
         '</a>' +
 
-        '<nav class="hidden md:flex items-center space-x-5 lg:space-x-8 text-[11px] uppercase tracking-[0.18em] lg:tracking-[0.22em] font-medium text-gray-300">' +
-          '<a href="index.htm" class="' + navClass('index.htm') + '">Home</a>' +
-          '<a href="fleet.htm" class="' + navClass('fleet.htm') + '">Fleet</a>' +
-          '<a href="ourservices.htm" class="' + navClass('ourservices.htm') + '">Services</a>' +
-          '<a href="' + emptyLegsHref + '" class="hover:text-gold-400 transition-colors hidden lg:inline">Empty Legs</a>' +
-          '<a href="aboutus.htm" class="' + navClass('aboutus.htm') + '">About</a>' +
-          '<a href="contactus.htm" class="' + navClass('contactus.htm') + '">Contact</a>' +
+        '<nav class="hidden xl:flex items-center space-x-6 2xl:space-x-8 text-[11px] uppercase tracking-[0.18em] font-medium text-gray-300 shrink-0">' +
+          '<a href="index.htm" class="' + navClass('index.htm') + ' whitespace-nowrap">Home</a>' +
+          '<a href="fleet.htm" class="' + navClass('fleet.htm') + ' whitespace-nowrap">Fleet</a>' +
+          '<a href="ourservices.htm" class="' + navClass('ourservices.htm') + ' whitespace-nowrap">Services</a>' +
+          '<a href="' + emptyLegsHref + '" class="hover:text-gold-400 transition-colors whitespace-nowrap">Empty Legs</a>' +
+          '<a href="aboutus.htm" class="' + navClass('aboutus.htm') + ' whitespace-nowrap">About</a>' +
+          '<a href="contactus.htm" class="' + navClass('contactus.htm') + ' whitespace-nowrap">Contact</a>' +
         '</nav>' +
 
-        // Visible on BOTH Tablet (md: 768px+) AND Desktop (lg: 1024px+) — Eliminates Tablet CTA Dead Zone!
-        '<div class="hidden md:flex items-center space-x-3 lg:space-x-5 shrink-0">' +
-          '<a href="tel:+6565420800" class="flex items-center gap-2 text-xs tracking-wider text-gray-200 hover:text-white transition-colors" title="Speak to the Changi Charter Desk">' +
-            '<span class="text-gold-400 font-medium hidden xl:inline">Speak to a Broker</span>' +
-            '<span class="text-gray-200 font-mono text-[11px] hidden lg:inline">+65 6542 0800</span>' +
+        '<div class="hidden xl:flex items-center space-x-5 shrink-0">' +
+          '<a href="tel:+6565420800" class="flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] font-medium text-gray-300 hover:text-gold-400 transition-colors whitespace-nowrap" title="Call Changi Charter Desk">' +
+            '<svg class="w-3.5 h-3.5 text-gold-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>' +
+            '<span>+65 6542 0800</span>' +
           '</a>' +
-          '<button type="button" onclick="openModal()" class="px-4 lg:px-5 py-2.5 rounded-full text-[11px] font-semibold uppercase tracking-[0.15em] gold-btn whitespace-nowrap">' +
+          '<button type="button" onclick="openModal()" class="px-5 py-2.5 rounded-full text-[11px] font-semibold uppercase tracking-[0.15em] gold-btn whitespace-nowrap">' +
             'Inquire Now' +
           '</button>' +
         '</div>' +
 
-        // Mobile Header Right: Subtle Live Contact Chip (NO competing gold button!) + 44x44 Hamburger
-        '<div class="flex items-center gap-2 md:hidden shrink-0">' +
-          '<a href="tel:+6565420800" aria-label="Call Changi Charter Desk" class="h-10 px-3 rounded-full bg-white/[0.04] border border-white/15 flex items-center gap-1.5 text-[11px] font-medium text-gray-200 active:bg-white/10">' +
-            '<span>Desk</span>' +
+        // Below-1280px Header Right: Round Phone Icon Button + Matching 44x44 Hamburger
+        '<div class="flex items-center gap-2 xl:hidden shrink-0">' +
+          '<a href="tel:+6565420800" aria-label="Call +65 6542 0800" class="w-11 h-11 rounded-full bg-white/[0.04] border border-white/15 flex items-center justify-center text-gold-400 hover:border-gold-500/50 active:bg-white/10 transition-colors">' +
+            '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>' +
           '</a>' +
           '<button id="mobileMenuBtn" type="button" aria-expanded="false" aria-label="Toggle Navigation Menu" class="w-11 h-11 rounded-xl bg-white/[0.04] border border-white/15 flex items-center justify-center text-gray-200 hover:text-gold-400 active:bg-white/10">' +
             '<svg id="hamburgerIcon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16" /></svg>' +
@@ -96,8 +95,8 @@
         '</div>' +
       '</div>' +
 
-      // Canonical 7-Item Mobile Drawer Across All 6 Pages
-      '<div id="mobileMenu" class="hidden md:hidden glass-card border-b border-gold-500/25 px-5 pt-3 pb-6 max-h-[calc(100dvh-4rem)] overflow-y-auto">' +
+      // Canonical 7-Item Drawer Below 1280px Across All 6 Pages
+      '<div id="mobileMenu" class="hidden xl:hidden glass-card border-b border-gold-500/25 px-5 pt-3 pb-6 max-h-[calc(100dvh-4rem)] overflow-y-auto">' +
         '<div class="pb-3 mb-2 border-b border-white/10 flex items-center justify-between">' +
           '<span class="text-[11px] uppercase tracking-[0.2em] text-gold-400 font-semibold">Changi Charter Desk</span>' +
           '<span class="text-[11px] text-gray-300">Direct Broker Desk</span>' +
@@ -116,7 +115,7 @@
             '<span>Call +65 6542 0800</span>' +
           '</a>' +
           '<button type="button" onclick="toggleMenu(true); openModal();" class="w-full min-h-[48px] rounded-xl text-xs font-semibold uppercase tracking-widest gold-btn">' +
-            'Speak to a Broker' +
+            'Request a Quote' +
           '</button>' +
         '</div>' +
       '</div>';
@@ -191,6 +190,7 @@
               '<li><a href="ourservices.htm#cargo-aog" class="hover:text-gold-400 transition-colors">Heavy Cargo &amp; Urgent AOG</a></li>' +
               '<li><a href="ourservices.htm#sales-leasing" class="hover:text-gold-400 transition-colors">Aircraft Sales &amp; ACMI</a></li>' +
               '<li><a href="ourservices.htm#medevac" class="hover:text-gold-400 transition-colors">Medevac &amp; Relief</a></li>' +
+              '<li><a href="ourservices.htm#diplomatic" class="hover:text-gold-400 transition-colors">Diplomatic &amp; Government</a></li>' +
               '<li><a href="ourservices.htm#gsa-ops" class="hover:text-gold-400 transition-colors">Airline GSA &amp; Permits</a></li>' +
             '</ul>' +
           '</div>' +
@@ -237,7 +237,7 @@
   if (mobileMenu && !menuBackdrop) {
     menuBackdrop = document.createElement('div');
     menuBackdrop.id = 'mobileMenuBackdrop';
-    menuBackdrop.className = 'fixed inset-0 z-40 bg-black/70 backdrop-blur-sm hidden md:hidden';
+    menuBackdrop.className = 'fixed inset-0 z-40 bg-black/70 backdrop-blur-sm hidden xl:hidden';
     document.body.appendChild(menuBackdrop);
     menuBackdrop.addEventListener('click', () => window.toggleMenu(true));
   }
@@ -267,7 +267,7 @@
   }
 
   window.addEventListener('resize', () => {
-    if (window.innerWidth >= 768 && mobileMenu && !mobileMenu.classList.contains('hidden')) {
+    if (window.innerWidth >= 1280 && mobileMenu && !mobileMenu.classList.contains('hidden')) {
       window.toggleMenu(true);
     }
   });
@@ -1002,7 +1002,7 @@
           '<span>Call Desk</span>' +
         '</a>' +
         '<button type="button" onclick="openModal()" class="col-span-7 min-h-[44px] rounded-xl text-[11px] font-semibold uppercase tracking-wider gold-btn flex items-center justify-center">' +
-          'Speak to a Broker' +
+          'Request a Quote' +
         '</button>' +
       '</div>';
     document.body.appendChild(dock);
@@ -1022,7 +1022,7 @@
     toggleDockOnScroll();
   }
 
-  // Inject Universal Desktop Floating Broker Contact Widget Across All 6 Pages!
+  // Inject Universal Desktop Floating Quote Button Across All 6 Pages
   let desktopConcierge = document.getElementById('desktopConciergeRoot');
   const legacyConcierge = document.getElementById('conciergeToggle');
   if (legacyConcierge && legacyConcierge.parentElement) {
@@ -1033,35 +1033,10 @@
     desktopConcierge.id = 'desktopConciergeRoot';
     desktopConcierge.className = 'hidden md:block fixed bottom-5 right-5 z-40';
     desktopConcierge.innerHTML =
-      '<div id="conciergePanel" class="hidden mb-3 w-72 glass-card border border-gold-500/40 rounded-2xl p-4 shadow-2xl">' +
-        '<div class="flex items-center justify-between border-b border-white/10 pb-3 mb-3">' +
-          '<div>' +
-            '<span class="block text-[10px] uppercase tracking-[0.2em] text-gold-400 font-semibold">Contact the Desk</span>' +
-            '<span class="text-xs text-white font-medium">Changi Charter Brokerage</span>' +
-          '</div>' +
-        '</div>' +
-        '<div class="space-y-2">' +
-          '<a href="tel:+6565420800" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-obsidian/90 border border-white/15 hover:border-gold-500/50 text-xs text-gray-200 hover:text-white transition-all">' +
-            '<span class="w-2 h-2 rounded-full bg-gold-400"></span><span>Call +65 6542 0800</span>' +
-          '</a>' +
-          '<button type="button" onclick="openModal(\'Callback Request\')" class="w-full py-2.5 rounded-xl text-[11px] font-semibold uppercase tracking-widest gold-btn">' +
-            'Request a Callback' +
-          '</button>' +
-        '</div>' +
-      '</div>' +
-      '<button id="conciergeToggle" type="button" aria-label="Speak to a Broker" class="flex items-center gap-2.5 px-4 py-3 rounded-full glass-card border border-gold-500/50 hover:border-gold-400 shadow-2xl text-xs font-semibold tracking-wider text-white transition-all hover:scale-105">' +
-        '<span class="uppercase text-[11px] tracking-[0.18em] text-gold-300">Speak to a Broker</span>' +
+      '<button id="conciergeToggle" type="button" onclick="openModal()" aria-label="Request a Quote" class="flex items-center gap-2.5 px-5 py-3 rounded-full glass-card border border-gold-500/50 hover:border-gold-400 shadow-2xl text-xs font-semibold tracking-wider text-white transition-all hover:scale-105">' +
+        '<span class="uppercase text-[11px] tracking-[0.18em] text-gold-300">Request a Quote</span>' +
       '</button>';
     document.body.appendChild(desktopConcierge);
-
-    const cToggle = document.getElementById('conciergeToggle');
-    const cPanel = document.getElementById('conciergePanel');
-    cToggle.addEventListener('click', () => cPanel.classList.toggle('hidden'));
-    document.addEventListener('click', (e) => {
-      if (!cToggle.contains(e.target) && !cPanel.contains(e.target)) {
-        cPanel.classList.add('hidden');
-      }
-    });
   }
 
   /* ------------------------------------------------------------------------
