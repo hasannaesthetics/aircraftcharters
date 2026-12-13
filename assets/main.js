@@ -76,10 +76,6 @@
         // Visible on BOTH Tablet (md: 768px+) AND Desktop (lg: 1024px+) — Eliminates Tablet CTA Dead Zone!
         '<div class="hidden md:flex items-center space-x-3 lg:space-x-5 shrink-0">' +
           '<a href="tel:+6565420800" class="flex items-center gap-2 text-xs tracking-wider text-gray-200 hover:text-white transition-colors" title="Speak to the Changi Charter Desk">' +
-            '<span class="relative flex h-2 w-2">' +
-              '<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>' +
-              '<span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>' +
-            '</span>' +
             '<span class="text-gold-400 font-medium hidden xl:inline">Speak to a Broker</span>' +
             '<span class="text-gray-200 font-mono text-[11px] hidden lg:inline">+65 6542 0800</span>' +
           '</a>' +
@@ -91,7 +87,6 @@
         // Mobile Header Right: Subtle Live Contact Chip (NO competing gold button!) + 44x44 Hamburger
         '<div class="flex items-center gap-2 md:hidden shrink-0">' +
           '<a href="tel:+6565420800" aria-label="Call Changi Charter Desk" class="h-10 px-3 rounded-full bg-white/[0.04] border border-white/15 flex items-center gap-1.5 text-[11px] font-medium text-gray-200 active:bg-white/10">' +
-            '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>' +
             '<span>Desk</span>' +
           '</a>' +
           '<button id="mobileMenuBtn" type="button" aria-expanded="false" aria-label="Toggle Navigation Menu" class="w-11 h-11 rounded-xl bg-white/[0.04] border border-white/15 flex items-center justify-center text-gray-200 hover:text-gold-400 active:bg-white/10">' +
@@ -105,7 +100,7 @@
       '<div id="mobileMenu" class="hidden md:hidden glass-card border-b border-gold-500/25 px-5 pt-3 pb-6 max-h-[calc(100dvh-4rem)] overflow-y-auto">' +
         '<div class="pb-3 mb-2 border-b border-white/10 flex items-center justify-between">' +
           '<span class="text-[11px] uppercase tracking-[0.2em] text-gold-400 font-semibold">Changi Charter Desk</span>' +
-          '<span class="text-[11px] text-emerald-400 flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Direct Broker Desk</span>' +
+          '<span class="text-[11px] text-gray-300">Direct Broker Desk</span>' +
         '</div>' +
         '<nav class="flex flex-col divide-y divide-white/5 text-xs uppercase tracking-[0.18em] font-medium">' +
           mobileNavRow('index.htm', 'Home', 'index.htm') +
@@ -1022,7 +1017,6 @@
             '<span class="block text-[10px] uppercase tracking-[0.2em] text-gold-400 font-semibold">Contact the Desk</span>' +
             '<span class="text-xs text-white font-medium">Changi Charter Brokerage</span>' +
           '</div>' +
-          '<span class="w-2 h-2 rounded-full bg-emerald-400"></span>' +
         '</div>' +
         '<div class="space-y-2">' +
           '<a href="tel:+6565420800" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-obsidian/90 border border-white/15 hover:border-gold-500/50 text-xs text-gray-200 hover:text-white transition-all">' +
@@ -1034,10 +1028,6 @@
         '</div>' +
       '</div>' +
       '<button id="conciergeToggle" type="button" aria-label="Speak to a Broker" class="flex items-center gap-2.5 px-4 py-3 rounded-full glass-card border border-gold-500/50 hover:border-gold-400 shadow-2xl text-xs font-semibold tracking-wider text-white transition-all hover:scale-105">' +
-        '<span class="relative flex h-2.5 w-2.5">' +
-          '<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>' +
-          '<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>' +
-        '</span>' +
         '<span class="uppercase text-[11px] tracking-[0.18em] text-gold-300">Speak to a Broker</span>' +
       '</button>';
     document.body.appendChild(desktopConcierge);
