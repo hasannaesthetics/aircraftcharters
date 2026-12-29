@@ -620,3 +620,15 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   border-color: rgba(245, 231, 178, 0.75);
   color: #F5E7B2;
 }
+
+
+/* Code-Generated Cinematic Hero Motion Layer (canvas flight network) */
+.hero-motion-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  opacity: 0.92;
+}

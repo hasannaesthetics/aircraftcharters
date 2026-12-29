@@ -1870,4 +1870,228 @@
     );
     netObs.observe(netSvg);
   }
+
+  /* ------------------------------------------------------------------------
+     15. Code-Generated Cinematic Hero Motion (Canvas Flight Network)
+         - Gold flight arcs, glowing aircraft heads, fading trails, arrival
+           ripples, drifting gold dust and a slow light sweep.
+         - Pauses off-screen / hidden tab; static frame for reduced motion.
+     ------------------------------------------------------------------------ */
+  (function initHeroMotion() {
+    const canvas = document.getElementById('heroMotionCanvas');
+    const host = document.getElementById('heroSection');
+    if (!canvas || !host || !canvas.getContext) return;
+    const ctx = canvas.getContext('2d');
+    const small = window.innerWidth < 768;
+    const dprCap = small ? 1.5 : 2;
+    let W = 1;
+    let H = 1;
+
+    // Normalised hub positions (abstract world layout, Singapore first)
+    const hubs = [
+      { x: 0.70, y: 0.60 }, // Singapore
+      { x: 0.76, y: 0.42 }, // Hong Kong
+      { x: 0.84, y: 0.34 }, // Tokyo
+      { x: 0.86, y: 0.80 }, // Sydney
+      { x: 0.62, y: 0.46 }, // South Asia
+      { x: 0.54, y: 0.40 }, // Gulf
+      { x: 0.40, y: 0.26 }, // Europe
+      { x: 0.20, y: 0.34 }, // US East
+      { x: 0.10, y: 0.42 }  // US West
+    ];
+
+    function pickFlight(respawn) {
+      const a = Math.random() < 0.6 ? 0 : Math.floor(Math.random() * hubs.length);
+      let b = Math.floor(Math.random() * hubs.length);
+      while (b === a) b = Math.floor(Math.random() * hubs.length);
+      return { a: a, b: b, t: respawn ? -Math.random() * 0.4 : Math.random() * 1.2, dur: 9000 + Math.random() * 7000 };
+    }
+
+    const flightCount = small ? 5 : 9;
+    const flights = [];
+    for (let i = 0; i < flightCount; i++) flights.push(pickFlight(false));
+
+    const dustCount = small ? 26 : 60;
+    const dust = [];
+    for (let i = 0; i < dustCount; i++) {
+      dust.push({
+        x: Math.random(),
+        y: Math.random(),
+        r: 0.6 + Math.random() * 1.4,
+        vx: (Math.random() - 0.5) * 0.00002,
+        vy: -(0.00001 + Math.random() * 0.00003),
+        tw: Math.random() * Math.PI * 2
+      });
+    }
+
+    function resize() {
+      const r = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, dprCap);
+      W = Math.max(1, r.width);
+      H = Math.max(1, r.height);
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function arcPoint(f, t) {
+      const a = hubs[f.a];
+      const b = hubs[f.b];
+      const ax = a.x * W, ay = a.y * H, bx = b.x * W, by = b.y * H;
+      const mx = (ax + bx) / 2;
+      const my = (ay + by) / 2 - Math.hypot(bx - ax, by - ay) * 0.32;
+      const u = 1 - t;
+      return { x: u * u * ax + 2 * u * t * mx + t * t * bx, y: u * u * ay + 2 * u * t * my + t * t * by };
+    }
+
+    function drawFrame(time, dt) {
+      ctx.clearRect(0, 0, W, H);
+
+      // Slow diagonal light sweep
+      const sx = (((time * 0.000035) % 1.5) - 0.25) * W;
+      const sweep = ctx.createLinearGradient(sx - 260, 0, sx + 260, 0);
+      sweep.addColorStop(0, 'rgba(212,175,55,0)');
+      sweep.addColorStop(0.5, 'rgba(212,175,55,0.07)');
+      sweep.addColorStop(1, 'rgba(212,175,55,0)');
+      ctx.fillStyle = sweep;
+      ctx.fillRect(0, 0, W, H);
+
+      // Hub nodes
+      hubs.forEach((h, i) => {
+        const pulse = 0.5 + 0.5 * Math.sin(time * 0.0016 + i);
+        const x = h.x * W, y = h.y * H;
+        const g = ctx.createRadialGradient(x, y, 0, x, y, i === 0 ? 20 : 12);
+        g.addColorStop(0, 'rgba(212,175,55,' + (0.35 + pulse * 0.2).toFixed(3) + ')');
+        g.addColorStop(1, 'rgba(212,175,55,0)');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(x, y, i === 0 ? 20 : 12, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = 'rgba(245,231,178,0.85)';
+        ctx.beginPath();
+        ctx.arc(x, y, i === 0 ? 2.6 : 1.8, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Flights
+      flights.forEach((f) => {
+        if (dt) f.t += dt / f.dur;
+        if (f.t >= 1.35) Object.assign(f, pickFlight(true));
+
+        const a = hubs[f.a], b = hubs[f.b];
+        const ax = a.x * W, ay = a.y * H, bx = b.x * W, by = b.y * H;
+        const mx = (ax + bx) / 2;
+        const my = (ay + by) / 2 - Math.hypot(bx - ax, by - ay) * 0.32;
+
+        // Faint route line
+        if (f.t > 0 && f.t < 1.2) {
+          ctx.strokeStyle = 'rgba(212,175,55,0.08)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(ax, ay);
+          ctx.quadraticCurveTo(mx, my, bx, by);
+          ctx.stroke();
+        }
+
+        // Fading comet trail
+        const steps = 34;
+        const gap = 0.012;
+        for (let i = 0; i < steps; i++) {
+          const t1 = f.t - i * gap;
+          const t0 = t1 - gap;
+          if (t1 < 0 || t0 > 1) continue;
+          const p1 = arcPoint(f, Math.min(1, Math.max(0, t1)));
+          const p0 = arcPoint(f, Math.min(1, Math.max(0, t0)));
+          const k = 1 - i / steps;
+          ctx.strokeStyle = 'rgba(245,231,178,' + (k * k * 0.85).toFixed(3) + ')';
+          ctx.lineWidth = 0.5 + k * 1.7;
+          ctx.beginPath();
+          ctx.moveTo(p0.x, p0.y);
+          ctx.lineTo(p1.x, p1.y);
+          ctx.stroke();
+        }
+
+        // Aircraft head glow
+        if (f.t > 0 && f.t <= 1) {
+          const h = arcPoint(f, f.t);
+          const g = ctx.createRadialGradient(h.x, h.y, 0, h.x, h.y, 15);
+          g.addColorStop(0, 'rgba(255,240,200,0.95)');
+          g.addColorStop(0.35, 'rgba(212,175,55,0.45)');
+          g.addColorStop(1, 'rgba(212,175,55,0)');
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(h.x, h.y, 15, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#FFF6DC';
+          ctx.beginPath();
+          ctx.arc(h.x, h.y, 2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Arrival ripple
+        if (f.t > 1 && f.t < 1.35) {
+          const p = (f.t - 1) / 0.35;
+          ctx.strokeStyle = 'rgba(212,175,55,' + ((1 - p) * 0.6).toFixed(3) + ')';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.arc(bx, by, 6 + p * 34, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      });
+
+      // Drifting gold dust
+      dust.forEach((d) => {
+        if (dt) {
+          d.x += d.vx * dt;
+          d.y += d.vy * dt;
+          if (d.y < -0.02) { d.y = 1.02; d.x = Math.random(); }
+          if (d.x < -0.02) d.x = 1.02;
+          if (d.x > 1.02) d.x = -0.02;
+        }
+        const tw = 0.3 + 0.3 * Math.sin(time * 0.0012 + d.tw);
+        ctx.fillStyle = 'rgba(245,231,178,' + tw.toFixed(3) + ')';
+        ctx.beginPath();
+        ctx.arc(d.x * W, d.y * H, d.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    }
+
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+
+    if (prefersReducedMotion) {
+      flights.forEach((f) => { f.t = 0.55; });
+      drawFrame(0, 0);
+      return;
+    }
+
+    let running = false;
+    let visible = true;
+    let last = 0;
+    function loop(ts) {
+      if (!running) return;
+      const dt = last ? Math.min(50, ts - last) : 16;
+      last = ts;
+      drawFrame(ts, dt);
+      requestAnimationFrame(loop);
+    }
+    function sync() {
+      const shouldRun = visible && !document.hidden;
+      if (shouldRun && !running) {
+        running = true;
+        last = 0;
+        requestAnimationFrame(loop);
+      } else if (!shouldRun) {
+        running = false;
+      }
+    }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => {
+        visible = entries[0].isIntersecting;
+        sync();
+      }, { threshold: 0 }).observe(host);
+    }
+    document.addEventListener('visibilitychange', sync);
+    sync();
+  })();
 })();
