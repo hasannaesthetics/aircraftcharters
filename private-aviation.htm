@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Private Aviation | Aircraft Charters International Pte Ltd</title>
+  <meta name="description" content="Executive private jets, VIP airliners, and diplomatic travel coordinated independently from Singapore Changi International Airport Terminal 1." />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Private Aviation | Aircraft Charters International Pte Ltd" />
+  <meta property="og:description" content="Private jets (6–16 pax), VIP airliners (19+ pax), multi-city roadshows, and diplomatic flights sourced through licensed third-party operators." />
+  <meta property="og:image" content="https://hasannaesthetics.github.io/aircraftcharters/assets/images/hero-jet.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0A0C10',
+            surface: '#141821',
+            surfaceLight: '#1C222E',
+            gold: { 300: '#F5E7B2', 400: '#E5C365', 500: '#D4AF37', 600: '#B89628', 700: '#8C6F19' },
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+
+<body class="bg-obsidian text-[#F5F6F8] font-sans antialiased selection:bg-gold-500 selection:text-black min-h-screen flex flex-col">
+  <header id="siteHeader" class="fixed top-0 left-0 right-0 z-50 glass-nav transition-all duration-300"></header>
+
+  <section class="relative pt-24 pb-12 sm:pt-32 sm:pb-16 border-b border-white/10 overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <img src="assets/images/hero-jet.jpg" alt="Executive private jet prepared at dusk" class="w-full h-full object-cover object-center filter brightness-[0.38]" />
+      <div class="absolute inset-0 bg-gradient-to-b from-obsidian/80 via-obsidian/60 to-obsidian"></div>
+    </div>
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <nav aria-label="Breadcrumb" class="text-[11px] uppercase tracking-[0.2em] text-gray-300 mb-4 flex items-center gap-2">
+        <a href="index.htm" class="hover:text-gold-400">Home</a><span>/</span>
+        <a href="ourservices.htm" class="hover:text-gold-400">Solutions</a><span>/</span>
+        <span class="text-gold-400">Private Aviation</span>
+      </nav>
+      <div class="max-w-3xl space-y-4">
+        <span class="text-[11px] font-mono uppercase tracking-[0.24em] text-gold-400 block">Division 01 &middot; Executive, VIP &amp; Diplomatic</span>
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal text-white leading-tight">
+          Private Aviation, <span class="italic gold-gradient-text">Built Around Your Schedule.</span>
+        </h1>
+        <p class="text-sm sm:text-base text-gray-200 leading-relaxed max-w-2xl">
+          Discreet executive jets, ultra-long-range flagships, VIP airliners, and diplomatic movements coordinated independently through licensed third-party operators worldwide.
+        </p>
+        <div class="pt-2 flex flex-wrap gap-3">
+          <button type="button" onclick="openModal('Private Aviation')" class="min-h-[46px] px-6 py-3 rounded-full text-xs font-semibold uppercase tracking-widest gold-btn">Request a Private Flight</button>
+          <a href="fleet.htm#compare" class="min-h-[46px] px-6 py-3 rounded-full text-xs font-semibold uppercase tracking-wider border border-white/25 text-white hover:border-gold-500/60 hover:text-gold-300 flex items-center transition-colors">Compare Aircraft</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-14 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      <div class="lg:col-span-6 space-y-5">
+        <p class="text-[11px] uppercase tracking-[0.24em] text-gold-400 font-semibold">Beyond Commercial Timetables</p>
+        <h2 class="font-serif text-3xl sm:text-4xl text-white font-normal leading-snug">Multi-City Roadshows, Discreet Arrivals &amp; Head-of-State Travel</h2>
+        <p class="text-sm sm:text-[15px] text-gray-300 leading-relaxed">
+          When senior leadership, principals, or official delegations need to reach multiple cities on compressed schedules, fixed airline hubs waste valuable time and expose confidential itineraries.
+        </p>
+        <p class="text-sm sm:text-[15px] text-gray-300 leading-relaxed">
+          We select the aircraft category suited to your passenger count, baggage load, runway constraints, and sector length&mdash;then coordinate private FBO handling, diplomatic or overflight clearances, catering, and ground transfers alongside the licensed operating carrier.
+        </p>
+      </div>
+      <div class="lg:col-span-6">
+        <div class="glass-card rounded-3xl overflow-hidden border border-white/10">
+          <img src="assets/images/fleet-midsize.jpg" alt="Stand-up executive jet cabin interior" class="w-full h-64 sm:h-80 object-cover" />
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-14">
+      <div class="glass-card p-6 rounded-2xl space-y-2">
+        <span class="font-mono text-xs text-gold-400">6&ndash;7 Pax</span>
+        <h3 class="font-serif text-2xl text-white">Light Jets</h3>
+        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">Agile regional hops and access to shorter business or island airfields such as Seletar (XSP) to Bali or Phuket.</p>
+      </div>
+      <div class="glass-card p-6 rounded-2xl space-y-2">
+        <span class="font-mono text-xs text-gold-400">8&ndash;10 Pax</span>
+        <h3 class="font-serif text-2xl text-white">Super Midsize</h3>
+        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">Flat-floor stand-up cabins suited for trans-regional trips connecting Singapore with Hong Kong, Perth, or Tokyo.</p>
+      </div>
+      <div class="glass-card p-6 rounded-2xl space-y-2">
+        <span class="font-mono text-xs text-gold-400">13&ndash;16 Pax</span>
+        <h3 class="font-serif text-2xl text-white">Ultra-Long Range</h3>
+        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">Multi-zone sleeping suites and intercontinental range for Singapore to Europe or Middle East non-stop sectors.</p>
+      </div>
+      <div class="glass-card p-6 rounded-2xl space-y-2">
+        <span class="font-mono text-xs text-gold-400">19+ Pax</span>
+        <h3 class="font-serif text-2xl text-white">VIP &amp; Diplomatic</h3>
+        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">Boeing BBJ and Airbus ACJ layouts with private staterooms, conference seating, and diplomatic clearance coordination.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="stone-chapter py-14 sm:py-20 border-t border-black/10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-5">
+      <p class="text-[11px] uppercase tracking-[0.26em] text-[#8C6F19] font-bold">Independent Private Jet Brokerage</p>
+      <h2 class="font-serif text-3xl sm:text-4xl text-[#12151C] font-normal">Tell Us Where You Need to Be</h2>
+      <p class="text-sm sm:text-[15px] text-[#3B4252] max-w-2xl mx-auto leading-relaxed">
+        Share your itinerary, passenger count, and any special catering or ground transfer notes. All flights are operated by licensed third-party AOC air carriers.
+      </p>
+      <div class="flex flex-wrap justify-center gap-3 pt-2">
+        <button type="button" onclick="openModal('Private Aviation')" class="min-h-[46px] px-7 py-3 rounded-full text-xs font-semibold uppercase tracking-widest bg-[#12151C] text-[#F5E7B2] hover:bg-[#1E2430] transition-colors">Request a Quote</button>
+        <a href="trust.htm" class="min-h-[46px] px-6 py-3 rounded-full text-xs font-semibold uppercase tracking-wider border border-[#12151C]/25 text-[#12151C] hover:bg-[#12151C]/5 flex items-center transition-colors">Trust &amp; Governance</a>
+      </div>
+    </div>
+  </section>
+
+  <footer></footer>
+  <script src="assets/main.js"></script>
+</body>
+</html>

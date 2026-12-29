@@ -272,12 +272,133 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   left: 0;
   right: 0;
   z-index: 55;
-  max-height: 230px;
+  max-height: 250px;
   overflow-y: auto;
   background: #131720;
   border: 1px solid rgba(212, 175, 55, 0.4);
   border-radius: 0.85rem;
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.75);
+}
+
+@media (min-width: 768px) {
+  .airport-dropdown {
+    min-width: 320px;
+  }
+}
+
+/* Bulletproof Dynamically Hydrated Header Controls & Corporate Dropdowns */
+.aci-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex-shrink: 0;
+}
+
+.aci-header-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  padding: 0.625rem 1.25rem;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  white-space: nowrap;
+}
+
+.aci-nav-group {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.aci-nav-dropdown {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: 50%;
+  transform: translateX(-50%) translateY(6px);
+  min-width: 270px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+  background: rgba(16, 20, 29, 0.97);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  border-radius: 1rem;
+  padding: 0.5rem;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.76);
+  z-index: 60;
+}
+
+.aci-nav-group::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 16px;
+}
+
+.aci-nav-group:hover .aci-nav-dropdown,
+.aci-nav-group:focus-within .aci-nav-dropdown,
+.aci-nav-group.open .aci-nav-dropdown {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* 4-Scene Cinematic Hero Crossfade Reel */
+.hero-reel-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.35s ease-in-out;
+  will-change: opacity, transform;
+  pointer-events: none;
+}
+
+.hero-reel-slide.is-active {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-reel-slide.is-active img {
+    animation: heroKenBurns 8.5s ease-out forwards;
+  }
+}
+
+@keyframes heroKenBurns {
+  from {
+    transform: scale(1.0);
+  }
+  to {
+    transform: scale(1.065);
+  }
+}
+
+/* Subtle Animated Global Network Flight Arcs */
+.map-arc-flow {
+  stroke-dasharray: 5 5;
+  transition: opacity 0.3s ease, stroke-width 0.3s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .map-arc-flow.is-active {
+    animation: arcFlow 16s linear infinite;
+  }
+}
+
+@keyframes arcFlow {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
 /* FAQ Smooth Accordion */

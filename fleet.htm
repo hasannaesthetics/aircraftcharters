@@ -61,14 +61,17 @@
         </p>
       </div>
 
-      <!-- Single-Row Horizontally Swipeable Filter Pill Bar on Mobile -->
-      <div class="flex overflow-x-auto no-scrollbar gap-2 pb-1">
-        <button type="button" data-filter-btn="all" onclick="filterFleet('all')" class="whitespace-nowrap shrink-0 min-h-[42px] px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider gold-btn">All Aircraft</button>
-        <button type="button" data-filter-btn="light" onclick="filterFleet('light')" class="whitespace-nowrap shrink-0 min-h-[42px] px-4 py-2 rounded-full text-xs font-medium uppercase tracking-wider bg-obsidian border border-white/15 text-gray-200 hover:border-gold-500/50 hover:text-white transition-all">Light Jets</button>
-        <button type="button" data-filter-btn="midsize" onclick="filterFleet('midsize')" class="whitespace-nowrap shrink-0 min-h-[42px] px-4 py-2 rounded-full text-xs font-medium uppercase tracking-wider bg-obsidian border border-white/15 text-gray-200 hover:border-gold-500/50 hover:text-white transition-all">Super Midsize</button>
-        <button type="button" data-filter-btn="ultralong" onclick="filterFleet('ultralong')" class="whitespace-nowrap shrink-0 min-h-[42px] px-4 py-2 rounded-full text-xs font-medium uppercase tracking-wider bg-obsidian border border-white/15 text-gray-200 hover:border-gold-500/50 hover:text-white transition-all">Ultra-Long Range</button>
-        <button type="button" data-filter-btn="vip" onclick="filterFleet('vip')" class="whitespace-nowrap shrink-0 min-h-[42px] px-4 py-2 rounded-full text-xs font-medium uppercase tracking-wider bg-obsidian border border-white/15 text-gray-200 hover:border-gold-500/50 hover:text-white transition-all">VIP Airliners</button>
-        <button type="button" data-filter-btn="cargo" onclick="filterFleet('cargo')" class="whitespace-nowrap shrink-0 min-h-[42px] px-4 py-2 rounded-full text-xs font-medium uppercase tracking-wider bg-obsidian border border-white/15 text-gray-200 hover:border-gold-500/50 hover:text-white transition-all">Cargo &amp; AOG</button>
+      <!-- Single-Row Horizontally Swipeable Filter Pill Bar on Mobile with Fade Hint -->
+      <div class="relative">
+        <div class="flex overflow-x-auto no-scrollbar gap-2 pb-1 pr-10">
+          <button type="button" data-filter-btn="all" onclick="filterFleet('all')" class="whitespace-nowrap shrink-0 min-h-[42px] px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider gold-btn">All Aircraft</button>
+          <button type="button" data-filter-btn="light" onclick="filterFleet('light')" class="whitespace-nowrap shrink-0 min-h-[42px] px-4 py-2 rounded-full text-xs font-medium uppercase tracking-wider bg-obsidian border border-white/15 text-gray-200 hover:border-gold-500/50 hover:text-white transition-all">Light Jets</button>
+          <button type="button" data-filter-btn="midsize" onclick="filterFleet('midsize')" class="whitespace-nowrap shrink-0 min-h-[42px] px-4 py-2 rounded-full text-xs font-medium uppercase tracking-wider bg-obsidian border border-white/15 text-gray-200 hover:border-gold-500/50 hover:text-white transition-all">Super Midsize</button>
+          <button type="button" data-filter-btn="ultralong" onclick="filterFleet('ultralong')" class="whitespace-nowrap shrink-0 min-h-[42px] px-4 py-2 rounded-full text-xs font-medium uppercase tracking-wider bg-obsidian border border-white/15 text-gray-200 hover:border-gold-500/50 hover:text-white transition-all">Ultra-Long Range</button>
+          <button type="button" data-filter-btn="vip" onclick="filterFleet('vip')" class="whitespace-nowrap shrink-0 min-h-[42px] px-4 py-2 rounded-full text-xs font-medium uppercase tracking-wider bg-obsidian border border-white/15 text-gray-200 hover:border-gold-500/50 hover:text-white transition-all">VIP Airliners</button>
+          <button type="button" data-filter-btn="cargo" onclick="filterFleet('cargo')" class="whitespace-nowrap shrink-0 min-h-[42px] px-4 py-2 rounded-full text-xs font-medium uppercase tracking-wider bg-obsidian border border-white/15 text-gray-200 hover:border-gold-500/50 hover:text-white transition-all">Cargo &amp; AOG</button>
+        </div>
+        <div aria-hidden="true" class="pointer-events-none absolute inset-y-0 right-0 w-12 bg-gradient-to-l from-[#11151D] via-[#11151D]/80 to-transparent xl:hidden"></div>
       </div>
     </div>
   </section>
@@ -94,7 +97,8 @@
               <div><span class="block text-xs text-white font-semibold">451 kts</span><span class="text-[10px] text-gray-400 font-sans uppercase">Cruise</span></div>
             </div>
           </div>
-          <button type="button" onclick="openModal('Cessna Citation CJ4')" class="w-full min-h-[46px] py-2.5 rounded-xl text-xs font-semibold uppercase tracking-wider gold-btn">Request This Aircraft</button>
+          <button type="button" onclick="openModal('Private Aviation', '', '', 'Charter interest: Cessna Citation CJ4')" class="w-full min-h-[44px] py-2.5 rounded-xl text-xs font-semibold uppercase tracking-wider gold-btn">Charter Inquiry</button>
+          <button type="button" onclick="openModal('Aircraft Sales & Acquisition', '', '', 'Acquisition / sale interest: Cessna Citation CJ4')" class="w-full mt-2 min-h-[38px] py-2 rounded-xl border border-white/15 text-[11px] uppercase tracking-wider text-gray-300 hover:border-gold-500/50 hover:text-gold-300 transition-colors">Lease / Acquire</button>
         </div>
       </div>
 
@@ -115,7 +119,8 @@
               <div><span class="block text-xs text-white font-semibold">470 kts</span><span class="text-[10px] text-gray-400 font-sans uppercase">Cruise</span></div>
             </div>
           </div>
-          <button type="button" onclick="openModal('Bombardier Challenger 350')" class="w-full min-h-[46px] py-2.5 rounded-xl text-xs font-semibold uppercase tracking-wider gold-btn">Request This Aircraft</button>
+          <button type="button" onclick="openModal('Private Aviation', '', '', 'Charter interest: Bombardier Challenger 350')" class="w-full min-h-[44px] py-2.5 rounded-xl text-xs font-semibold uppercase tracking-wider gold-btn">Charter Inquiry</button>
+          <button type="button" onclick="openModal('Aircraft Sales & Acquisition', '', '', 'Acquisition / sale interest: Bombardier Challenger 350')" class="w-full mt-2 min-h-[38px] py-2 rounded-xl border border-white/15 text-[11px] uppercase tracking-wider text-gray-300 hover:border-gold-500/50 hover:text-gold-300 transition-colors">Lease / Acquire</button>
         </div>
       </div>
 
@@ -136,7 +141,8 @@
               <div><span class="block text-xs text-white font-semibold">482 kts</span><span class="text-[10px] text-gray-400 font-sans uppercase">Cruise</span></div>
             </div>
           </div>
-          <button type="button" onclick="openModal('Dassault Falcon 2000LXS')" class="w-full min-h-[46px] py-2.5 rounded-xl text-xs font-semibold uppercase tracking-wider gold-btn">Request This Aircraft</button>
+          <button type="button" onclick="openModal('Private Aviation', '', '', 'Charter interest: Dassault Falcon 2000LXS')" class="w-full min-h-[44px] py-2.5 rounded-xl text-xs font-semibold uppercase tracking-wider gold-btn">Charter Inquiry</button>
+          <button type="button" onclick="openModal('Aircraft Sales & Acquisition', '', '', 'Acquisition / sale interest: Dassault Falcon 2000LXS')" class="w-full mt-2 min-h-[38px] py-2 rounded-xl border border-white/15 text-[11px] uppercase tracking-wider text-gray-300 hover:border-gold-500/50 hover:text-gold-300 transition-colors">Lease / Acquire</button>
         </div>
       </div>
 
@@ -157,7 +163,8 @@
               <div><span class="block text-xs text-white font-semibold">M 0.90</span><span class="text-[10px] text-gray-400 font-sans uppercase">Speed</span></div>
             </div>
           </div>
-          <button type="button" onclick="openModal('Gulfstream G650ER')" class="w-full min-h-[46px] py-2.5 rounded-xl text-xs font-semibold uppercase tracking-wider gold-btn">Request This Aircraft</button>
+          <button type="button" onclick="openModal('Private Aviation', '', '', 'Charter interest: Gulfstream G650ER')" class="w-full min-h-[44px] py-2.5 rounded-xl text-xs font-semibold uppercase tracking-wider gold-btn">Charter Inquiry</button>
+          <button type="button" onclick="openModal('Aircraft Sales & Acquisition', '', '', 'Acquisition / sale interest: Gulfstream G650ER')" class="w-full mt-2 min-h-[38px] py-2 rounded-xl border border-white/15 text-[11px] uppercase tracking-wider text-gray-300 hover:border-gold-500/50 hover:text-gold-300 transition-colors">Lease / Acquire</button>
         </div>
       </div>
 
@@ -178,7 +185,8 @@
               <div><span class="block text-xs text-white font-semibold">M 0.82</span><span class="text-[10px] text-gray-400 font-sans uppercase">Speed</span></div>
             </div>
           </div>
-          <button type="button" onclick="openModal('Boeing BBJ / Airbus ACJ VIP Airliner')" class="w-full min-h-[46px] py-2.5 rounded-xl text-xs font-semibold uppercase tracking-wider gold-btn">Request This Aircraft</button>
+          <button type="button" onclick="openModal('Private Aviation', '', '', 'Charter interest: Boeing BBJ / Airbus ACJ VIP Airliner')" class="w-full min-h-[44px] py-2.5 rounded-xl text-xs font-semibold uppercase tracking-wider gold-btn">Charter Inquiry</button>
+          <button type="button" onclick="openModal('Aircraft Leasing & ACMI', '', '', 'Lease / ACMI interest: Boeing BBJ / Airbus ACJ / Group Airliner')" class="w-full mt-2 min-h-[38px] py-2 rounded-xl border border-white/15 text-[11px] uppercase tracking-wider text-gray-300 hover:border-gold-500/50 hover:text-gold-300 transition-colors">Lease / ACMI</button>
         </div>
       </div>
 
@@ -199,9 +207,47 @@
               <div><span class="block text-xs text-white font-semibold">On Call</span><span class="text-[10px] text-gray-400 font-sans uppercase">AOG Ops</span></div>
             </div>
           </div>
-          <button type="button" onclick="openModal('Heavy Cargo / AOG Freighter')" class="w-full min-h-[46px] py-2.5 rounded-xl text-xs font-semibold uppercase tracking-wider gold-btn">Request Freighter</button>
+          <button type="button" onclick="openModal('Cargo & Special Missions', '', '', 'Cargo / AOG freighter inquiry: B737F / B767F / B747-400F')" class="w-full min-h-[44px] py-2.5 rounded-xl text-xs font-semibold uppercase tracking-wider gold-btn">Request Freighter</button>
+          <button type="button" onclick="openModal('Aircraft Leasing & ACMI', '', '', 'Freighter ACMI / lease interest: B737F / B767F / B747F')" class="w-full mt-2 min-h-[38px] py-2 rounded-xl border border-white/15 text-[11px] uppercase tracking-wider text-gray-300 hover:border-gold-500/50 hover:text-gold-300 transition-colors">Lease / ACMI</button>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- Interactive Side-by-Side Aircraft Comparison Tool -->
+  <section id="compare" class="py-14 sm:py-20 bg-[#11151D] border-t border-white/10 aviation-grid-bg reveal">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.26em] text-gold-400 font-semibold mb-2">Interactive Comparison</p>
+          <h2 class="font-serif text-3xl sm:text-4xl text-white font-normal">Compare Two Aircraft Categories</h2>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full lg:w-auto lg:min-w-[440px]">
+          <select id="compareA" aria-label="First aircraft to compare" class="min-h-[46px] bg-obsidian border border-gold-500/40 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-gold-500">
+            <option value="cj4">Citation CJ4 (Light Jet)</option>
+            <option value="challenger350" selected>Challenger 350 (Super Midsize)</option>
+            <option value="falcon2000lxs">Falcon 2000LXS (Widebody)</option>
+            <option value="g650er">Gulfstream G650ER (Ultra-Long)</option>
+            <option value="bbj">Boeing BBJ / ACJ (VIP Airliner)</option>
+            <option value="group-airliner">Group Airliners (20–400+ Pax)</option>
+            <option value="freighter">Cargo Freighters (22t–112t)</option>
+          </select>
+          <select id="compareB" aria-label="Second aircraft to compare" class="min-h-[46px] bg-obsidian border border-white/20 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-gold-500">
+            <option value="cj4">Citation CJ4 (Light Jet)</option>
+            <option value="challenger350">Challenger 350 (Super Midsize)</option>
+            <option value="falcon2000lxs">Falcon 2000LXS (Widebody)</option>
+            <option value="g650er" selected>Gulfstream G650ER (Ultra-Long)</option>
+            <option value="bbj">Boeing BBJ / ACJ (VIP Airliner)</option>
+            <option value="group-airliner">Group Airliners (20–400+ Pax)</option>
+            <option value="freighter">Cargo Freighters (22t–112t)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="compareOutput" class="glass-card rounded-2xl border border-gold-500/25 overflow-hidden"></div>
+      <p class="text-[11px] text-gray-400 mt-4 leading-relaxed">
+        <strong>Range &amp; Performance Assumptions:</strong> Figures represent typical manufacturer/class planning estimates under standard conditions with IFR fuel reserves and typical passenger loads. Actual non-stop capability, baggage allowances, and runway eligibility are confirmed against specific aircraft tail data and live weather by the licensed operator.
+      </p>
     </div>
   </section>
 

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Cargo &amp; Special Missions | Aircraft Charters International Pte Ltd</title>
+  <meta name="description" content="Heavy lift, oversized industrial freight, urgent AOG spares, humanitarian relief, and medical evacuation airlift coordinated worldwide from Singapore." />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Cargo &amp; Special Missions | Aircraft Charters International Pte Ltd" />
+  <meta property="og:description" content="Urgent AOG aircraft spares, outsize heavy freighters up to 112t, humanitarian airlifts, and bed-to-bed medical evacuations." />
+  <meta property="og:image" content="https://hasannaesthetics.github.io/aircraftcharters/assets/images/fleet-cargo.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0A0C10',
+            surface: '#141821',
+            surfaceLight: '#1C222E',
+            gold: { 300: '#F5E7B2', 400: '#E5C365', 500: '#D4AF37', 600: '#B89628', 700: '#8C6F19' },
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+
+<body class="bg-obsidian text-[#F5F6F8] font-sans antialiased selection:bg-gold-500 selection:text-black min-h-screen flex flex-col">
+  <header id="siteHeader" class="fixed top-0 left-0 right-0 z-50 glass-nav transition-all duration-300"></header>
+
+  <section class="relative pt-24 pb-12 sm:pt-32 sm:pb-16 border-b border-white/10 overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <img src="assets/images/fleet-cargo.jpg" alt="Widebody cargo freighter on night ramp" class="w-full h-full object-cover object-center filter brightness-[0.38]" />
+      <div class="absolute inset-0 bg-gradient-to-b from-obsidian/80 via-obsidian/60 to-obsidian"></div>
+    </div>
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <nav aria-label="Breadcrumb" class="text-[11px] uppercase tracking-[0.2em] text-gray-300 mb-4 flex items-center gap-2">
+        <a href="index.htm" class="hover:text-gold-400">Home</a><span>/</span>
+        <a href="ourservices.htm" class="hover:text-gold-400">Solutions</a><span>/</span>
+        <span class="text-gold-400">Cargo &amp; Special Missions</span>
+      </nav>
+      <div class="max-w-3xl space-y-4">
+        <span class="text-[11px] font-mono uppercase tracking-[0.24em] text-gold-400 block">Division 03 &middot; Up to 112t Payload</span>
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal text-white leading-tight">
+          When Every Hour Counts, <span class="italic gold-gradient-text">We Move Critical Freight.</span>
+        </h1>
+        <p class="text-sm sm:text-base text-gray-200 leading-relaxed max-w-2xl">
+          Dedicated cargo aircraft, nose-loading widebody freighters, humanitarian relief corridors, and medical evacuation coordination when conventional air freight cannot meet the deadline or dimensions.
+        </p>
+        <div class="pt-2 flex flex-wrap gap-3">
+          <button type="button" onclick="openModal('Cargo & Special Missions')" class="min-h-[46px] px-6 py-3 rounded-full text-xs font-semibold uppercase tracking-widest gold-btn">Submit a Cargo / AOG Brief</button>
+          <a href="index.htm#estimator" class="min-h-[46px] px-6 py-3 rounded-full text-xs font-semibold uppercase tracking-wider border border-white/25 text-white hover:border-gold-500/60 hover:text-gold-300 flex items-center transition-colors">Cargo Mission Planner</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-14 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="glass-card p-6 sm:p-8 rounded-2xl space-y-3">
+        <span class="font-mono text-xs text-gold-400">AOG &amp; Industrial</span>
+        <h2 class="font-serif text-2xl text-white">Grounded Aircraft &amp; Halted Lines</h2>
+        <p class="text-sm text-gray-300 leading-relaxed">When a production line stops or an aircraft requires a replacement turbine or avionics unit, we source suitably positioned cargo aircraft to bridge the gap.</p>
+      </div>
+      <div class="glass-card p-6 sm:p-8 rounded-2xl space-y-3">
+        <span class="font-mono text-xs text-gold-400">Heavy &amp; Outsize</span>
+        <h2 class="font-serif text-2xl text-white">Dimensions Beyond Standard Belly Holds</h2>
+        <p class="text-sm text-gray-300 leading-relaxed">Coordinating main-deck side-door and nose-loading freighters for oil &amp; gas machinery, energy components, vehicles, and irregular heavy freight requiring load engineering.</p>
+      </div>
+      <div class="glass-card p-6 sm:p-8 rounded-2xl space-y-3">
+        <span class="font-mono text-xs text-gold-400">Medevac &amp; Relief</span>
+        <h2 class="font-serif text-2xl text-white">Connecting People When It Matters</h2>
+        <p class="text-sm text-gray-300 leading-relaxed">Arranging ICU-equipped air ambulance charters staffed by qualified medical crews, humanitarian relief lifts, and mass repatriation flights with licensed carriers.</p>
+      </div>
+    </div>
+
+    <div class="glass-card rounded-3xl p-6 sm:p-10 border border-gold-500/25 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+      <div class="p-4 rounded-2xl bg-obsidian/85 border border-white/10">
+        <span class="text-gold-300 font-mono font-semibold block mb-1">Up to ~5t</span>
+        <span class="text-white font-semibold block mb-1">Light Cargo / AOG</span>
+        <span class="text-gray-300">Priority spares, couriers, and secondary runway delivery.</span>
+      </div>
+      <div class="p-4 rounded-2xl bg-obsidian/85 border border-white/10">
+        <span class="text-gold-300 font-mono font-semibold block mb-1">5t&ndash;22t</span>
+        <span class="text-white font-semibold block mb-1">B737-800F / A321F</span>
+        <span class="text-gray-300">Regional palletised freight, pharma, and urgent manufacturing runs.</span>
+      </div>
+      <div class="p-4 rounded-2xl bg-obsidian/85 border border-white/10">
+        <span class="text-gold-300 font-mono font-semibold block mb-1">22t&ndash;65t</span>
+        <span class="text-white font-semibold block mb-1">B767F / A330F</span>
+        <span class="text-gray-300">Trans-regional volume for industrial and humanitarian airlifts.</span>
+      </div>
+      <div class="p-4 rounded-2xl bg-obsidian/85 border border-white/10">
+        <span class="text-gold-300 font-mono font-semibold block mb-1">65t&ndash;112t</span>
+        <span class="text-white font-semibold block mb-1">B747-400F Nose-Load</span>
+        <span class="text-gray-300">Intercontinental heavy lift and outsize nose-door loading.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="stone-chapter py-14 sm:py-20 border-t border-black/10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-5">
+      <p class="text-[11px] uppercase tracking-[0.26em] text-[#8C6F19] font-bold">Load Planning &amp; Coordination</p>
+      <h2 class="font-serif text-3xl sm:text-4xl text-[#12151C] font-normal">Send Dimensions, Weight &amp; Urgency</h2>
+      <p class="text-sm sm:text-[15px] text-[#3B4252] max-w-2xl mx-auto leading-relaxed">
+        Include piece count, exact dimensions, weight, hazardous goods notes (if any), and target pickup airport so our team can evaluate suitable freighter options with licensed operators.
+      </p>
+      <button type="button" onclick="openModal('Cargo & Special Missions')" class="min-h-[46px] px-7 py-3 rounded-full text-xs font-semibold uppercase tracking-widest bg-[#12151C] text-[#F5E7B2] hover:bg-[#1E2430] transition-colors">Request a Cargo Quote</button>
+    </div>
+  </section>
+
+  <footer></footer>
+  <script src="assets/main.js"></script>
+</body>
+</html>
