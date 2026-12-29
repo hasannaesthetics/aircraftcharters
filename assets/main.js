@@ -175,6 +175,12 @@
         '</div>' +
       '</div>';
 
+    const progressBar = document.createElement('div');
+    progressBar.id = 'scrollProgressBar';
+    progressBar.className = 'aci-scroll-progress';
+    progressBar.setAttribute('aria-hidden', 'true');
+    header.appendChild(progressBar);
+
     const onScroll = () => {
       if (window.scrollY > 18) header.classList.add('scrolled');
       else header.classList.remove('scrolled');
@@ -1738,5 +1744,130 @@
       { threshold: 0.02, rootMargin: '0px 0px 100px 0px' }
     );
     revealEls.forEach((el) => observer.observe(el));
+  }
+
+  /* ------------------------------------------------------------------------
+     14. Higgsfield-Inspired Scroll Choreography, Spotlights & Arc Draw-In
+     ------------------------------------------------------------------------ */
+  const finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (finePointer) {
+    document.querySelectorAll('.spotlight-card').forEach((card) => {
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+      });
+    });
+  }
+
+  const scrollProgressEl = document.getElementById('scrollProgressBar');
+  const heroSectionEl = document.getElementById('heroSection');
+  const heroBackdropEl = document.getElementById('heroBackdrop');
+  const heroHeadlineEl = document.getElementById('heroHeadlineGroup');
+  const parallaxImgs = Array.from(document.querySelectorAll('[data-parallax-img]'));
+  const journeySection = document.getElementById('journey');
+  const journeyFill = document.getElementById('journeyFill');
+  const journeyPlane = document.getElementById('journeyPlane');
+  const journeyCards = Array.from(document.querySelectorAll('[data-journey-step]'));
+  const journeyDots = Array.from(document.querySelectorAll('[data-journey-dot]'));
+
+  let rafPending = false;
+  function updateScrollChoreography() {
+    rafPending = false;
+    const scrollY = window.scrollY || window.pageYOffset || 0;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    if (scrollProgressEl) {
+      const pct = docHeight > 0 ? Math.min(1, Math.max(0, scrollY / docHeight)) : 0;
+      scrollProgressEl.style.transform = 'scaleX(' + pct.toFixed(4) + ')';
+    }
+
+    if (prefersReducedMotion || window.innerWidth < 768) return;
+
+    // Hero parallax depth
+    if (heroSectionEl && heroBackdropEl && heroHeadlineEl) {
+      const heroH = heroSectionEl.offsetHeight || 760;
+      if (scrollY <= heroH * 1.15) {
+        const ratio = Math.min(1, Math.max(0, scrollY / heroH));
+        heroBackdropEl.style.transform = 'translate3d(0,' + (scrollY * 0.16).toFixed(1) + 'px,0) scale(' + (1 + ratio * 0.08).toFixed(4) + ')';
+        heroHeadlineEl.style.transform = 'translate3d(0,' + (-scrollY * 0.12).toFixed(1) + 'px,0)';
+        heroHeadlineEl.style.opacity = Math.max(0.35, 1 - ratio * 0.65).toFixed(3);
+      }
+    }
+
+    // Warm Stone editorial framed parallax
+    const vh = window.innerHeight || 900;
+    parallaxImgs.forEach((img) => {
+      const wrap = img.parentElement;
+      if (!wrap) return;
+      const r = wrap.getBoundingClientRect();
+      if (r.bottom < -60 || r.top > vh + 60) return;
+      const progress = (r.top + r.height * 0.5 - vh * 0.5) / (vh * 0.5 + r.height * 0.5);
+      const offset = Math.max(-22, Math.min(22, progress * 22));
+      img.style.transform = 'translate3d(0,' + offset.toFixed(1) + 'px,0) scale(1.1)';
+    });
+
+    // Scroll-scrubbed "Every Mission Has a Story" flight path
+    if (journeySection && journeyFill && journeyPlane) {
+      const jr = journeySection.getBoundingClientRect();
+      const start = vh * 0.82;
+      const end = vh * 0.25;
+      const raw = (start - jr.top) / Math.max(180, jr.height * 0.6 + (start - end));
+      const p = Math.min(1, Math.max(0, raw));
+      journeyFill.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+      journeyPlane.style.left = (p * 100).toFixed(2) + '%';
+
+      journeyCards.forEach((card, idx) => {
+        const lit = idx / Math.max(1, journeyCards.length - 1) <= p + 0.08;
+        card.classList.toggle('is-lit', lit);
+      });
+      journeyDots.forEach((dot, idx) => {
+        const lit = idx / Math.max(1, journeyDots.length - 1) <= p + 0.05;
+        dot.classList.toggle('is-lit', lit);
+      });
+    }
+  }
+
+  function requestChoreoFrame() {
+    if (rafPending) return;
+    rafPending = true;
+    requestAnimationFrame(updateScrollChoreography);
+  }
+  window.addEventListener('scroll', requestChoreoFrame, { passive: true });
+  window.addEventListener('resize', requestChoreoFrame, { passive: true });
+  updateScrollChoreography();
+
+  // Global Network SVG Arc Draw-In on First Viewport Entry
+  const netSvg = document.getElementById('globalNetworkSvg');
+  if (netSvg && !prefersReducedMotion && !isMobileViewport && 'IntersectionObserver' in window) {
+    const netObs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const arcs = Array.from(netSvg.querySelectorAll('[data-net-arc]'));
+          arcs.forEach((path, i) => {
+            try {
+              const len = path.getTotalLength();
+              path.style.transition = 'none';
+              path.style.strokeDasharray = String(len);
+              path.style.strokeDashoffset = String(len);
+              requestAnimationFrame(() => {
+                setTimeout(() => {
+                  path.style.transition = 'stroke-dashoffset 0.95s cubic-bezier(0.22, 1, 0.36, 1)';
+                  path.style.strokeDashoffset = '0';
+                }, i * 90);
+              });
+              setTimeout(() => {
+                path.style.transition = '';
+                path.style.strokeDasharray = '';
+                path.style.strokeDashoffset = '';
+              }, 1200 + i * 90);
+            } catch (_) {}
+          });
+          netObs.unobserve(netSvg);
+        });
+      },
+      { threshold: 0.25 }
+    );
+    netObs.observe(netSvg);
   }
 })();

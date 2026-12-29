@@ -461,3 +461,162 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   opacity: 0;
   pointer-events: none;
 }
+
+/* ==========================================================================
+   Higgsfield-Inspired Luxury Scroll Choreography & Spotlight Motion
+   ========================================================================== */
+
+/* Header Flight-Progress Hairline */
+.aci-scroll-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(212, 175, 55, 0.22) 0%, #D4AF37 55%, #F5E7B2 100%);
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+  pointer-events: none;
+}
+
+/* Cursor-Spotlight Glass Cards */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(212, 175, 55, 0.14), transparent 62%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+.spotlight-card > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Desktop-Only Staggered Grid Reveal (never hides on < 768px or no-JS) */
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  html.js-reveal-ready .stagger-item {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+    transition-delay: calc(var(--stagger-idx, 0) * 75ms);
+  }
+
+  html.js-reveal-ready .reveal.is-visible .stagger-item,
+  html.js-reveal-ready .stagger-item.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Framed Editorial Image Parallax */
+[data-parallax-img] {
+  will-change: transform;
+  transition: transform 0.08s linear;
+}
+
+/* Global Network Singapore HQ Radar Pulse */
+.sg-radar-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sg-radar-ring {
+    animation: sgRadarPulse 3.2s ease-out infinite;
+  }
+}
+
+@keyframes sgRadarPulse {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.78;
+  }
+  75% {
+    transform: scale(3.4);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(3.4);
+    opacity: 0;
+  }
+}
+
+/* Scroll-Scrubbed Flight Path on "Every Mission Has a Story" */
+.journey-track-line {
+  position: relative;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+}
+
+.journey-track-fill {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(212, 175, 55, 0.35), #D4AF37, #F5E7B2);
+  border-radius: 999px;
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+.journey-dot {
+  position: absolute;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: #141821;
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
+  transform: translate(-50%, -50%);
+  transition: background-color 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.journey-dot.is-lit {
+  background: #D4AF37;
+  border-color: #F5E7B2;
+  box-shadow: 0 0 12px rgba(212, 175, 55, 0.65);
+}
+
+#journeyPlane {
+  position: absolute;
+  top: 50%;
+  left: 0%;
+  transform: translate(-50%, -50%);
+  color: #F5E7B2;
+  filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.7));
+  will-change: left;
+  z-index: 3;
+}
+
+.journey-card {
+  transition: border-color 0.35s ease, box-shadow 0.35s ease, background-color 0.35s ease;
+}
+
+.journey-card.is-lit {
+  border-color: rgba(212, 175, 55, 0.65);
+  box-shadow: 0 14px 36px -12px rgba(212, 175, 55, 0.22);
+}
+
+.journey-badge {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+.journey-card.is-lit .journey-badge {
+  background-color: rgba(212, 175, 55, 0.24);
+  border-color: rgba(245, 231, 178, 0.75);
+  color: #F5E7B2;
+}

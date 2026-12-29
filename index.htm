@@ -51,8 +51,8 @@
   <!-- ========================================================= -->
   <!-- 1. HERO: 4-SCENE CINEMATIC CROSSFADE REEL                 -->
   <!-- ========================================================= -->
-  <section class="relative pt-24 pb-10 sm:pt-28 sm:pb-14 md:pt-36 md:pb-20">
-    <div class="absolute inset-0 z-0 overflow-hidden bg-obsidian">
+  <section id="heroSection" class="relative pt-24 pb-10 sm:pt-28 sm:pb-14 md:pt-36 md:pb-20">
+    <div id="heroBackdrop" class="absolute inset-0 z-0 overflow-hidden bg-obsidian will-change-transform">
       <div class="hero-reel-slide is-active">
         <img src="assets/images/hero-jet.jpg" alt="Executive private jet prepared on dusk tarmac" class="w-full h-full object-cover object-center filter brightness-[0.44] contrast-[1.05]" />
       </div>
@@ -70,28 +70,30 @@
     </div>
 
     <div class="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <!-- Official Company Tagline Eyebrow -->
-      <div class="inline-flex items-center justify-center gap-2.5 sm:gap-4 mb-4 sm:mb-6 max-w-full">
-        <span aria-hidden="true" class="w-5 sm:w-10 h-px bg-gold-500/50 shrink-0"></span>
-        <span class="text-[10px] sm:text-[11px] uppercase tracking-[0.32em] text-gold-300 font-semibold leading-snug">
-          We Pride Our Sales on Our Service
-        </span>
-        <span aria-hidden="true" class="w-5 sm:w-10 h-px bg-gold-500/50 shrink-0"></span>
+      <div id="heroHeadlineGroup" class="will-change-transform">
+        <!-- Official Company Tagline Eyebrow -->
+        <div class="inline-flex items-center justify-center gap-2.5 sm:gap-4 mb-4 sm:mb-6 max-w-full">
+          <span aria-hidden="true" class="w-5 sm:w-10 h-px bg-gold-500/50 shrink-0"></span>
+          <span class="text-[10px] sm:text-[11px] uppercase tracking-[0.32em] text-gold-300 font-semibold leading-snug">
+            We Pride Our Sales on Our Service
+          </span>
+          <span aria-hidden="true" class="w-5 sm:w-10 h-px bg-gold-500/50 shrink-0"></span>
+        </div>
+
+        <!-- Display Serif Headline -->
+        <h1 class="font-serif text-[2.35rem] sm:text-5xl lg:text-[4.55rem] font-normal text-white leading-[1.06] tracking-tight mb-2.5 sm:mb-3.5">
+          Beyond Aircraft. <br class="hidden sm:inline" />
+          <span class="italic gold-gradient-text">Beyond Expectations.</span>
+        </h1>
+
+        <p class="font-serif text-lg sm:text-2xl text-gold-300/95 tracking-wide mb-3 sm:mb-4">
+          We Make Complex Aviation Possible.
+        </p>
+
+        <p class="max-w-2xl mx-auto text-sm sm:text-[15px] text-gray-200 leading-relaxed mb-6 sm:mb-8">
+          From private executive journeys and large-scale passenger movements to urgent cargo missions and aircraft leasing, we connect your requirements with the right aviation solutions worldwide&mdash;headquartered at Singapore Changi International Airport Terminal 1 since 2005<!-- VERIFY WITH CLIENT -->.
+        </p>
       </div>
-
-      <!-- Display Serif Headline -->
-      <h1 class="font-serif text-[2.35rem] sm:text-5xl lg:text-[4.55rem] font-normal text-white leading-[1.06] tracking-tight mb-2.5 sm:mb-3.5">
-        Beyond Aircraft. <br class="hidden sm:inline" />
-        <span class="italic gold-gradient-text">Beyond Expectations.</span>
-      </h1>
-
-      <p class="font-serif text-lg sm:text-2xl text-gold-300/95 tracking-wide mb-3 sm:mb-4">
-        We Make Complex Aviation Possible.
-      </p>
-
-      <p class="max-w-2xl mx-auto text-sm sm:text-[15px] text-gray-200 leading-relaxed mb-6 sm:mb-8">
-        From private executive journeys and large-scale passenger movements to urgent cargo missions and aircraft leasing, we connect your requirements with the right aviation solutions worldwide&mdash;headquartered at Singapore Changi International Airport Terminal 1 since 2005<!-- VERIFY WITH CLIENT -->.
-      </p>
 
       <!-- ===================================================== -->
       <!-- A. MOBILE COMPACT MISSION TRIGGER (< md)              -->
@@ -265,8 +267,8 @@
       <h2 class="font-serif text-2xl sm:text-4xl text-white font-normal">Comprehensive Aviation Solutions</h2>
     </div>
 
-    <div class="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5">
-      <a href="private-aviation.htm" class="glass-card glass-card-hover rounded-2xl p-4 sm:p-6 flex flex-col justify-between group border-gold-500/20">
+    <div class="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5 reveal">
+      <a href="private-aviation.htm" style="--stagger-idx: 0" class="spotlight-card stagger-item glass-card glass-card-hover rounded-2xl p-4 sm:p-6 flex flex-col justify-between group border-gold-500/20">
         <div>
           <span class="text-[11px] font-mono uppercase tracking-wider text-gold-400 block mb-1.5">01 &middot; Executive &amp; VIP</span>
           <h3 class="font-serif text-xl sm:text-2xl text-white font-medium mb-1.5 group-hover:text-gold-300 transition-colors">Private Aviation</h3>
@@ -276,7 +278,7 @@
         <span class="mt-3 text-[11px] uppercase tracking-wider text-gold-400 font-semibold">Explore Division &rarr;</span>
       </a>
 
-      <a href="group-charters.htm" class="glass-card glass-card-hover rounded-2xl p-4 sm:p-6 flex flex-col justify-between group">
+      <a href="group-charters.htm" style="--stagger-idx: 1" class="spotlight-card stagger-item glass-card glass-card-hover rounded-2xl p-4 sm:p-6 flex flex-col justify-between group">
         <div>
           <span class="text-[11px] font-mono uppercase tracking-wider text-gold-400 block mb-1.5">02 &middot; Commercial Moves</span>
           <h3 class="font-serif text-xl sm:text-2xl text-white font-medium mb-1.5 group-hover:text-gold-300 transition-colors">Group &amp; Passenger Charters</h3>
@@ -286,7 +288,7 @@
         <span class="mt-3 text-[11px] uppercase tracking-wider text-gold-400 font-semibold">Explore Division &rarr;</span>
       </a>
 
-      <a href="cargo-special-missions.htm" class="glass-card glass-card-hover rounded-2xl p-4 sm:p-6 flex flex-col justify-between group">
+      <a href="cargo-special-missions.htm" style="--stagger-idx: 2" class="spotlight-card stagger-item glass-card glass-card-hover rounded-2xl p-4 sm:p-6 flex flex-col justify-between group">
         <div>
           <span class="text-[11px] font-mono uppercase tracking-wider text-gold-400 block mb-1.5">03 &middot; Freight &amp; Relief</span>
           <h3 class="font-serif text-xl sm:text-2xl text-white font-medium mb-1.5 group-hover:text-gold-300 transition-colors">Cargo &amp; Special Missions</h3>
@@ -296,7 +298,7 @@
         <span class="mt-3 text-[11px] uppercase tracking-wider text-gold-400 font-semibold">Explore Division &rarr;</span>
       </a>
 
-      <a href="aircraft-sales.htm" class="glass-card glass-card-hover rounded-2xl p-4 sm:p-6 flex flex-col justify-between group">
+      <a href="aircraft-sales.htm" style="--stagger-idx: 3" class="spotlight-card stagger-item glass-card glass-card-hover rounded-2xl p-4 sm:p-6 flex flex-col justify-between group">
         <div>
           <span class="text-[11px] font-mono uppercase tracking-wider text-gold-400 block mb-1.5">04 &middot; Transactions</span>
           <h3 class="font-serif text-xl sm:text-2xl text-white font-medium mb-1.5 group-hover:text-gold-300 transition-colors">Aircraft Sales &amp; Acquisition</h3>
@@ -306,7 +308,7 @@
         <span class="mt-3 text-[11px] uppercase tracking-wider text-gold-400 font-semibold">Explore Division &rarr;</span>
       </a>
 
-      <a href="aircraft-leasing-acmi.htm" class="glass-card glass-card-hover rounded-2xl p-4 sm:p-6 flex flex-col justify-between group">
+      <a href="aircraft-leasing-acmi.htm" style="--stagger-idx: 4" class="spotlight-card stagger-item glass-card glass-card-hover rounded-2xl p-4 sm:p-6 flex flex-col justify-between group">
         <div>
           <span class="text-[11px] font-mono uppercase tracking-wider text-gold-400 block mb-1.5">05 &middot; Fleet Capacity</span>
           <h3 class="font-serif text-xl sm:text-2xl text-white font-medium mb-1.5 group-hover:text-gold-300 transition-colors">Aircraft Leasing &amp; ACMI</h3>
@@ -316,7 +318,7 @@
         <span class="mt-3 text-[11px] uppercase tracking-wider text-gold-400 font-semibold">Explore Division &rarr;</span>
       </a>
 
-      <a href="airline-representation.htm" class="glass-card glass-card-hover rounded-2xl p-4 sm:p-6 flex flex-col justify-between group">
+      <a href="airline-representation.htm" style="--stagger-idx: 5" class="spotlight-card stagger-item glass-card glass-card-hover rounded-2xl p-4 sm:p-6 flex flex-col justify-between group">
         <div>
           <span class="text-[11px] font-mono uppercase tracking-wider text-gold-400 block mb-1.5">06 &middot; Carrier Support</span>
           <h3 class="font-serif text-xl sm:text-2xl text-white font-medium mb-1.5 group-hover:text-gold-300 transition-colors">Airline Representation &amp; GSA</h3>
@@ -382,7 +384,9 @@
 
         <div class="lg:col-span-6">
           <div class="stone-card rounded-3xl overflow-hidden">
-            <img src="assets/images/fleet-midsize.jpg" alt="Executive Aircraft Cabin Interior" class="w-full h-60 sm:h-[380px] object-cover" />
+            <div class="overflow-hidden h-60 sm:h-[380px]">
+              <img data-parallax-img src="assets/images/fleet-midsize.jpg" alt="Executive Aircraft Cabin Interior" class="w-full h-full object-cover scale-110" />
+            </div>
             <div class="p-5 sm:p-6 flex items-center justify-between gap-4 bg-white">
               <div>
                 <span class="block text-[11px] uppercase tracking-[0.2em] text-[#8C6F19] font-semibold">End-to-End Flight Coordination</span>
@@ -595,7 +599,7 @@
 
     <div class="carousel-viewport">
       <div class="carousel-track carousel-track-md-grid-4 no-scrollbar">
-        <div class="w-[80vw] max-w-[300px] shrink-0 snap-start md:w-auto md:max-w-none glass-card glass-card-hover rounded-2xl overflow-hidden group flex flex-col">
+        <div class="spotlight-card w-[80vw] max-w-[300px] shrink-0 snap-start md:w-auto md:max-w-none glass-card glass-card-hover rounded-2xl overflow-hidden group flex flex-col">
           <div class="relative h-44 sm:h-48 overflow-hidden">
             <img src="assets/images/fleet-light.jpg" alt="Citation CJ4 Light Jet" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
             <span class="absolute top-3 right-3 text-[11px] tracking-wider font-semibold uppercase bg-obsidian/85 backdrop-blur-md px-2.5 py-1 rounded-full text-gold-300 border border-gold-500/35">Light Jet</span>
@@ -616,7 +620,7 @@
           </div>
         </div>
 
-        <div class="w-[80vw] max-w-[300px] shrink-0 snap-start md:w-auto md:max-w-none glass-card glass-card-hover rounded-2xl overflow-hidden group flex flex-col">
+        <div class="spotlight-card w-[80vw] max-w-[300px] shrink-0 snap-start md:w-auto md:max-w-none glass-card glass-card-hover rounded-2xl overflow-hidden group flex flex-col">
           <div class="relative h-44 sm:h-48 overflow-hidden">
             <img src="assets/images/fleet-midsize.jpg" alt="Challenger 350 Super Midsize Cabin" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
             <span class="absolute top-3 right-3 text-[11px] tracking-wider font-semibold uppercase bg-obsidian/85 backdrop-blur-md px-2.5 py-1 rounded-full text-gold-300 border border-gold-500/35">Super Midsize</span>
@@ -637,7 +641,7 @@
           </div>
         </div>
 
-        <div class="w-[80vw] max-w-[300px] shrink-0 snap-start md:w-auto md:max-w-none glass-card glass-card-hover rounded-2xl overflow-hidden group flex flex-col">
+        <div class="spotlight-card w-[80vw] max-w-[300px] shrink-0 snap-start md:w-auto md:max-w-none glass-card glass-card-hover rounded-2xl overflow-hidden group flex flex-col">
           <div class="relative h-44 sm:h-48 overflow-hidden">
             <img src="assets/images/fleet-ultralong.jpg" alt="Gulfstream G650ER Ultra Long Range" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
             <span class="absolute top-3 right-3 text-[11px] tracking-wider font-semibold uppercase bg-obsidian/85 backdrop-blur-md px-2.5 py-1 rounded-full text-gold-300 border border-gold-500/35">Ultra-Long</span>
@@ -658,7 +662,7 @@
           </div>
         </div>
 
-        <div class="w-[80vw] max-w-[300px] shrink-0 snap-start md:w-auto md:max-w-none glass-card glass-card-hover rounded-2xl overflow-hidden group flex flex-col">
+        <div class="spotlight-card w-[80vw] max-w-[300px] shrink-0 snap-start md:w-auto md:max-w-none glass-card glass-card-hover rounded-2xl overflow-hidden group flex flex-col">
           <div class="relative h-44 sm:h-48 overflow-hidden">
             <img src="assets/images/fleet-cargo.jpg" alt="Widebody Cargo Freighter" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
             <span class="absolute top-3 right-3 text-[11px] tracking-wider font-semibold uppercase bg-obsidian/85 backdrop-blur-md px-2.5 py-1 rounded-full text-gold-300 border border-gold-500/35">Airliner / Cargo</span>
@@ -783,6 +787,7 @@
 
             <!-- Singapore HQ Node -->
             <circle cx="595" cy="222" r="18" fill="url(#sgGlow)" />
+            <circle class="sg-radar-ring" cx="595" cy="222" r="7" fill="none" stroke="#D4AF37" stroke-width="1.2" />
             <circle cx="595" cy="222" r="5" fill="#D4AF37" stroke="#0A0C10" stroke-width="1.5" />
             <text x="536" y="242" fill="#D4AF37" font-size="9.5" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">SINGAPORE HQ</text>
           </svg>
@@ -839,7 +844,7 @@
 
       <div class="carousel-viewport">
         <div class="carousel-track carousel-track-md-grid-4 no-scrollbar">
-          <div class="w-[76vw] max-w-[275px] shrink-0 snap-start md:w-auto md:max-w-none bg-obsidian/90 border border-white/10 rounded-2xl p-5 hover:border-gold-500/45 transition-all">
+          <div class="spotlight-card w-[76vw] max-w-[275px] shrink-0 snap-start md:w-auto md:max-w-none bg-obsidian/90 border border-white/10 rounded-2xl p-5 hover:border-gold-500/45 transition-all">
             <div class="flex justify-between items-center gap-2 text-[10px] tracking-wider uppercase mb-3">
               <span class="text-gray-300 bg-white/5 border border-white/15 px-2 py-0.5 rounded-full font-medium shrink-0">Sample Route</span>
               <span class="text-gold-400 font-semibold text-right truncate">Citation CJ4</span>
@@ -855,7 +860,7 @@
             </button>
           </div>
 
-          <div class="w-[76vw] max-w-[275px] shrink-0 snap-start md:w-auto md:max-w-none bg-obsidian/90 border border-white/10 rounded-2xl p-5 hover:border-gold-500/45 transition-all">
+          <div class="spotlight-card w-[76vw] max-w-[275px] shrink-0 snap-start md:w-auto md:max-w-none bg-obsidian/90 border border-white/10 rounded-2xl p-5 hover:border-gold-500/45 transition-all">
             <div class="flex justify-between items-center gap-2 text-[10px] tracking-wider uppercase mb-3">
               <span class="text-gray-300 bg-white/5 border border-white/15 px-2 py-0.5 rounded-full font-medium shrink-0">Sample Route</span>
               <span class="text-gold-400 font-semibold text-right truncate">Challenger 350</span>
@@ -871,7 +876,7 @@
             </button>
           </div>
 
-          <div class="w-[76vw] max-w-[275px] shrink-0 snap-start md:w-auto md:max-w-none bg-obsidian/90 border border-white/10 rounded-2xl p-5 hover:border-gold-500/45 transition-all">
+          <div class="spotlight-card w-[76vw] max-w-[275px] shrink-0 snap-start md:w-auto md:max-w-none bg-obsidian/90 border border-white/10 rounded-2xl p-5 hover:border-gold-500/45 transition-all">
             <div class="flex justify-between items-center gap-2 text-[10px] tracking-wider uppercase mb-3">
               <span class="text-gray-300 bg-white/5 border border-white/15 px-2 py-0.5 rounded-full font-medium shrink-0">Sample Route</span>
               <span class="text-gold-400 font-semibold text-right truncate">Global 7500</span>
@@ -887,7 +892,7 @@
             </button>
           </div>
 
-          <div class="w-[76vw] max-w-[275px] shrink-0 snap-start md:w-auto md:max-w-none bg-obsidian/90 border border-white/10 rounded-2xl p-5 hover:border-gold-500/45 transition-all">
+          <div class="spotlight-card w-[76vw] max-w-[275px] shrink-0 snap-start md:w-auto md:max-w-none bg-obsidian/90 border border-white/10 rounded-2xl p-5 hover:border-gold-500/45 transition-all">
             <div class="flex justify-between items-center gap-2 text-[10px] tracking-wider uppercase mb-3">
               <span class="text-gray-300 bg-white/5 border border-white/15 px-2 py-0.5 rounded-full font-medium shrink-0">Sample Route</span>
               <span class="text-gold-400 font-semibold text-right truncate">G650ER</span>
@@ -910,9 +915,9 @@
   <!-- ========================================================= -->
   <!-- 8. "EVERY MISSION HAS A STORY" — 5-STAGE JOURNEY          -->
   <!-- ========================================================= -->
-  <section class="py-14 sm:py-20 bg-[#11151D] border-y border-white/10 reveal">
+  <section id="journey" class="py-14 sm:py-20 bg-[#11151D] border-y border-white/10 reveal">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-2xl mx-auto mb-9 sm:mb-12">
+      <div class="text-center max-w-2xl mx-auto mb-9 sm:mb-10">
         <p class="text-[11px] uppercase tracking-[0.26em] text-gold-400 font-semibold mb-2">How We Work</p>
         <h2 class="font-serif text-3xl sm:text-5xl font-normal text-white mb-3">Every Mission Has a Story</h2>
         <p class="text-sm text-gray-300">
@@ -920,37 +925,54 @@
         </p>
       </div>
 
+      <!-- Scroll-Scrubbed Flight Path Tracker (Desktop / Tablet md+) -->
+      <div class="hidden md:block mb-8 px-12" aria-hidden="true">
+        <div id="journeyTrack" class="journey-track-line">
+          <div id="journeyFill" class="journey-track-fill"></div>
+          <span class="journey-dot is-lit" data-journey-dot="0" style="left:0%"></span>
+          <span class="journey-dot" data-journey-dot="1" style="left:25%"></span>
+          <span class="journey-dot" data-journey-dot="2" style="left:50%"></span>
+          <span class="journey-dot" data-journey-dot="3" style="left:75%"></span>
+          <span class="journey-dot" data-journey-dot="4" style="left:100%"></span>
+          <div id="journeyPlane">
+            <svg class="w-5 h-5 rotate-90" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
       <div class="grid grid-cols-1 md:grid-cols-5 gap-3.5 md:gap-5">
-        <div class="glass-card p-4 sm:p-6 rounded-2xl flex md:block items-start gap-4">
-          <span class="w-9 h-9 rounded-full bg-gold-500/15 border border-gold-500/40 flex items-center justify-center font-mono text-xs text-gold-300 shrink-0 md:mb-3">01</span>
+        <div data-journey-step="0" class="journey-card is-lit glass-card p-4 sm:p-6 rounded-2xl flex md:block items-start gap-4">
+          <span class="journey-badge w-9 h-9 rounded-full bg-gold-500/15 border border-gold-500/40 flex items-center justify-center font-mono text-xs text-gold-300 shrink-0 md:mb-3">01</span>
           <div>
             <h3 class="font-serif text-xl text-white mb-1 md:mb-2">We Listen</h3>
             <p class="text-sm text-gray-300 leading-relaxed">Understand your objectives, urgency, operational requirements, and expectations.</p>
           </div>
         </div>
-        <div class="glass-card p-4 sm:p-6 rounded-2xl flex md:block items-start gap-4">
-          <span class="w-9 h-9 rounded-full bg-gold-500/15 border border-gold-500/40 flex items-center justify-center font-mono text-xs text-gold-300 shrink-0 md:mb-3">02</span>
+        <div data-journey-step="1" class="journey-card glass-card p-4 sm:p-6 rounded-2xl flex md:block items-start gap-4">
+          <span class="journey-badge w-9 h-9 rounded-full bg-gold-500/15 border border-gold-500/40 flex items-center justify-center font-mono text-xs text-gold-300 shrink-0 md:mb-3">02</span>
           <div>
             <h3 class="font-serif text-xl text-white mb-1 md:mb-2">We Find the Right Solution</h3>
             <p class="text-sm text-gray-300 leading-relaxed">Search our international network and evaluate suitable aircraft and licensed operators.</p>
           </div>
         </div>
-        <div class="glass-card p-4 sm:p-6 rounded-2xl flex md:block items-start gap-4">
-          <span class="w-9 h-9 rounded-full bg-gold-500/15 border border-gold-500/40 flex items-center justify-center font-mono text-xs text-gold-300 shrink-0 md:mb-3">03</span>
+        <div data-journey-step="2" class="journey-card glass-card p-4 sm:p-6 rounded-2xl flex md:block items-start gap-4">
+          <span class="journey-badge w-9 h-9 rounded-full bg-gold-500/15 border border-gold-500/40 flex items-center justify-center font-mono text-xs text-gold-300 shrink-0 md:mb-3">03</span>
           <div>
             <h3 class="font-serif text-xl text-white mb-1 md:mb-2">We Coordinate Every Detail</h3>
             <p class="text-sm text-gray-300 leading-relaxed">Work through permits, airport slots, ground handling, fuelling, and operational arrangements.</p>
           </div>
         </div>
-        <div class="glass-card p-4 sm:p-6 rounded-2xl flex md:block items-start gap-4">
-          <span class="w-9 h-9 rounded-full bg-gold-500/15 border border-gold-500/40 flex items-center justify-center font-mono text-xs text-gold-300 shrink-0 md:mb-3">04</span>
+        <div data-journey-step="3" class="journey-card glass-card p-4 sm:p-6 rounded-2xl flex md:block items-start gap-4">
+          <span class="journey-badge w-9 h-9 rounded-full bg-gold-500/15 border border-gold-500/40 flex items-center justify-center font-mono text-xs text-gold-300 shrink-0 md:mb-3">04</span>
           <div>
             <h3 class="font-serif text-xl text-white mb-1 md:mb-2">We Manage the Journey</h3>
             <p class="text-sm text-gray-300 leading-relaxed">Stay actively aligned with the operating carrier, handlers, and service providers throughout.</p>
           </div>
         </div>
-        <div class="glass-card p-4 sm:p-6 rounded-2xl flex md:block items-start gap-4 border-gold-500/40">
-          <span class="w-9 h-9 rounded-full bg-gold-500/25 border border-gold-500/55 flex items-center justify-center font-mono text-xs text-gold-300 shrink-0 md:mb-3">05</span>
+        <div data-journey-step="4" class="journey-card glass-card p-4 sm:p-6 rounded-2xl flex md:block items-start gap-4">
+          <span class="journey-badge w-9 h-9 rounded-full bg-gold-500/15 border border-gold-500/40 flex items-center justify-center font-mono text-xs text-gold-300 shrink-0 md:mb-3">05</span>
           <div>
             <h3 class="font-serif text-xl text-white mb-1 md:mb-2">We Deliver the Outcome</h3>
             <p class="text-sm text-gray-300 leading-relaxed">Follow through to arrival, cargo offload, lease handover, or completion of the agreed mission.</p>
